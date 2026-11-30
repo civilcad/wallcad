@@ -1,12 +1,13 @@
 {
-  "version": "70",
-  "date": "20 Nov 2026",
+  "version": "100",
+  "label": "1.0",
+  "date": "30 Nov 2026",
   "notes": [
-    "Shower block without the boundary box: only the shower symbol.",
-    "Shower block redrawn as a shower head with a pipe and falling water, easy to read in the plan.",
-    "New blocks: Dressing table, Sliding wardrobe, Split AC and TV panel, plus a clearer Shower (round rain shower head and floor drain).",
-    "Offset: From a wall make › A line, to draw a line at the offset distance from a wall face (or centre) instead of a new wall.",
-    "PDF and Zoom fit: texts no longer add hidden empty space around the drawing, so the plan prints much bigger and fills the page.",
-    "Export PDF: Page margin Narrow (5 mm, default), Very narrow (3 mm) or Normal (10 mm), and a slimmer title box, so the drawing gets more of the page."
+    "WallCAD 1.0: a fresh start, now built from separate files.",
+    "New Android app (APK) with sharp high-resolution drawing and plans saved as files on the phone.",
+    "Everything from before stays: walls, blocks, DXF, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.",
+    "Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.",
+    "DXF text from AutoCAD now comes in upright, in the right place and in its own colour.",
+    "New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand."
   ]
 }

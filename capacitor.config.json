@@ -1,0 +1,12 @@
+{
+  "appId": "com.civilcad.wallcad",
+  "appName": "WallCAD",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": {
+    "backgroundColor": "#1b1f24",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "captureInput": true
+  }
+}
