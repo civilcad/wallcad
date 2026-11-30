@@ -2,7 +2,7 @@
    It keeps a copy of the app on the phone so it opens without internet.
    New versions are installed only when the user taps "Update" in the app. */
 const SHELL_CACHE = 'plancad-shell';
-const SHELL_FILES = ['./', 'index.html', 'css/app.css', 'js/01-core.js', 'js/02-view.js', 'js/03-tools.js', 'js/04-ui.js', 'js/05-sheets.js', 'js/06-dxf-import.js', 'js/07-pdf.js', 'js/08-dxf-export.js', 'js/09-sample.js', 'js/10-platform.js', 'js/11-model3d.js', 'js/12-viewer3d.js', 'js/13-storage-home.js', 'js/14-panels.js', 'js/15-boot.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const SHELL_FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
