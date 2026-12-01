@@ -341,6 +341,8 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
 .pal.dk-l .rz,.pal.dk-r .rz{bottom:8px}
 #fPan.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #fpsm{position:absolute;left:6px;top:6px;z-index:6;background:rgba(0,0,0,.72);color:#e7e9ec;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:8px;pointer-events:auto;max-width:62vw;white-space:nowrap;cursor:pointer}#fpsm b{font-weight:700}#fpsm .fq{color:#9aa3ae}
+
+#home .hm-warn{margin:6px 14px 4px;padding:9px 12px;background:#fff6dc;border:1px solid #e3c25b;border-radius:10px;color:#5a4608;font:500 12.5px/1.45 system-ui,sans-serif}#home .hm-warn b{font-weight:700}
 </style>
 </head>
 <body>
@@ -405,13 +407,14 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
       <button type="button" class="hm-card" id="hmImport"><svg viewBox="0 0 24 24" fill="none" stroke="#0e9384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-5M9.5 14.5L12 12l2.5 2.5"/></svg><span>Import DXF / DWG<small>From phone storage or a PC folder</small></span></button>
       
     </div>
+    <div class="hm-warn"><b>Your drawings are saved inside this browser.</b> Clearing the browser’s data, resetting the phone or switching browsers deletes them. Keep a backup file or a Google Drive copy of important plans (open a drawing › Menu › Save, backup and Google Drive).</div>
     <div class="hm-sec"><h2>Recent</h2><input id="hmFind" class="hm-find" type="search" placeholder="Search" aria-label="Search drawings" autocomplete="off"></div>
     <div id="hmList"></div>
     <h2>Help</h2>
     
     <div class="hm-row lnk" data-hm="dwg" role="button" tabindex="0"><svg viewBox="0 0 46 40"><path d="M8 2h20l8 8v28H8z" fill="none" stroke="#7a838d" stroke-width="2.4"/><path d="M14 22h16M14 28h12M14 16h8" stroke="#7a838d" stroke-width="2.4"/></svg><div><b>Have a DWG file?</b><small>How to open AutoCAD .dwg drawings</small></div></div>
     
-    <div class="hm-foot">WallCAD version <span id="hmVer"></span> · Created by Devendra Kumar · <button type="button" data-hm="about">About &amp; tutorials</button> · <button type="button" data-hm="help">How to use</button><br>Your drawings stay on this device. Download backups or save to Google Drive from inside a drawing (Menu › Save, backup and Google Drive).</div>
+    <div class="hm-foot">WallCAD version <span id="hmVer"></span> · Created by Devendra Kumar · <button type="button" data-hm="about">About &amp; tutorials</button> · <button type="button" data-hm="help">How to use</button><br>Your drawings stay on this device only. Download backups or save to Google Drive from inside a drawing (Menu › Save, backup and Google Drive).</div>
   </div></div>
   
 </div>
@@ -2240,12 +2243,13 @@ function openMenu(){
   openSheet('Menu',`<div class="menu">
    ${btn('m:savenow',icon('save')+'Save now')}${btn('m:home',icon('home')+'Close drawing (Home)')}${btn('m:projects',icon('layers')+'Projects')}${btn('m:new',icon('zin')+'New plan')}${btn('m:open',icon('open')+'Open file (.wallcad / .dxf)')}
    ${btn('m:three','<b style="font-size:12px;width:22px;display:inline-block">3D</b> 3D view')}${btn('m:obj',icon('export')+'Export 3D (OBJ)')}
-   ${btn('m:pdf',icon('export')+'Export PDF')}${btn('m:dxf',icon('export')+'Export DXF (AutoCAD)')}
+   ${btn('m:pdf',icon('export')+'Export PDF')}${btn('m:dxf',icon('export')+'Export DXF (AutoCAD)')}${window.AppSwitch?btn('m:lineo',icon('export')+'Send to LineoCAD'):''}
    ${btn('m:backup',icon('copy')+'Backup file')}
    ${btn('m:rename',icon('text')+'Rename plan')}${btn('m:qtp',icon('props')+'My tools panel')}${btn('m:settings',icon('props')+'Settings')}
    ${btn('m:sample',icon('room')+'Sample 2BHK')}${btn('m:help',icon('measure')+'How to use')}${btn('m:about',icon('text')+'About / Tutorials')}${btn('m:safe',icon('copy')+'Save, backup and Google Drive')}${btn('m:hist',icon('undo')+'Earlier versions')}
    ${btn('m:update',icon('undo').replace('<svg','<svg style="transform:scaleX(-1)"')+'Check for updates')}${INSTALL_EVT?btn('m:install',icon('zin')+'Install app'):''}</div>
-   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:WM.open,safe:()=>SAFE.sheet(),hist:()=>SAFE.history()})[a]()})})}
+   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:WM.open,safe:()=>SAFE.sheet(),hist:()=>SAFE.history(),lineo:sendToLineo})[a]()})})}
+function sendToLineo(){if(!window.AppSwitch)return;if(!doc.ents.length)return toast('Draw something first');saveDoc();let txt;try{txt=buildDXF()}catch(e){return toast('Couldn’t prepare the drawing')}AppSwitch.send(safeName(docTitle())+'.dxf',txt);track('send_to_lineo',{objects:doc.ents.length});toast('Opening in LineoCAD…',1800)}
 function openProjects(){saveDoc();SAFE.allPlans().then(extra=>openProjects2(extra))}
 function openProjects2(extra){const idx=loadIndex();for(const p of extra||[]){const i=idx.findIndex(x=>x.id===p.id);if(i<0)idx.push(p);else if(p.updated>idx[i].updated)idx[i]=p}idx.sort((a,b)=>b.updated-a.updated);
   openSheet('Projects',`<div class="list">${idx.map(p=>`<div class="item ${p.id===doc.id?'cur':''}"><div class="nm" data-open="${esc(p.id)}">${esc(p.name)}<small>${new Date(p.updated).toLocaleString()} · ${p.n||0} objects</small></div>${btn('dup','Copy','',`data-id="${esc(p.id)}"`)}${p.id!==doc.id?`<button class="b sq dng" data-rm="${esc(p.id)}">×</button>`:''}</div>`).join('')||'<p>No saved plans yet.</p>'}</div><div class="row">${btn('new','+ New plan','pri')}</div>`,s=>{
@@ -2268,11 +2272,11 @@ function openSettings(){
   <label>Tool panel position</label><select id="sDk"><option value="b" ${!S.dock||S.dock==='b'?'selected':''}>Bottom</option><option value="l" ${S.dock==='l'?'selected':''}>Left side</option><option value="r" ${S.dock==='r'?'selected':''}>Right side</option></select><div class="hint">You can also drag the ⠿ handle on the tool tabs. ▾ hides the tools for more drawing space.</div>
   <label>Touch cursor</label><select id="sAc"><option value="1" ${S.acadCur!==false?'selected':''}>AutoCAD style: crosshair stays, drag it, tap Tap</option><option value="0" ${S.acadCur===false?'selected':''}>Simple: hold, aim, lift to place</option></select>
   <label>Length & angle boxes at the cursor</label><select id="sDy"><option value="1" ${S.dyn!==false?'selected':''}>On (AutoCAD style)</option><option value="0" ${S.dyn===false?'selected':''}>Off</option></select>
-  <label>Performance meter (FPS)</label><select id="sFp"><option value="0" ${!S.fps?'selected':''}>Off</option><option value="1" ${S.fps?'selected':''}>On: real FPS and drawing demand</option></select><div class="hint">Shows at the top left of the drawing. Pan or zoom to measure. Tap it to reset. You can also type FPS.</div>
+  <label>Performance meter (FPS)</label><select id="sFp"><option value="0" ${!S.fps?'selected':''}>Off</option><option value="1" ${S.fps?'selected':''}>On: real FPS and drawing demand</option></select><div class="hint">Shows at the top left of the drawing. Pan or zoom to measure. Tap it to reset. You can also type FPS.</div>${typeof STATS!=='undefined'&&STATS.enabled!==undefined?`<label>Anonymous usage count</label><select id="sSt"><option value="1" ${(()=>{try{return localStorage.getItem('plancad.noStats')!=='1'}catch(e){return true}})()?'selected':''}>On</option><option value="0" ${(()=>{try{return localStorage.getItem('plancad.noStats')==='1'}catch(e){return false}})()?'selected':''}>Off</option></select><div class="hint">Counts visits and which features are used, with Google Analytics, so the app can be improved. No names, drawings or file names are sent.</div>`:''}
   <label>Drawn by (title block)</label><input id="sB" value="${esc(doc.set.by||'')}">
   <div class="row" style="margin-top:14px">${btn('ok','Save','pri')}</div>`,s=>{s.querySelector('[data-act=ok]').onclick=()=>{const v=id=>s.querySelector('#'+id).value;const nu=v('sU');if(nu!==doc.units){doc.units=nu;twCache.clear()}let t;
     if((t=parseLen(v('sW')))>0)doc.set.wallT=t;if((t=parseLen(v('sG')))>0)doc.set.grid=t;if((t=parseLen(v('sT')))>0)doc.set.textH=t;
-    S.canvas=v('sTh');applyCanvas();S.gridShow=v('sGs')==='1';doc.set.fill=v('sF');doc.set.wallPat=v('sWP');{const hs=parseLen(v('sWS'));if(hs>0)doc.set.hatchS=hs}doc.set.by=v('sB');if(own(ARROWS,v('sDA')))doc.set.dimArr=v('sDA');S.dyn=v('sDy')==='1';S.fps=v('sFp')==='1';FPSM.set(S.fps);S.acadCur=v('sAc')==='1';parkReset();S.dock=['b','l','r'].includes(v('sDk'))?v('sDk'):'b';applyDock();closeSheet();changed();refreshUI()}})}
+    S.canvas=v('sTh');applyCanvas();S.gridShow=v('sGs')==='1';doc.set.fill=v('sF');doc.set.wallPat=v('sWP');{const hs=parseLen(v('sWS'));if(hs>0)doc.set.hatchS=hs}doc.set.by=v('sB');if(own(ARROWS,v('sDA')))doc.set.dimArr=v('sDA');S.dyn=v('sDy')==='1';S.fps=v('sFp')==='1';FPSM.set(S.fps);try{const st=document.getElementById('sSt');if(st&&typeof STATS!=='undefined')STATS.set(st.value==='1')}catch(e){}S.acadCur=v('sAc')==='1';parkReset();S.dock=['b','l','r'].includes(v('sDk'))?v('sDk'):'b';applyDock();closeSheet();changed();refreshUI()}})}
 function openHelp(){openSheet('How to use',`<ol style="padding-left:18px;margin:0">
 <li><b>Draw walls:</b> Draw › Wall. Tap the start point, then tap each corner. Or type a length (<kbd>12 6</kbd> = 12'-6", <kbd>10</kbd> = 10') and tap an arrow → ↑ ← ↓. Tap <b>Close</b> to finish a room loop.</li>
 <li><b>Big drawings (up to about 20 MB DXF):</b> while you pan or zoom, WallCAD moves a picture of the drawing so it stays smooth, then redraws it sharp when you stop. Big plans save in the app’s own storage, and opening one can take a few seconds.</li>
@@ -2315,7 +2319,7 @@ async function saveFile(name,data,mime){
   try{const f=new File([blob],name,{type:mime});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast('Shared '+name);return}}catch(e){if(e&&e.name==='AbortError')return}
   try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);toast('Download started: '+name+' · check your Downloads folder',3000)}catch(e){toast('This view can’t save files')}}
 const safeName=s=>(s||'plan').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')||'plan';
-function backup(){saveDoc();saveFile(safeName(doc.name)+'.wallcad',JSON.stringify(doc),'application/json');SAFE.backedUp()}
+function backup(){track('backup');saveDoc();saveFile(safeName(doc.name)+'.wallcad',JSON.stringify(doc),'application/json');SAFE.backedUp()}
 $('#fileIn').addEventListener('change',ev=>{pickGot=true;const f=ev.target.files[0];ev.target.value='';if(f)openDrawingFile(f)});
 
 /* ================= open drawings: WallCAD backup, AutoCAD DXF (import), DWG (guidance) ================= */
@@ -2481,7 +2485,7 @@ function importHelp(){openSheet('Import a drawing',`<p style="margin-top:0">The 
   window.addEventListener('dragover',e=>{if(!has(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
   window.addEventListener('dragleave',e=>{if(!has(e))return;if(--n<=0){n=0;ov.classList.remove('show')}});
   window.addEventListener('drop',e=>{if(!has(e))return;e.preventDefault();n=0;ov.classList.remove('show');const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){closeSheet();openDrawingFile(f)}})})();
-function importDXFText(txt,fname,after){let D;try{D=DXFIN.parse(txt)}catch(e){return toast(e.message||'That DXF file can’t be read',3500)}try{$('#toast').classList.remove('show')}catch(e){}
+function importDXFText(txt,fname,after){track('dxf_import',{size_kb:Math.round((txt&&txt.length||0)/1024)});let D;try{D=DXFIN.parse(txt)}catch(e){return toast(e.message||'That DXF file can’t be read',3500)}try{$('#toast').classList.remove('show')}catch(e){}
   if(!D.ents.length&&!Object.keys(D.blocks).length)return toast('No drawing found in that DXF file',3000);
   const gu=DXFIN.guessUnits(D),U={4:'Millimetres',5:'Centimetres',6:'Metres',1:'Inches',2:'Feet'};const nm0=String(fname||'Drawing').replace(/\.[^.]+$/,'').slice(0,80)||'Drawing';
   openSheet('Open DXF drawing',`<p style="margin-top:0"><b>${esc(fname||'')}</b> · ${D.ents.length} objects, ${D.layers.length} layers, ${Object.keys(D.blocks).filter(k=>!k.startsWith('*')).length} blocks</p>
@@ -2600,7 +2604,7 @@ function openExport(){
     s.querySelectorAll('select').forEach(x=>x.onchange=info);
     s.querySelector('#eA').onchange=()=>{expMode=s.querySelector('#eA').value;if(expMode==='pick'&&!printArea)return pick();if(expMode==='sel')s.querySelector('#eF').value='hide';info()};
     const rp=s.querySelector('[data-act=repick]');if(rp)rp.onclick=pick;info();
-    s.querySelector('[data-act=go]').onclick=()=>{const o=val();Object.assign(doc.set,{pdfMargin:o.margin,plainPdf:o.plain,paper:o.paper,orient:o.orient,scale:o.scale,fitChosen:o.scale==='fit',orientChosen:o.orient!=='auto',by:o.by,mono:o.mono});saveSoon();if(o.areaMode==='sel'&&!sel.size)return toast('Select the objects to print first');const r=buildPDF(o);if(!r)return toast(o.areaMode==='pick'?'Pick an area first':'Nothing to export');closeSheet();saveFile(safeName(o.title)+'.pdf',new Blob([r.bytes],{type:'application/pdf'}),'application/pdf')}})}
+    s.querySelector('[data-act=go]').onclick=()=>{const o=val();track('pdf_export',{paper:o.paper});Object.assign(doc.set,{pdfMargin:o.margin,plainPdf:o.plain,paper:o.paper,orient:o.orient,scale:o.scale,fitChosen:o.scale==='fit',orientChosen:o.orient!=='auto',by:o.by,mono:o.mono});saveSoon();if(o.areaMode==='sel'&&!sel.size)return toast('Select the objects to print first');const r=buildPDF(o);if(!r)return toast(o.areaMode==='pick'?'Pick an area first':'Nothing to export');closeSheet();saveFile(safeName(o.title)+'.pdf',new Blob([r.bytes],{type:'application/pdf'}),'application/pdf')}})}
 
 /* DXF (AutoCAD 2010 format: layers, colours, line types, real hatches, blocks and dimensions) */
 const DXF_TPL=`0
@@ -6794,7 +6798,7 @@ function zipOne(name,u8){const nm=new TextEncoder().encode(name),crc=crc32(u8),l
   ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,crc,true);ch.setUint32(20,u8.length,true);ch.setUint32(24,u8.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,0,true);
   const cdOff=30+nm.length+u8.length,cdLen=46+nm.length;ed.setUint32(0,0x06054b50,true);ed.setUint16(8,1,true);ed.setUint16(10,1,true);ed.setUint32(12,cdLen,true);ed.setUint32(16,cdOff,true);
   return new Blob([lh.buffer,nm,u8,ch.buffer,nm,ed.buffer],{type:'application/zip'})}
-function exportDXF(){if(!doc.ents.length)return toast('Draw something first');const txt=buildDXF(),nm=safeName(docTitle())+'.dxf';if(DL)saveFile(safeName(docTitle())+'_dxf.zip',zipOne(nm,new TextEncoder().encode(txt)),'application/zip');else saveFile(nm,new Blob([txt],{type:'application/dxf'}),'application/dxf')}
+function exportDXF(){if(!doc.ents.length)return toast('Draw something first');track('dxf_export');const txt=buildDXF(),nm=safeName(docTitle())+'.dxf';if(DL)saveFile(safeName(docTitle())+'_dxf.zip',zipOne(nm,new TextEncoder().encode(txt)),'application/zip');else saveFile(nm,new Blob([txt],{type:'application/dxf'}),'application/dxf')}
 
 /* ================= sample ================= */
 function makeSample(){
@@ -7249,7 +7253,7 @@ function open3D(scope){{const pp=$('#v3pp');if(pp)pp.style.display='none'}if(V3.
   if(!V3.G){try{V3.G=gl3init($('#cv3'))}catch(e){V3.G=null}}
   if(!V3.G){ov.classList.remove('show');V3.on=false;openSheet('3D not available',`<p>This browser can’t show 3D graphics (WebGL is turned off or not supported).</p><p>Try Chrome on your phone or PC. You can still export the 3D model (OBJ) from Menu.</p>`);return}
   V3.mode='orbit';V3.cut=0;V3.elev=null;if(V3.flTop!=null&&V3.flTop>=doc.floors.length)V3.flTop=null;v3rebuild();V3.yaw=-2.2;V3.pitch=0.55;v3fit(false);v3ui();v3req()}
-function open3DChoose(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first, then open 3D',2500);const n=sel.size;
+function open3DChoose(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first, then open 3D',2500);track('view_3d');const n=sel.size;
   openSheet('3D view',`<p>What do you want to see in 3D?</p><div style="display:grid;gap:8px">${btn('all','Whole drawing','pri')}${btn('area','Pick an area on the plan')}${btn('sel',n?'Selected items ('+n+')':'Selected items')}</div><div class="hint"><b>Pick an area</b>: tap two corners of a box. Only walls, doors, windows, rooms and furniture inside the box are built in 3D, and walls are cut at the box edge.<br><b>Selected items</b>: select walls with the Select tool first. Doors and windows on those walls come along automatically.</div>`,s=>{
   s.querySelector('[data-act=all]').onclick=()=>{closeSheet();open3D(null)};
   s.querySelector('[data-act=area]').onclick=()=>{closeSheet();if(V3.on)close3D();setTool('box3d')};
@@ -7323,33 +7327,36 @@ const SAFE=(function(){let dbP=null,state='ok',lsWarned=false,histT={},sess=Date
   function label(){return state==='pend'?'Saving…':state==='bad'?'Not saved ⚠':'Saved ✓'}
   function cls(){return state==='bad'?'bad':state==='ok'?'ok':''}
   function setState(s){state=s;const el=$('#svst');if(el){el.textContent=label();el.className=cls()}}
-  function bar(kind,t,sub){const b=$('#bkbar');b.classList.toggle('err',kind==='err');$('#bkT').textContent=t;$('#bkS').textContent=sub;b.classList.add('show')}
+  let barFn=null;function bar(kind,t,sub,lab,fn){barFn=fn||null;$('#bkGo').textContent=lab||'Download backup';const b=$('#bkbar');b.classList.toggle('err',kind==='err');$('#bkT').textContent=t;$('#bkS').textContent=sub;b.classList.add('show')}
   function hideBar(){$('#bkbar').classList.remove('show')}
   function mirror(ent,json,lsOK){
     ready.then(()=>req('plans','readwrite',s=>s.put(Object.assign({},ent,{json})))).then(r=>{const ok=lsOK===true||!!r;setState(ok?'ok':'bad');if(lsOK===false&&r&&!lsWarned){lsWarned=true;toast('Browser storage is nearly full · WallCAD keeps saving to its backup database. Please download a backup.',4500)}
       if(!ok)bar('err','Not saved on this device','Storage is full or blocked. Download a backup now so this plan is not lost.');else if($('#bkbar').classList.contains('err'))hideBar();
       if(r)req('meta','readwrite',s=>s.put(ent.id,'last'));
       const t=Date.now();const big=json.length>LS_MAX;if(r&&t-(histT[ent.id]||0)>(big?10:3)*60*1000){histT[ent.id]=t;addHist(ent,json,big?5:30)}
-      if(fileH&&fileFor===ent.id&&t-fileT>120000)writeFile(json,true);remind()})}
+      if(fileH&&fileFor===ent.id&&t-fileT>60000)writeFile(json,true);remind()})}
   function addHist(ent,json,keep){keep=keep||30;return req('hist','readwrite',s=>s.add({pid:ent.id,t:Date.now(),n:ent.n,name:ent.name,json})).then(()=>req('hist','readonly',s=>s.index('pid').getAllKeys(ent.id))).then(keys=>{if(keys&&keys.length>keep){const old=keys.slice(0,keys.length-keep);req('hist','readwrite',s=>{old.forEach(k=>s.delete(k));return null})}})}
-  function remind(){try{if(!doc||doc.ents.length<15||Date.now()-sess<20*60*1000)return;const lb=+store.get(BK+doc.id)||0,lr=+store.get(KEY+'bkrem')||0;if(Date.now()-lb<24*3600e3||Date.now()-lr<24*3600e3)return;store.set(KEY+'bkrem',String(Date.now()));
-    bar('warn','Keep a copy of “'+doc.name+'”','Download a backup file or save it to Google Drive, in case this browser’s data is ever cleared.')}catch(e){}}
+  function remind(){try{if(!doc||doc.__gone||doc.ents.length<15||Date.now()-sess<20*60*1000)return;const bb=$('#bkbar');if(bb.classList.contains('show')&&bb.classList.contains('err'))return;const now=Date.now(),lb=+store.get(BK+doc.id)||0,lr=+store.get(KEY+'bkrem')||0;if(now-lb<24*3600e3||now-lr<24*3600e3)return;store.set(KEY+'bkrem',String(now));
+    const pc=!!(window.showSaveFilePicker&&!inFrame()),linked=!!(fileH&&fileFor===doc.id);
+    if(linked)bar('warn','Allow WallCAD to save “'+doc.name+'” to its file','One tap lets it keep the file up to date again.','Allow',()=>writeFile(JSON.stringify(doc),false));
+    else if(pc)bar('warn','Save “'+doc.name+'” to a file automatically','Choose a file once (a Google Drive folder works too). WallCAD then keeps it updated every minute.','Choose file',()=>saveToFile(true));
+    else bar('warn','Keep a copy of “'+doc.name+'”','This plan is stored only in this browser. Clearing the browser’s data deletes it. Download a backup, or share it to Google Drive.')}catch(e){}}
   function backedUp(){if(doc)store.set(BK+doc.id,String(Date.now()));if(!$('#bkbar').classList.contains('err'))hideBar()}
   async function writeFile(json,quiet){try{if(fileH.queryPermission&&(await fileH.queryPermission({mode:'readwrite'}))!=='granted'){if(quiet)return false;if((await fileH.requestPermission({mode:'readwrite'}))!=='granted')return false}const w=await fileH.createWritable();await w.write(json);await w.close();fileT=Date.now();backedUp();if(!quiet)toast('Saved to '+fileH.name+' ✓',1800);return true}catch(e){if(!quiet)toast('Couldn’t write to '+(fileH&&fileH.name||'the file'),2500);return false}}
   async function saveToFile(ask){saveDoc();const json=JSON.stringify(doc);
     if(window.showSaveFilePicker&&!inFrame()){if(fileH&&fileFor===doc.id&&!ask)return writeFile(json,false);
-      try{fileH=await window.showSaveFilePicker({suggestedName:safeName(doc.name)+'.wallcad',types:[{description:'WallCAD plan',accept:{'application/json':['.wallcad']}}]});fileFor=doc.id;return writeFile(json,false)}catch(e){if(e&&e.name==='AbortError')return false;fileH=null}}
+      try{fileH=await window.showSaveFilePicker({suggestedName:safeName(doc.name)+'.wallcad',types:[{description:'WallCAD plan',accept:{'application/json':['.wallcad']}}]});fileFor=doc.id;req('meta','readwrite',st=>st.put({h:fileH,id:doc.id},'fh'));return writeFile(json,false)}catch(e){if(e&&e.name==='AbortError')return false;fileH=null}}
     backup();return true}
   function drive(){const phone=touchUI&&navigator.canShare;
     if(phone){backup();return}
-    if(window.showSaveFilePicker&&!inFrame()){openSheet('Save to Google Drive',`<p><b>With Google Drive for desktop</b> (Drive shows as a drive letter like G: in File Explorer): pick a folder inside your Google Drive in the next window. WallCAD then saves there on every Ctrl+S and automatically every 2 minutes, and Google Drive uploads it.</p><p><b>Without it:</b> download the file, then upload it at drive.google.com.</p><div class="row">${btn('pick','Choose Drive folder','pri')}${btn('dl','Download and open Drive')}</div>`,s=>{
+    if(window.showSaveFilePicker&&!inFrame()){openSheet('Save to Google Drive',`<p><b>With Google Drive for desktop</b> (Drive shows as a drive letter like G: in File Explorer): pick a folder inside your Google Drive in the next window. WallCAD then saves there on every Ctrl+S and automatically every minute, and Google Drive uploads it.</p><p><b>Without it:</b> download the file, then upload it at drive.google.com.</p><div class="row">${btn('pick','Choose Drive folder','pri')}${btn('dl','Download and open Drive')}</div>`,s=>{
       s.querySelector('[data-act=pick]').onclick=()=>{closeSheet();saveToFile(true)};s.querySelector('[data-act=dl]').onclick=()=>{closeSheet();backup();window.open('https://drive.google.com/drive/my-drive','_blank','noopener')}});return}
     backup();setTimeout(()=>window.open('https://drive.google.com/drive/my-drive','_blank','noopener'),600);toast('Upload the downloaded .wallcad file to Google Drive',3500)}
   async function sheet(){saveDoc();let used='',quota='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();used=(e.usage/1048576).toFixed(1);quota=(e.quota/1048576/1024).toFixed(1)}}catch(e){}
     const lb=+store.get(BK+doc.id)||0,pc=!!(window.showSaveFilePicker&&!inFrame()),phone=touchUI&&!!navigator.canShare;
     openSheet('Save, backup and Google Drive',`<div class="hint" style="margin-top:0;line-height:1.6"><b>Autosave: on.</b> Every change is saved on this device within a second, in two places (browser storage and a backup database). Earlier versions are kept too.<br>
       <b>Protected from automatic clean-up:</b> ${persisted?'yes':'not confirmed by this browser (install the app to improve this)'}<br>${used?`<b>Space used:</b> ${used} MB of about ${quota} GB<br>`:''}
-      <b>Last backup file:</b> ${lb?new Date(lb).toLocaleString():'never'}${fileH&&fileFor===doc.id?'<br><b>Linked file:</b> '+esc(fileH.name)+' (saved automatically every 2 minutes)':''}</div>
+      <b>Last backup file:</b> ${lb?new Date(lb).toLocaleString():'never'}${fileH&&fileFor===doc.id?'<br><b>Linked file:</b> '+esc(fileH.name)+' (saved automatically every minute)':''}</div>
       <div style="display:grid;gap:8px;margin-top:12px">${pc?btn('file',fileH&&fileFor===doc.id?'Save to '+esc(fileH.name)+' (Ctrl+S)':'Save to a file on this PC (Ctrl+S)','pri'):''}${btn('drive',phone?'Save to Google Drive (share › Drive)':'Save to Google Drive')}${btn('dl','Download backup file')}${btn('hist','Earlier versions')}${btn('open','Open a saved .wallcad file')}</div>
       <div class="hint">Clearing the browser’s data, resetting the phone or a broken PC deletes plans stored in the browser. A backup file or Google Drive copy is your safety net, so keep one for important plans.</div>`,s=>{
       const on=(k,f)=>{const b=s.querySelector('[data-act='+k+']');if(b)b.onclick=()=>{closeSheet();f()}};on('file',()=>saveToFile(false));on('drive',drive);on('dl',backup);on('hist',history);on('open',()=>$('#fileIn').click())})}
@@ -7361,9 +7368,9 @@ const SAFE=(function(){let dbP=null,state='ok',lsWarned=false,histT={},sess=Date
     try{if(navigator.storage&&navigator.storage.persisted)navigator.storage.persisted().then(p=>p||(navigator.storage.persist?navigator.storage.persist():false)).then(v=>{persisted=!!v}).catch(()=>{})}catch(e){}
     req('meta','readonly',s=>s.get('last')).then(last=>{const want=hadLast?lastLS:(last||id);return want?req('plans','readonly',s=>s.get(want)):null}).then(r=>{
       if(r&&r.json&&(r.id!==id||(r.updated||0)>lsUpd+1000)){try{const d=JSON.parse(r.json);loadDoc(d);if(!(r.id!==id&&r.json.length>LS_MAX))toast(r.id!==id?'Your last plan “'+(d.name||'')+'” was recovered':'Recovered your latest changes',3000)}catch(e){}}
-    }).finally(()=>{if(doc&&doc.__ph){delete doc.__ph;delete doc.__gone;toast('Your last plan couldn’t be opened · use Home or Restore backup',4000)}readyRes();setState('ok')})}
+    }).finally(()=>{try{req('meta','readonly',st=>st.get('fh')).then(v=>{if(v&&v.h&&doc&&v.id===doc.id&&!fileH){fileH=v.h;fileFor=v.id;if(fileH.queryPermission)fileH.queryPermission({mode:'readwrite'}).then(q=>{if(q!=='granted')setTimeout(()=>{const bb=$('#bkbar');if(!bb.classList.contains('show'))bar('warn','Allow WallCAD to save “'+doc.name+'” to its file','One tap lets it keep the file up to date again.','Allow',()=>writeFile(JSON.stringify(doc),false))},6000)})}})}catch(e){}if(doc&&doc.__ph){delete doc.__ph;delete doc.__gone;toast('Your last plan couldn’t be opened · use Home or Restore backup',4000)}readyRes();setState('ok')})}
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='s'||e.key==='S')){e.preventDefault();e.stopPropagation();saveToFile(e.shiftKey)}},true);
-  $('#bkGo').onclick=()=>{hideBar();backup()};$('#bkX').onclick=()=>{hideBar();toast('You can back up any time from Menu › Save, backup and Google Drive',3000)};
+  $('#bkGo').onclick=()=>{hideBar();(barFn||backup)()};$('#bkX').onclick=()=>{hideBar();toast('You can back up any time from Menu › Save, backup and Google Drive',3000)};
   return{mirror,pending:()=>{if(state!=='bad')setState('pend')},label,cls,backedUp,allPlans:()=>req('plans','readonly',s=>s.getAll()).then(a=>(a||[]).map(p=>({id:p.id,name:p.name,updated:p.updated,units:p.units,n:p.n}))).then(a=>IS_APP?APPFS.list(new Set(a.map(x=>x.id))).then(f=>{for(const p of f)if(!a.some(x=>x.id===p.id))a.push(p);return a}):a),
     get:id=>req('plans','readonly',s=>s.get(id)).then(r=>r||(IS_APP?APPFS.load(id).then(j=>j?{id,json:j,updated:(()=>{try{return JSON.parse(j).updated||0}catch(e){return 0}})()}:null):null)),forget:id=>req('plans','readwrite',s=>s.delete(id)).then(()=>req('hist','readonly',s=>s.index('pid').getAllKeys(id))).then(k=>k&&k.length?req('hist','readwrite',s=>{k.forEach(x=>s.delete(x));return null}):null),
     sheet,history,boot,saveToFile,drive}})();
@@ -7624,6 +7631,25 @@ window.addEventListener('resize',resize);document.addEventListener('visibilitych
   CMD.init();placeChips();QTP.init();PAL.init();refWrap();try{afterUpdateCheck()}catch(e){}window.addEventListener('resize',placeChips);
 })();
 window.WallCAD=window.PlanCAD={get doc(){return doc},_draw:()=>{draw()},_inv:()=>invalidate(),_snap:(x,y)=>snapPoint(s2w(x,y),null,"full"),setTool,buildPDF,buildDXF,view:()=>view,zoomFit,makeSample,loadDoc};
+/* Anonymous usage count (Google Analytics 4).
+   Counts visits and a few feature uses. No names, no drawings, no file names are sent.
+   Not used when the app is opened from a file on the computer, on a test server, or inside the Android app. */
+const STATS=(function(){
+  const ID='G-EE4CX0N9WW';
+  const host=location.hostname,web=location.protocol==='https:'&&host&&host!=='localhost'&&!/^127\./.test(host);
+  const off=()=>{try{return localStorage.getItem('plancad.noStats')==='1'}catch(e){return false}};
+  let on=false;
+  function start(){if(on||!web||IS_APP||off())return;on=true;
+    window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,app_variant:window.AppSwitch?'combined':'wallcad',app_version:typeof APP_LABEL!=='undefined'?APP_LABEL:''});
+    const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.onerror=()=>{};document.head.appendChild(s)}
+  function ev(name,p){if(!on)return;try{gtag('event',name,Object.assign({app_variant:window.AppSwitch?'combined':'wallcad'},p||{}))}catch(e){}}
+  function set(v){try{localStorage.setItem('plancad.noStats',v?'0':'1')}catch(e){}if(v)start()}
+  setTimeout(start,1500);
+  return{ev,set,enabled:()=>web&&!IS_APP&&!off()};
+})();
+function track(name,p){try{STATS.ev(name,p)}catch(e){}}
 </script>
 </body>
 </html>

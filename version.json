@@ -8,6 +8,8 @@
     "Everything from before stays: walls, blocks, DXF, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.",
     "Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.",
     "DXF text from AutoCAD now comes in upright, in the right place and in its own colour.",
-    "New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand."
+    "New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand.",
+    "Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (Google Drive folder works too).",
+    "Anonymous usage count (no names or drawings sent). You can turn it off in Settings."
   ]
 }

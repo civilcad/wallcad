@@ -34,6 +34,10 @@ self.addEventListener('fetch', event => {
   if (url.searchParams.has('fresh') || req.cache === 'reload' || req.cache === 'no-store') return;   // update downloads go to the website
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
+    if (url.pathname.endsWith('/lineo.html')) {   // second app: loaded only when chosen, then kept for offline use
+      try { const r = await fetch(req); if (r.ok) cache.put('lineo.html', r.clone()); return r; }
+      catch (e) { const hit = await cache.match('lineo.html'); if (hit) return hit; return new Response('<h3 style="font-family:sans-serif">LineoCAD needs internet the first time you open it.</h3>', { headers: { 'Content-Type': 'text/html' } }); }
+    }
     if (req.mode === 'navigate') {
       const hit = await cache.match('./') || await cache.match('index.html');
       if (hit) return hit;
