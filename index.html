@@ -1116,7 +1116,7 @@ function osm(k){if(k==='wall')return true;const o=S.osm&&typeof S.osm==='object'
 function circCirc(c1,r1,c2,r2){const d=dist(c1,c2);if(d<1e-9||d>r1+r2+1e-9||d<Math.abs(r1-r2)-1e-9)return[];const a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),m=add(c1,mul(sub(c2,c1),a/d)),n=perp(nrm(sub(c2,c1)));return h<1e-9?[m]:[add(m,mul(n,h)),sub(m,mul(n,h))]}
 const onCirc=(C,p)=>C.full||angIn(ang(C.c,p),C.a0,C.a1);
 function angLockDeg(){if(!T||!['line','wall','pline','rail'].includes(T.name))return null;const el=$('#inAng');if(!el)return null;const v=el.value.trim();if(v===''||isNaN(+v))return null;return +v+(st.refAng!=null?st.refAng:0)}
-function snapPoint(raw,base,mode){const r=mode==='none'?snapPoint0(raw,base,mode):magnetize(snapPoint0(raw,base,mode),raw,base);const ad=base&&mode!=='none'?angLockDeg():null;if(ad==null)return r;
+function snapPoint(raw,base,mode){const r0=mode==='none'?null:snapPoint0(raw,base,mode);if(r0&&(r0.kind==='end'||r0.kind==='int'||r0.kind==='mid')&&typeof acqAdd==='function'&&magTools())acqAdd(r0.p);const r=mode==='none'?snapPoint0(raw,base,mode):magnetize(r0,raw,base);const ad=base&&mode!=='none'?angLockDeg():null;if(ad==null)return r;
   const a=ad*D2R,u=V(Math.cos(a),Math.sin(a));let t=(r.p.x-base.x)*u.x+(r.p.y-base.y)*u.y;if(r.kind==='free'||r.kind==='grid'){if(S.grid){const g=snapStep();t=Math.round(t/g)*g}}return{p:V(base.x+u.x*t,base.y+u.y*t),kind:'ang'}}
 function snapPoint0(raw,base,mode){
   mode=mode||'full';const Rw=20/view.z;
@@ -1960,18 +1960,34 @@ function magAnchors(raw,R){const out=[],seen=new Set(),add=p=>{if(!p)return;cons
     if(out.length>1500)break}
   for(const q of wallData().quads){if(out.length>2500)break;for(const p of q.pts)if(inV(p))add(p)}
   return out}
-function magnetize(r,raw,base){MAG=null;if(S.magnet===false||!magTools()||S.ortho)return r;if(r.kind!=='free')return r;
-  const R=(touchUI?26:14)/view.z,A=magAnchors(raw,R);let bx=null,by=null;
-  for(const a of A){if(base&&dist(a,base)<1e-6&&!(st.pts&&st.pts.length>2&&a===st.pts[0]))continue;const dx=Math.abs(raw.x-a.x),dy=Math.abs(raw.y-a.y);
-    if(dx<R&&(!bx||dx<bx.d))bx={d:dx,a};if(dy<R&&(!by||dy<by.d))by={d:dy,a}}
+/* Points the user has "acquired" (like AutoCAD object snap tracking): the start of the current line/wall,
+   its corners, and end points the cursor rests on. Tracking lines from these win over other points. */
+const ACQ={pts:[],tool:null};
+function acqReset(){ACQ.pts=[];ACQ.tool=T}
+function acqAdd(p){if(!p)return;if(ACQ.tool!==T)acqReset();if(ACQ.pts.some(q=>dist(q,p)<1e-6))return;ACQ.pts.push(V(p.x,p.y));if(ACQ.pts.length>7)ACQ.pts.shift()}
+function magnetize(r,raw,base){MAG=null;if(S.magnet===false||!magTools())return r;if(r.kind!=='free'&&r.kind!=='grid')return r;
+  if(ACQ.tool!==T)acqReset();
+  const R=(touchUI?26:14)/view.z,A=magAnchors(raw,R*1.6),acq=new Set();
+  for(const p of (st.pts||[]))acq.add(Math.round(p.x)+','+Math.round(p.y));for(const p of ACQ.pts)acq.add(Math.round(p.x)+','+Math.round(p.y));
+  for(const p of ACQ.pts)if(!A.some(a=>dist(a,p)<1e-6))A.push(p);
+  const g=S.grid?snapStep():0,rg=v=>g?Math.round(v/g)*g:v;
+  let bx=null,by=null;
+  for(const a of A){if(base&&dist(a,base)<1e-6&&!(st.pts&&st.pts.length>2&&a===st.pts[0]))continue;
+    const isA=acq.has(Math.round(a.x)+','+Math.round(a.y)),Ra=isA?R*1.6:R,bonus=isA?R*0.6:0;
+    const dx=Math.abs(raw.x-a.x),dy=Math.abs(raw.y-a.y);
+    if(dx<Ra&&(!bx||dx-bonus<bx.s))bx={d:dx,s:dx-bonus,a};if(dy<Ra&&(!by||dy-bonus<by.s))by={d:dy,s:dy-bonus,a}}
   let p=V(raw.x,raw.y),guides=[],angDeg=null,kind='free';
+  if(S.ortho){ // ORTHO on: keep the line straight, and still line it up with a tracked point
+    if(!base)return r;const hz=Math.abs(raw.x-base.x)>=Math.abs(raw.y-base.y);
+    if(hz&&bx){p=V(bx.a.x,base.y);guides.push([bx.a,p]);kind='mag'}else if(!hz&&by){p=V(base.x,by.a.y);guides.push([by.a,p]);kind='mag'}
+    if(kind!=='mag')return r;MAG={guides,ang:hz?0:90};return{p,kind:'mag'}}
   // polar 15° steps from the previous point
   let pol=null;if(base){const L=dist(base,raw);if(L>R*1.5){const a=Math.atan2(raw.y-base.y,raw.x-base.x),st15=15*D2R,ra=Math.round(a/st15)*st15,off=Math.abs(Math.sin(a-ra))*L;if(off<R)pol={a:ra}}}
   if(pol&&(bx||by)){const u=V(Math.cos(pol.a),Math.sin(pol.a));if(bx&&Math.abs(u.x)>0.05){const t=(bx.a.x-base.x)/u.x;p=add(base,mul(u,t));guides.push([bx.a,p])}else if(by&&Math.abs(u.y)>0.05){const t=(by.a.y-base.y)/u.y;p=add(base,mul(u,t));guides.push([by.a,p])}else{const t=dot(sub(raw,base),u);p=add(base,mul(u,t))}guides.push([base,p]);angDeg=pol.a/D2R;kind='mag'}
   else if(bx&&by){p=V(bx.a.x,by.a.y);guides.push([bx.a,p],[by.a,p]);kind='mag'}
-  else if(pol){const u=V(Math.cos(pol.a),Math.sin(pol.a));let t=dot(sub(raw,base),u);const q=isFt()?25.4:10;t=Math.round(t/q)*q;p=add(base,mul(u,t));guides.push([base,add(base,mul(u,t+Math.max(W,H)/view.z))]);angDeg=pol.a/D2R;kind='mag'}
-  else if(bx){p=V(bx.a.x,raw.y);guides.push([bx.a,p]);kind='mag'}
-  else if(by){p=V(raw.x,by.a.y);guides.push([by.a,p]);kind='mag'}
+  else if(pol){const u=V(Math.cos(pol.a),Math.sin(pol.a));let t=dot(sub(raw,base),u);const q=g||(isFt()?25.4:10);t=Math.round(t/q)*q;p=add(base,mul(u,t));guides.push([base,add(base,mul(u,t+Math.max(W,H)/view.z))]);angDeg=pol.a/D2R;kind='mag'}
+  else if(bx){p=V(bx.a.x,rg(raw.y));guides.push([bx.a,p]);kind='mag'}
+  else if(by){p=V(rg(raw.x),by.a.y);guides.push([by.a,p]);kind='mag'}
   if(kind!=='mag')return r;MAG={guides,ang:angDeg};return{p,kind:'mag'}}
 /* ===== Smart dimensions (like magicplan): tap the length or the distance to a parallel line to type an exact value ===== */
 function dragDrawOn(){return S.dragDraw!==false&&touchUI&&!!T&&(T.name==='line'||T.name==='wall')}
@@ -2027,9 +2043,10 @@ function editChainLen(){const n=st.pts.length;if(n<2)return;const a=st.pts[n-2],
 function editOffset(e,q){const g=gapOf(e,q),both=e.type==='wall'||q.o.type==='wall',u=nrm(sub(e.b,e.a)),n=perp(u);
   askLength(both?'Clear gap to the other wall':'Distance to the parallel line',g,(v,a)=>{const extra=Math.abs(q.d)-g,want=v+extra,mv=q.d-Math.sign(q.d)*want,d=mul(n,mv);commit();
     if(a==='copy'){const c=clone(e);delete c.id;c.a=add(c.a,d);c.b=add(c.b,d);const ne=addEnt(c);sel.clear();sel.add(ne.id)}else{e.a=add(e.a,d);e.b=add(e.b,d)}changed();refreshUI();toast((a==='copy'?'Copy made at ':'Moved to ')+fmtLenU(v),1400)},[['move','Move'],['copy','Copy (offset)']],both?'Clear gap = face to face. Move this one, or make a copy at that distance.':'Move this line, or make a copy at that distance.')}
-function drawMagnet(){if(!MAG||!cursor||cursor.kind!=='mag')return;ctx.save();ctx.strokeStyle='#22c55e';ctx.lineWidth=1;ctx.setLineDash([6,5]);ctx.beginPath();
+function drawMagnet(){if(T&&magTools()&&ACQ.tool===T&&ACQ.pts.length&&cursor&&S.magnet!==false){ctx.save();ctx.strokeStyle='#22c55e';ctx.lineWidth=1.5;for(const q of ACQ.pts){const s=w2s(q);ctx.beginPath();ctx.moveTo(s.x-5,s.y);ctx.lineTo(s.x+5,s.y);ctx.moveTo(s.x,s.y-5);ctx.lineTo(s.x,s.y+5);ctx.stroke()}ctx.restore()}
+  if(!MAG||!cursor||cursor.kind!=='mag')return;ctx.save();ctx.strokeStyle='#22c55e';ctx.lineWidth=1;ctx.setLineDash([6,5]);ctx.beginPath();
   for(const[a,b]of MAG.guides){const sa=w2s(a),sb=w2s(b);const dx=sb.x-sa.x,dy=sb.y-sa.y,L=Math.hypot(dx,dy)||1,ex=dx/L*40,ey=dy/L*40;ctx.moveTo(sa.x-ex,sa.y-ey);ctx.lineTo(sb.x+ex,sb.y+ey)}ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#22c55e';for(const[a]of MAG.guides){const sa=w2s(a);ctx.fillRect(sa.x-3,sa.y-3,6,6)}
+  ctx.strokeStyle='#22c55e';ctx.lineWidth=1.5;for(const[a]of MAG.guides){const sa=w2s(a);ctx.strokeRect(sa.x-4,sa.y-4,8,8)}
   const s=w2s(cursor.p);ctx.strokeStyle='#22c55e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x-7,s.y);ctx.lineTo(s.x+7,s.y);ctx.moveTo(s.x,s.y-7);ctx.lineTo(s.x,s.y+7);ctx.stroke();ctx.restore()}
 /* magnifier loupe while drawing with a finger */
 function drawLoupe(){if(S.loupe===false||!touchUI||!cursor||selectMode()||!T||!T.draw)return;if(!gest||!['aim','draw','press','pmove','sdraw'].includes(gest.type))return;
@@ -6841,7 +6858,7 @@ const APPFS=(()=>{const T={};const FS=()=>NAT('Filesystem');
 if(IS_APP){document.documentElement.classList.add('is-app');
   try{const AP=NAT('App');if(AP)AP.addListener('backButton',()=>{if($('#ov').classList.contains('show'))return closeSheet();if(typeof V3!=='undefined'&&$('#v3').classList.contains('show')){try{close3D()}catch(e){}return}if(T&&T.name!=='select'){try{$('#cEsc').click()}catch(e){}return}if(typeof HOME!=='undefined'&&!HOME.visible()){saveDoc();HOME.show();return}AP.minimizeApp?AP.minimizeApp():AP.exitApp()});
     if(AP)AP.addListener('pause',()=>{try{saveDoc()}catch(e){}})}catch(e){}}
-const APP_VERSION='101';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
+const APP_VERSION='102';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
 const SHELL_CACHE='plancad-shell-2';
 const SHELL_FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
@@ -6861,6 +6878,7 @@ async function fetchRemote(){const r=await fetch((IS_APP?APP_URL:'')+'version.js
   return{version:v,notes,date:String(j.date||'').slice(0,20)}}
 /* ===== What's new after an update (v62) ===== */
 const CHANGES=[
+ ['102',['Magnet now works like AutoCAD tracking: a green dotted line lines your next point up exactly with the start point and other corners, also with GRID or ORTHO on.']],
  ['101',['Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (a Google Drive folder works too).','Anonymous usage count to help improve the app (no names, drawings or file names are sent). You can turn it off in Settings.']],
  ['100',['WallCAD 1.0: a fresh start. The app is now built from separate files, so new features come faster and more safely.','New Android app (APK) with sharp high-resolution drawing, smooth touch drawing, and plans also saved as files in the app\'s own storage.','Everything from before stays: walls, blocks, DXF import/export, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.','Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.','DXF text from AutoCAD now comes in upright, in the right place and in its own colour.','New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand.']]
 ];
