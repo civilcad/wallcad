@@ -1,15 +1,9 @@
 {
-  "version": "100",
-  "label": "1.0",
-  "date": "30 Nov 2026",
+  "version": "101",
+  "label": "1.1",
+  "date": "1 Dec 2026",
   "notes": [
-    "WallCAD 1.0: a fresh start, now built from separate files.",
-    "New Android app (APK) with sharp high-resolution drawing and plans saved as files on the phone.",
-    "Everything from before stays: walls, blocks, DXF, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.",
-    "Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.",
-    "DXF text from AutoCAD now comes in upright, in the right place and in its own colour.",
-    "New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand.",
-    "Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (Google Drive folder works too).",
-    "Anonymous usage count (no names or drawings sent). You can turn it off in Settings."
+    "Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (a Google Drive folder works too).",
+    "Anonymous usage count to help improve the app (no names, drawings or file names are sent). You can turn it off in Settings."
   ]
 }

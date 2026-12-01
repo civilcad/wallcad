@@ -6841,7 +6841,7 @@ const APPFS=(()=>{const T={};const FS=()=>NAT('Filesystem');
 if(IS_APP){document.documentElement.classList.add('is-app');
   try{const AP=NAT('App');if(AP)AP.addListener('backButton',()=>{if($('#ov').classList.contains('show'))return closeSheet();if(typeof V3!=='undefined'&&$('#v3').classList.contains('show')){try{close3D()}catch(e){}return}if(T&&T.name!=='select'){try{$('#cEsc').click()}catch(e){}return}if(typeof HOME!=='undefined'&&!HOME.visible()){saveDoc();HOME.show();return}AP.minimizeApp?AP.minimizeApp():AP.exitApp()});
     if(AP)AP.addListener('pause',()=>{try{saveDoc()}catch(e){}})}catch(e){}}
-const APP_VERSION='100';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
+const APP_VERSION='101';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
 const SHELL_CACHE='plancad-shell-2';
 const SHELL_FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
@@ -6861,6 +6861,7 @@ async function fetchRemote(){const r=await fetch((IS_APP?APP_URL:'')+'version.js
   return{version:v,notes,date:String(j.date||'').slice(0,20)}}
 /* ===== What's new after an update (v62) ===== */
 const CHANGES=[
+ ['101',['Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (a Google Drive folder works too).','Anonymous usage count to help improve the app (no names, drawings or file names are sent). You can turn it off in Settings.']],
  ['100',['WallCAD 1.0: a fresh start. The app is now built from separate files, so new features come faster and more safely.','New Android app (APK) with sharp high-resolution drawing, smooth touch drawing, and plans also saved as files in the app\'s own storage.','Everything from before stays: walls, blocks, DXF import/export, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.','Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.','DXF text from AutoCAD now comes in upright, in the right place and in its own colour.','New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand.']]
 ];
 function changesHTML(from){const list=CHANGES.filter(c=>!from||vcmp(c[0],from)>0).slice(0,8);if(!list.length)return'<p>Improvements and fixes.</p>';
