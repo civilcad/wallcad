@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  WallCAD. Copyright (c) 2026 Devendra Kumar (ITI Civil Pro). All rights reserved.
+  Proprietary software: copying, modifying, re-hosting or selling this code or any part of it
+  without written permission is not allowed. Terms: terms.html  Privacy: privacy.html
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -343,6 +348,44 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
 #fpsm{position:absolute;left:6px;top:6px;z-index:6;background:rgba(0,0,0,.72);color:#e7e9ec;font:11px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;border-radius:8px;pointer-events:auto;max-width:62vw;white-space:nowrap;cursor:pointer}#fpsm b{font-weight:700}#fpsm .fq{color:#9aa3ae}
 
 #home .hm-warn{margin:6px 14px 4px;padding:9px 12px;background:#fff6dc;border:1px solid #e3c25b;border-radius:10px;color:#5a4608;font:500 12.5px/1.45 system-ui,sans-serif}#home .hm-warn b{font-weight:700}
+
+/* Home header: never let the YouTube button cover the WallCAD name. On phones, when the Sign-in/PRO chip is there too, the YouTube button shows only its icon. */
+#home .hm-brand{overflow:hidden}#home .hm-brand small{overflow:hidden;text-overflow:ellipsis}
+#home .hm-top>*:not(.hm-brand){flex:none}
+@media (max-width:600px){#home .hm-top:has(#proChip) .hm-yt .yt-l{display:none}#home .hm-top:has(#proChip) .hm-yt{padding:0 9px}}
+@media (max-width:360px){#home .hm-yt .yt-l{display:none}#home .hm-yt{padding:0 9px}}
+
+/* Welcome box: the name is shown only when it is opened as "About" */
+.wm-dialog .wm-credit{display:none}.wm-dialog.wm-about .wm-credit{display:block;margin:16px 0 0;padding-top:12px;border-top:1px solid #333b45;line-height:1.5}
+.wm-credit{font-size:12.5px}
+/* LineoCAD news card (Pro build) */
+.wm-new{margin:16px 0 0;padding:12px 12px 10px;border:1px solid #2f6f66;background:linear-gradient(180deg,#15332f,#132a27);border-radius:10px;text-align:left}
+.wm-new .h{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;font-size:14px}
+.wm-new .h b{background:#e0a800;color:#2a1d00;border-radius:5px;padding:2px 6px;font:800 10px/1 system-ui,sans-serif;letter-spacing:.4px}
+.wm-new ul{list-style:none;margin:9px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.wm-new li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#d6efe9;background:rgba(255,255,255,.05);border-radius:7px;padding:6px 8px}
+.wm-new li i{font-style:normal;font-size:15px}
+.wm-new p{margin:8px 0 0;font-size:11.5px;color:#9fc7c0}
+
+/* ===== Professional ribbon look: neutral tabs, one blue accent, calm tool buttons ===== */
+#tabs{gap:2px;padding:3px 4px 0;background:var(--panel)}
+#tabs button.tabb{background:transparent;border:0;border-radius:7px 7px 0 0;color:var(--tx2);box-shadow:none;padding:7px 2px 6px;font:600 12px system-ui,sans-serif;letter-spacing:.2px;transition:background .12s,color .12s}
+#tabs button.tabb:hover{background:#232830;color:var(--tx)}
+#tabs button.tabb.on{background:var(--panel2);color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+#tools{border-top:0;background:var(--panel2);padding:3px 4px 4px;gap:2px}
+.tb{color:#d5dae0;border-radius:7px;transition:background .12s}
+.tb svg.i{opacity:.92}
+.tb:hover{background:#323944}
+.tb.on{background:var(--acc2);color:#fff;box-shadow:inset 0 0 0 1px rgba(61,156,240,.55)}
+.tb.on svg.i{opacity:1}
+body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{border:0;border-radius:7px;box-shadow:none;margin:1px 3px;padding:8px 0;background:transparent}
+body.dock-l #tabs button.tabb.on{background:var(--panel2);box-shadow:inset 2px 0 0 var(--acc)}
+body.dock-r #tabs button.tabb.on{background:var(--panel2);box-shadow:inset -2px 0 0 var(--acc)}
+.pal{border-top:1px solid var(--line)}
+.pal .ph{background:#232830;color:var(--tx);border-bottom:1px solid var(--line)}
+
+.wm-copy{margin-top:8px;font-size:11px;color:#8b949e;line-height:1.55}.wm-copy a{color:#7cc4ff}
+#home .hm-foot a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -397,8 +440,8 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
 <div id="home" aria-hidden="true" aria-label="WallCAD home">
   <div class="hm-top">
     <span class="hm-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#f4f4f2"/><polygon points="28,20 86,20 94,14 94,92 86,98 28,98" fill="#0a6e63"/><polygon points="28,20 86,20 94,14 36,14" fill="#3fb5a7"/><rect x="28" y="20" width="58" height="78" fill="#0e9384"/><polygon points="33,28 44,28 48.5,50 53,34 61,34 65.5,50 70,28 81,28 71.5,70 61.5,70 57,53 52.5,70 42.5,70" fill="#fff"/><polygon points="28,76 94,76 94,92 86,98 28,98" fill="#073b35"/><text x="61" y="93" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="2.5">CAD</text></svg></span>
-    <div class="hm-brand">WALL<span>CAD</span><small>House plans · 3D · DXF</small></div>
-    <a class="hm-yt" href="https://www.youtube.com/@iticivilpro" target="_blank" rel="noopener noreferrer" aria-label="ITI Civil Pro on YouTube (opens in a new tab)"><svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.5 4.5v8l6.5-4z" fill="#e62117"/></svg>YouTube</a>
+    <div class="hm-brand">WALL<span>CAD</span><small>2D house plans · 3D · DXF</small></div>
+    <a class="hm-yt" href="https://www.youtube.com/@iticivilpro" target="_blank" rel="noopener noreferrer" aria-label="ITI Civil Pro on YouTube (opens in a new tab)"><svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.5 4.5v8l6.5-4z" fill="#e62117"/></svg><span class="yt-l">YouTube</span></a>
     <button type="button" class="hm-ib" id="hmMenu" aria-label="More">⋮</button>
   </div>
   <div class="hm-scroll"><div class="hm-wrap">
@@ -414,7 +457,7 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
     
     <div class="hm-row lnk" data-hm="dwg" role="button" tabindex="0"><svg viewBox="0 0 46 40"><path d="M8 2h20l8 8v28H8z" fill="none" stroke="#7a838d" stroke-width="2.4"/><path d="M14 22h16M14 28h12M14 16h8" stroke="#7a838d" stroke-width="2.4"/></svg><div><b>Have a DWG file?</b><small>How to open AutoCAD .dwg drawings</small></div></div>
     
-    <div class="hm-foot">WallCAD version <span id="hmVer"></span> · Created by Devendra Kumar · <button type="button" data-hm="about">About &amp; tutorials</button> · <button type="button" data-hm="help">How to use</button><br>Your drawings stay on this device only. Download backups or save to Google Drive from inside a drawing (Menu › Save, backup and Google Drive).</div>
+    <div class="hm-foot">WallCAD version <span id="hmVer"></span> · <button type="button" data-hm="about">About &amp; tutorials</button> · <button type="button" data-hm="help">How to use</button> · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · © 2026 ITI Civil Pro<br>Your drawings stay on this device only. Download backups or save to Google Drive from inside a drawing (Menu › Save, backup and Google Drive).</div>
   </div></div>
   
 </div>
@@ -423,18 +466,17 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
 <!-- Welcome / About modal -->
 <div id="wm-overlay" class="wm-overlay" aria-hidden="true">
   <div class="wm-dialog" role="dialog" aria-modal="true" aria-labelledby="wm-title" aria-describedby="wm-subtitle">
-    <div class="wm-titlebar"><span class="wm-dot" aria-hidden="true"></span><span>Welcome</span><button type="button" class="wm-close" id="wm-close" aria-label="Close">&times;</button></div>
+    <div class="wm-titlebar"><span class="wm-dot" aria-hidden="true"></span><span id="wm-head">Welcome</span><button type="button" class="wm-close" id="wm-close" aria-label="Close">&times;</button></div>
     <div class="wm-body">
       <svg class="wm-mark" width="72" height="72" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#f4f4f2"/><polygon points="28,20 86,20 94,14 94,92 86,98 28,98" fill="#0a6e63"/><polygon points="28,20 86,20 94,14 36,14" fill="#3fb5a7"/><rect x="28" y="20" width="58" height="78" fill="#0e9384"/><polygon points="33,28 44,28 48.5,50 53,34 61,34 65.5,50 70,28 81,28 71.5,70 61.5,70 57,53 52.5,70 42.5,70" fill="#fff"/><polygon points="28,76 94,76 94,92 86,98 28,98" fill="#073b35"/><text x="61" y="93" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="13" fill="#fff" letter-spacing="2.5">CAD</text></svg>
       <h1 class="wm-title" id="wm-title">WallCAD</h1>
-      <p class="wm-subtitle" id="wm-subtitle">2D CAD Drafting &amp; 3D House Design</p>
-      <div class="wm-feats"><span>2D plans</span><span>Floors</span><span>3D elevations</span><span>PDF</span><span>Open &amp; save DXF</span></div>
-      <p class="wm-credit">Created by <strong>Devendra Kumar</strong></p>
+      <p class="wm-subtitle" id="wm-subtitle">2D house plans &amp; 3D design · on phone and PC</p>
+      <div class="wm-feats"><span>2D plans</span><span>Floors</span><span>3D view</span><span>PDF</span><span>Open &amp; save DXF</span></div>
+      <div class="wm-credit">Design and development<br><strong>Devendra Kumar</strong>, B.Tech (Civil)<div class="wm-copy">© 2026 Devendra Kumar · ITI Civil Pro. All rights reserved.<br><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of use</a></div></div>
       <a class="wm-yt" href="https://www.youtube.com/@iticivilpro" target="_blank" rel="noopener noreferrer">
         <svg width="24" height="17" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.5 4.5v8l6.5-4z" fill="#e62117"/></svg>
-        <span>Visit ITI Civil Pro on YouTube</span>
+        <span>Watch tutorials on ITI Civil Pro</span>
       </a>
-      <p class="wm-soon">WallCAD video tutorials are coming soon on this channel.</p>
       <div class="wm-row"><button type="button" class="wm-help" id="wm-help">How to use</button><button type="button" class="wm-start" id="wm-start">Start Drawing</button></div>
     </div>
     <div class="wm-footer"><label><input type="checkbox" id="wm-dontshow"> Don't show again</label><span id="wm-ver"></span></div>
@@ -2277,7 +2319,7 @@ function openMenu(){
    ${btn('m:rename',icon('text')+'Rename plan')}${btn('m:qtp',icon('props')+'My tools panel')}${btn('m:settings',icon('props')+'Settings')}
    ${btn('m:sample',icon('room')+'Sample 2BHK')}${btn('m:help',icon('measure')+'How to use')}${btn('m:about',icon('text')+'About / Tutorials')}${btn('m:safe',icon('copy')+'Save, backup and Google Drive')}${btn('m:hist',icon('undo')+'Earlier versions')}
    ${btn('m:update',icon('undo').replace('<svg','<svg style="transform:scaleX(-1)"')+'Check for updates')}${INSTALL_EVT?btn('m:install',icon('zin')+'Install app'):''}</div>
-   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:WM.open,safe:()=>SAFE.sheet(),hist:()=>SAFE.history(),lineo:sendToLineo,acct:()=>PRO.account()})[a]()})})}
+   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL}</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:()=>WM.open('about'),safe:()=>SAFE.sheet(),hist:()=>SAFE.history(),lineo:sendToLineo,acct:()=>PRO.account()})[a]()})})}
 function sendToLineo(){if(!window.AppSwitch)return;if(!pg('lineo'))return;if(!doc.ents.length)return toast('Draw something first');saveDoc();let txt;try{txt=buildDXF()}catch(e){return toast('Couldn’t prepare the drawing')}AppSwitch.send(safeName(docTitle())+'.dxf',txt);track('send_to_lineo',{objects:doc.ents.length});toast('Opening in LineoCAD…',1800)}
 function openProjects(){saveDoc();SAFE.allPlans().then(extra=>openProjects2(extra))}
 function openProjects2(extra){const idx=loadIndex();for(const p of extra||[]){const i=idx.findIndex(x=>x.id===p.id);if(i<0)idx.push(p);else if(p.updated>idx[i].updated)idx[i]=p}idx.sort((a,b)=>b.updated-a.updated);
@@ -2301,7 +2343,7 @@ function openSettings(){
   <label>Tool panel position</label><select id="sDk"><option value="b" ${!S.dock||S.dock==='b'?'selected':''}>Bottom</option><option value="l" ${S.dock==='l'?'selected':''}>Left side</option><option value="r" ${S.dock==='r'?'selected':''}>Right side</option></select><div class="hint">You can also drag the ⠿ handle on the tool tabs. ▾ hides the tools for more drawing space.</div>
   <label>Touch cursor</label><select id="sAc"><option value="1" ${S.acadCur!==false?'selected':''}>AutoCAD style: crosshair stays, drag it, tap Tap</option><option value="0" ${S.acadCur===false?'selected':''}>Simple: hold, aim, lift to place</option></select>
   <label>Length & angle boxes at the cursor</label><select id="sDy"><option value="1" ${S.dyn!==false?'selected':''}>On (AutoCAD style)</option><option value="0" ${S.dyn===false?'selected':''}>Off</option></select>
-  <label>Performance meter (FPS)</label><select id="sFp"><option value="0" ${!S.fps?'selected':''}>Off</option><option value="1" ${S.fps?'selected':''}>On: real FPS and drawing demand</option></select><div class="hint">Shows at the top left of the drawing. Pan or zoom to measure. Tap it to reset. You can also type FPS.</div>${typeof STATS!=='undefined'&&STATS.enabled!==undefined?`<label>Anonymous usage count</label><select id="sSt"><option value="1" ${(()=>{try{return localStorage.getItem('plancad.noStats')!=='1'}catch(e){return true}})()?'selected':''}>On</option><option value="0" ${(()=>{try{return localStorage.getItem('plancad.noStats')==='1'}catch(e){return false}})()?'selected':''}>Off</option></select><div class="hint">Counts visits and which features are used, with Google Analytics, so the app can be improved. No names, drawings or file names are sent.</div>`:''}
+  <label>Performance meter (FPS)</label><select id="sFp"><option value="0" ${!S.fps?'selected':''}>Off</option><option value="1" ${S.fps?'selected':''}>On: real FPS and drawing demand</option></select><div class="hint">Shows at the top left of the drawing. Pan or zoom to measure. Tap it to reset. You can also type FPS.</div>${typeof STATS!=='undefined'&&STATS.enabled!==undefined?`<label>Anonymous usage count</label><select id="sSt"><option value="1" ${(()=>{try{return localStorage.getItem('plancad.noStats')!=='1'}catch(e){return true}})()?'selected':''}>On</option><option value="0" ${(()=>{try{return localStorage.getItem('plancad.noStats')==='1'}catch(e){return false}})()?'selected':''}>Off</option></select><div class="hint">Counts visits and which features are used, with Google Analytics, so the app can be improved. No names, drawings or file names are sent. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>`:''}
   <label>Drawn by (title block)</label><input id="sB" value="${esc(doc.set.by||'')}">
   <div class="row" style="margin-top:14px">${btn('ok','Save','pri')}</div>`,s=>{s.querySelector('[data-act=ok]').onclick=()=>{const v=id=>s.querySelector('#'+id).value;const nu=v('sU');if(nu!==doc.units){doc.units=nu;twCache.clear()}let t;
     if((t=parseLen(v('sW')))>0)doc.set.wallT=t;if((t=parseLen(v('sG')))>0)doc.set.grid=t;if((t=parseLen(v('sT')))>0)doc.set.textH=t;
@@ -6871,10 +6913,10 @@ const APPFS=(()=>{const T={};const FS=()=>NAT('Filesystem');
 if(IS_APP){document.documentElement.classList.add('is-app');
   try{const AP=NAT('App');if(AP)AP.addListener('backButton',()=>{if($('#ov').classList.contains('show'))return closeSheet();if(typeof V3!=='undefined'&&$('#v3').classList.contains('show')){try{close3D()}catch(e){}return}if(T&&T.name!=='select'){try{$('#cEsc').click()}catch(e){}return}if(typeof HOME!=='undefined'&&!HOME.visible()){saveDoc();HOME.show();return}AP.minimizeApp?AP.minimizeApp():AP.exitApp()});
     if(AP)AP.addListener('pause',()=>{try{saveDoc()}catch(e){}})}catch(e){}}
-const APP_VERSION='107';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
+const APP_VERSION='110';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
 const SHELL_CACHE='plancad-shell-2';
-const SHELL_FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const SHELL_FILES=['./','index.html','privacy.html','terms.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const VRX=/^\d{1,4}(\.\d{1,4}){0,3}$/;
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
 let isFramed=false;try{isFramed=window.top!==window.self}catch(e){isFramed=true}
@@ -6891,6 +6933,8 @@ async function fetchRemote(){const r=await fetch((IS_APP?APP_URL:'')+'version.js
   return{version:v,notes,date:String(j.date||'').slice(0,20)}}
 /* ===== What's new after an update (v62) ===== */
 const CHANGES=[
+ ['110',['Cleaner welcome box and home screen.','Calmer, more professional tool bar colours.','Privacy policy and terms of use (About, home screen and Settings).']],
+ ['109',['Home screen: “2D house plans”, and the YouTube button no longer covers the WallCAD name on phones.']],
  ['107',['Walls and lines: the first tap only sets the start point (a small finger slide no longer draws a wall). Tap the Length box for a number pad with ↑ ↓ ← → arrows; the arrow buttons also work with the phone keyboard open.']],
  ['102',['Magnet now works like AutoCAD tracking: a green dotted line lines your next point up exactly with the start point and other corners, also with GRID or ORTHO on.']],
  ['101',['Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (a Google Drive folder works too).','Anonymous usage count to help improve the app (no names, drawings or file names are sent). You can turn it off in Settings.']],
@@ -7411,7 +7455,7 @@ const SAFE=(function(){let dbP=null,state='ok',lsWarned=false,histT={},sess=Date
 /* ===== Welcome / About modal ===== */
 const WM=(function(){const ov=$('#wm-overlay'),dlg=ov.querySelector('.wm-dialog'),chk=$('#wm-dontshow'),K=KEY+'welcomeHidden';let last=null,downBk=false;
   const hidden=()=>store.get(K)==='1',save=()=>{if(chk.checked)store.set(K,'1');else store.del(K)},isOpen=()=>ov.classList.contains('wm-open');
-  function open(){if(isOpen())return;last=document.activeElement;chk.checked=hidden();$('#wm-ver').textContent='Version '+APP_LABEL;ov.classList.add('wm-open');ov.setAttribute('aria-hidden','false');$('#wm-start').focus()}
+  function open(mode){const ab=mode==='about';dlg.classList.toggle('wm-about',ab);const hd=$('#wm-head');if(hd)hd.textContent=ab?'About':'Welcome';if(isOpen())return;last=document.activeElement;chk.checked=hidden();$('#wm-ver').textContent='Version '+APP_LABEL;ov.classList.add('wm-open');ov.setAttribute('aria-hidden','false');$('#wm-start').focus()}
   function close(){if(!isOpen())return;save();ov.classList.remove('wm-open');ov.setAttribute('aria-hidden','true');if(last&&last.focus)try{last.focus()}catch(e){}}
   $('#wm-close').onclick=close;$('#wm-start').onclick=close;$('#wm-help').onclick=()=>{close();openHelp()};chk.onchange=save;
   ov.addEventListener('mousedown',e=>{downBk=e.target===ov});ov.addEventListener('click',e=>{if(e.target===ov&&downBk)close();downBk=false});
@@ -7462,8 +7506,8 @@ window.HOME=(function(){const el=$('#home'),list=$('#hmList'),TH=KEY+'th.';let l
   $('#hmImport').onclick=()=>pickDrawingFile();
   $('#hmFind').addEventListener('input',e=>{findQ=e.target.value;draw()});
   
-  el.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>({new:newDrawing,open:upload,sample:()=>{if(doc&&!doc.__gone)saveDoc();loadDoc(makeSample());saveSoon();hide();toast('Sample plan opened as a new drawing',1800)},about:()=>WM.open(),help:()=>{openHelp()},update:()=>checkUpdate(true),dwg:()=>showDWGHelp('')})[b.dataset.hm]());
-  $('#hmMenu').onclick=()=>openSheet('WallCAD',`<div class="menu">${btn('u',icon('undo').replace('<svg','<svg style="transform:scaleX(-1)"')+'Check for updates')}${btn('w',icon('text')+'What’s new')}${btn('h',icon('measure')+'How to use')}${btn('a',icon('text')+'About / Tutorials')}${INSTALL_EVT?btn('i',icon('zin')+'Install app'):''}</div><div class="hint">WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{const on=(k,f)=>{const b=s.querySelector('[data-act='+k+']');if(b)b.onclick=()=>{closeSheet();f()}};on('u',()=>checkUpdate(true));on('w',()=>showWhatsNew(null));on('h',openHelp);on('a',WM.open);on('i',installApp)});
+  el.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>({new:newDrawing,open:upload,sample:()=>{if(doc&&!doc.__gone)saveDoc();loadDoc(makeSample());saveSoon();hide();toast('Sample plan opened as a new drawing',1800)},about:()=>WM.open('about'),help:()=>{openHelp()},update:()=>checkUpdate(true),dwg:()=>showDWGHelp('')})[b.dataset.hm]());
+  $('#hmMenu').onclick=()=>openSheet('WallCAD',`<div class="menu">${btn('u',icon('undo').replace('<svg','<svg style="transform:scaleX(-1)"')+'Check for updates')}${btn('w',icon('text')+'What’s new')}${btn('h',icon('measure')+'How to use')}${btn('a',icon('text')+'About / Tutorials')}${INSTALL_EVT?btn('i',icon('zin')+'Install app'):''}</div><div class="hint">WallCAD version ${APP_LABEL}</div>`,s=>{const on=(k,f)=>{const b=s.querySelector('[data-act='+k+']');if(b)b.onclick=()=>{closeSheet();f()}};on('u',()=>checkUpdate(true));on('w',()=>showWhatsNew(null));on('h',openHelp);on('a',WM.open);on('i',installApp)});
   document.addEventListener('keydown',e=>{if(!visible()||$('#ov').classList.contains('show'))return;if(e.key==='Escape'&&el.classList.contains('fab-open')){el.classList.remove('fab-open');e.preventDefault()}if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;if((e.ctrlKey||e.metaKey)&&(e.key==='o'||e.key==='O')){e.preventDefault();upload()}else if((e.ctrlKey||e.metaKey)&&(e.key==='n'||e.key==='N')){e.preventDefault();newDrawing()}e.stopImmediatePropagation()},true);
   setInterval(()=>{if(!visible()&&doc&&!doc.__gone&&Date.now()-lastThumb>90000&&doc.ents.length)thumb()},30000);
   return{show,hide,visible,render,closeDrawing,thumb,newDrawing}})();
@@ -7527,7 +7571,7 @@ const QTP=(function(){
     window.addEventListener('resize',()=>{if(el.classList.contains('show'))place()});render()}
   return{init,render,edit,toggle}})();
 /* ===== tab colours + tear-off tool palettes (PC) ===== */
-const TABCOL={Draw:'#3b82f6',Blocks:'#f59e0b',Modify:'#22c55e',Annotate:'#a855f7','3D':'#14b8a6',Osnap:'#ef4444'};
+const TABCOL={Draw:'#3d9cf0',Blocks:'#3d9cf0',Modify:'#3d9cf0',Annotate:'#3d9cf0','3D':'#3d9cf0',Osnap:'#3d9cf0'}; // one calm accent for every tool group (professional ribbon look)
 const PAL=(function(){let host,drag=null,rs=null;const isPC=()=>innerWidth>=300&&innerHeight>=300,small=()=>innerWidth<700||innerHeight<520;
   const cfg=()=>{S.pals=S.pals&&typeof S.pals==='object'?S.pals:{};for(const k of Object.keys(S.pals))if(!TABS[k])delete S.pals[k];return S.pals};
   function render(){if(!host)return;const c=cfg(),keys=isPC()&&!(typeof HOME!=='undefined'&&HOME.visible())?Object.keys(c):[];
@@ -7672,12 +7716,14 @@ const STATS=(function(){
   const host=location.hostname,web=location.protocol==='https:'&&host&&host!=='localhost'&&!/^127\./.test(host);
   const off=()=>{try{return localStorage.getItem('plancad.noStats')==='1'}catch(e){return false}};
   let on=false;
+  const variant=()=>typeof PROBE!=='undefined'?'pro':window.AppSwitch?'combined':'wallcad'; // which version sent the event
   function start(){if(on||!web||IS_APP||off())return;on=true;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
     gtag('js',new Date());
-    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,app_variant:window.AppSwitch?'combined':'wallcad',app_version:typeof APP_LABEL!=='undefined'?APP_LABEL:''});
+    const site=/web\.app$|firebaseapp\.com$/.test(host)?'WallCAD Pro (web.app)':/github\.io$/.test(host)?'WallCAD':document.title;
+    gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,page_title:site,app_variant:variant(),app_version:typeof APP_LABEL!=='undefined'?APP_LABEL:''});
     const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.onerror=()=>{};document.head.appendChild(s)}
-  function ev(name,p){if(!on)return;try{gtag('event',name,Object.assign({app_variant:window.AppSwitch?'combined':'wallcad'},p||{}))}catch(e){}}
+  function ev(name,p){if(!on)return;try{gtag('event',name,Object.assign({app_variant:variant()},p||{}))}catch(e){}}
   function set(v){try{localStorage.setItem('plancad.noStats',v?'0':'1')}catch(e){}if(v)start()}
   setTimeout(start,1500);
   return{ev,set,enabled:()=>web&&!IS_APP&&!off()};

@@ -1,0 +1,14 @@
+WallCAD
+Copyright (c) 2026 Devendra Kumar (ITI Civil Pro). All rights reserved.
+
+This software, its source code, design, icons, block library, sample plans,
+templates, help texts and pictures are proprietary.
+
+The code is published here only so the app can run in web browsers.
+No licence is granted to copy, modify, publish, host, distribute, sublicense
+or sell this software or any part of it without the written permission of
+the copyright owner.
+
+Drawings that users create with WallCAD belong to those users.
+
+Terms of use: terms.html   Privacy policy: privacy.html
