@@ -442,6 +442,8 @@ body.dock-l #tabs button.tabb,body.dock-r #tabs button.tabb{margin:2px 12px}
 </div>
 <script>
 'use strict';
+/* Pro gate: true = allowed. Builds without the Pro module allow everything. */
+function pg(k){try{return typeof PRO==='undefined'||!PRO.gate||PRO.gate(k)}catch(e){return true}}
 /* ================= basics ================= */
 const $=s=>document.querySelector(s);
 const TAU=Math.PI*2, D2R=Math.PI/180;
@@ -594,7 +596,7 @@ function ghostData(){if(ghostCache)return ghostCache;const i=doc.fl-1;if(i<0||S.
 function switchFloor(i){if(i===doc.fl||!doc.floors[i])return;if(T&&T.end)T.end();const F=doc.floors;F[doc.fl].ents=doc.ents;doc.ents=F[i].ents||[];F[i].ents=null;doc.fl=i;sel.clear();expTitle='';undoStack=[];redoStack=[];invalidate();setTool('select');changed();toast(F[i].name,1200)}
 function outerWalls(ws){const out=[];for(const w of ws){const L=dist(w.a,w.b);if(L<1)continue;const u=nrm(sub(w.b,w.a)),n=perp(u),m=lerp(w.a,w.b,.5);let open=false;
   for(const sg of[1,-1]){const d=mul(n,sg),p=add(m,mul(d,w.t/2+30));let hit=false;for(const o of ws){if(o===w)continue;const X=lineInt(p,add(p,mul(d,1e6)),o.a,o.b);if(X&&X.t>=0&&X.u>=-0.02&&X.u<=1.02){hit=true;break}}if(!hit){open=true;break}}if(open)out.push(w)}return out}
-function addFloor(copy){const F=doc.floors,top=F.length-1,src=floorEnts(top),ws=src.filter(e=>e.type==='wall');const pick=copy==='all'?ws:copy==='outer'?outerWalls(ws):[];
+function addFloor(copy){if(!pg('floors'))return;const F=doc.floors,top=F.length-1,src=floorEnts(top),ws=src.filter(e=>e.type==='wall');const pick=copy==='all'?ws:copy==='outer'?outerWalls(ws):[];
   const ne=pick.map(w=>{const e=clone(w);e.id=doc.nid++;return e});F.push({id:'f'+Date.now().toString(36),name:floorName(F.length),h:0,slab:F[top].slab,ents:ne});switchFloor(F.length-1);
   toast(floorName(F.length-1)+' added'+(ne.length?' · '+ne.length+' walls copied':''),2200)}
 function openFloors(){const F=doc.floors,o=set3();openSheet('Floors',`<div style="display:grid;gap:6px">${F.slice().map((f,i)=>i).reverse().map(i=>`<button type="button" class="b ${i===doc.fl?'pri':''}" data-fl="${i}" style="justify-content:space-between;display:flex"><span><b>${esc(floorShort(i))}</b> · ${esc(F[i].name)}</span><span style="opacity:.75">${i===doc.fl?'editing':floorEnts(i).length+' objects'}</span></button>`).join('')}</div>
@@ -2024,7 +2026,7 @@ function askLength(title,mm,cb,acts,hint){const ft=isFt();acts=acts||[['ok','OK'
   if(ft){const t=Math.round(Math.abs(mm)/25.4*8)/8,f=Math.floor(t/12);F=[String(f),String(Math.round((t-f*12)*8)/8)]}else F=[(Math.abs(mm)/1000).toFixed(3).replace(/\.?0+$/,'')];
   const K=[['7','8','9','⌫'],['4','5','6',ft?'→':''],['1','2','3','.'],['0','00','✓']];
   openSheet(title,`<div class="kpd"><div class="kpv">${ft?`<button type="button" class="kpf" data-f="0"></button><span>'</span><span class="kpdash">–</span><button type="button" class="kpf" data-f="1"></button><span>"</span>`:`<button type="button" class="kpf" data-f="0"></button><span>m</span>`}</div>
-    <div class="kpg">${K.flat().map(k=>k?`<button type="button" class="kpk${k==='⌫'?' del':k==='→'?' nx':k==='✓'?' okk':''}" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div></div>
+    <div class="kpg">${K.flat().map(k=>k?`<button type="button" class="kpk${k==='⌫'?' del':k==='→'?' nx':k==='✓'?' okk':''}" data-k="${k}">${k==='→'?'inch':k}</button>`:'<span></span>').join('')}</div></div>
     ${hint?`<div class="hint">${esc(hint)}</div>`:''}<div class="row" style="margin-top:10px">${acts.map(([a,l],i)=>btn(a,l,i===0?'pri':'')).join('')}</div>`,s=>{
     const show=()=>s.querySelectorAll('.kpf').forEach(b=>{const i=+b.dataset.f;b.textContent=F[i]||'0';b.classList.toggle('on',i===act);b.classList.toggle('fresh',i===act&&fresh)});show();
     const key=k=>{if(k==='⌫'){F[act]=fresh?'':F[act].slice(0,-1);fresh=false}else if(k==='→'){act=(act+1)%F.length;fresh=true}else{if(fresh){F[act]='';fresh=false}if(k==='.'&&F[act].includes('.'))return;if(F[act].length<9)F[act]+=k}show()};
@@ -2033,12 +2035,17 @@ function askLength(title,mm,cb,acts,hint){const ft=isFt();acts=acts||[['ok','OK'
     const val=()=>{const n=x=>parseFloat(x)||0;return ft?(n(F[0])*12+n(F[1]))*25.4:n(F[0])*1000};
     const go=a=>{const v=val();if(!(v>0))return toast('Type a length bigger than 0');document.removeEventListener('keydown',kd,true);closeSheet();cb(v,a)};
     acts.forEach(([a])=>s.querySelector('[data-act='+a+']').onclick=()=>go(a));
-    const kd=e=>{if(!$('#ov').classList.contains('show')||!s.isConnected){document.removeEventListener('keydown',kd,true);return}const k=e.key;if(/^[0-9.]$/.test(k))key(k);else if(k==='Backspace')key('⌫');else if(ft&&(k==='Tab'||k===' '||k==="'"||k==='-'))key('→');else if(k==='Enter')go(acts[0][0]);else return;e.preventDefault();e.stopPropagation()};
+    const kd=e=>{if(!$('#ov').classList.contains('show')||!s.isConnected){document.removeEventListener('keydown',kd,true);return}const k=e.key;const AK={ArrowRight:'d0',ArrowUp:'d90',ArrowLeft:'d180',ArrowDown:'d270'}[k];if(AK&&acts.some(x=>x[0]===AK)){e.preventDefault();e.stopPropagation();return go(AK)}if(/^[0-9.]$/.test(k))key(k);else if(k==='Backspace')key('⌫');else if(ft&&(k==='Tab'||k===' '||k==="'"||k==='-'))key('→');else if(k==='Enter')go(acts[0][0]);else return;e.preventDefault();e.stopPropagation()};
     document.addEventListener('keydown',kd,true)})}
 /* move other lines/walls that were joined at an end */
 function moveJoined(e,oldP,newP){for(const o of doc.ents){if(o===e||!isLin(o))continue;if(dist(o.a,oldP)<1)o.a=newP;else if(dist(o.b,oldP)<1)o.b=newP}}
 function editSelLen(e){const L=dist(e.a,e.b);askLength((e.type==='wall'?'Wall':'Line')+' length',L,(v,a)=>{commit();const u=nrm(sub(e.b,e.a));if(a==='mid'){const m=lerp(e.a,e.b,.5),oa=e.a,ob=e.b;e.a=sub(m,mul(u,v/2));e.b=add(m,mul(u,v/2));moveJoined(e,oa,e.a);moveJoined(e,ob,e.b)}else{const ob=e.b;e.b=add(e.a,mul(u,v));moveJoined(e,ob,e.b)}changed();toast('Length '+fmtLenU(v),1200)},[['ok','Keep start'],['mid','Keep centre']],'Keep start: the far end moves. Keep centre: both ends move. Lines or walls joined at the moving end follow.')}
-function editChainLen(){const n=st.pts.length;if(n<2)return;const a=st.pts[n-2],b=st.pts[n-1];askLength('Length of this '+(T.name==='wall'?'wall':'line'),dist(a,b),v=>{const u=nrm(sub(b,a)),nb=add(a,mul(u,v));commit();st.pts[n-1]=nb;
+/* Number pad for the NEXT wall/line: type the length, then tap an arrow (or ✓ to keep the last direction). Opens again for the next one; ✕ to stop. */
+function nextLenPad(){if(!T||!['wall','line','pline'].includes(T.name)||!T.base||!T.base())return false;cursor=null;gest=null;const wl=T.name==='wall'?'wall':'line';
+  askLength('Next '+wl+': length, then arrow',0,(v,a)=>{const b=T.base&&T.base();if(!b)return;const D={d0:0,d90:90,d180:180,d270:270};const an=a in D?D[a]*D2R:(st.lastDir!=null?st.lastDir:0);
+    const p=polar(b,v,an);st.lastDir=an;T.click(p,p);parkPlaced(p);keepVisible(p);refreshUI();render();setTimeout(()=>{if(T&&T.base&&T.base())nextLenPad()},60)},
+    [['dl','✓ Same way'],['d90','↑'],['d270','↓'],['d180','←'],['d0','→']],'Arrows draw the '+wl+' up, down, left or right from the last point. ✕ to stop.');return true}
+function editChainLen(){const n=st.pts.length;if(n<2)return;const a=st.pts[n-2],b=st.pts[n-1];askLength('Change length of last '+(T.name==='wall'?'wall':'line'),dist(a,b),v=>{const u=nrm(sub(b,a)),nb=add(a,mul(u,v));commit();st.pts[n-1]=nb;
   if(T.name==='wall'&&wallFace())wallRun(st.pts,false);else{const e=doc.ents.find(x=>x.id===st.lastId);if(e&&isLin(e)&&dist(e.b,b)<1)e.b=nb}lastPt=nb;changed();refreshUI();toast('Length '+fmtLenU(v),1200)})}
 function editOffset(e,q){const g=gapOf(e,q),both=e.type==='wall'||q.o.type==='wall',u=nrm(sub(e.b,e.a)),n=perp(u);
   askLength(both?'Clear gap to the other wall':'Distance to the parallel line',g,(v,a)=>{const extra=Math.abs(q.d)-g,want=v+extra,mv=q.d-Math.sign(q.d)*want,d=mul(n,mv);commit();
@@ -2082,7 +2089,7 @@ cv.addEventListener('pointerdown',ev=>{
   touchUI=ev.pointerType!=='mouse';if(!touchUI)park=null;
   if(!ptrs.size&&park&&tapHit&&sx>=tapHit.x-8&&sx<=tapHit.x+tapHit.w+8&&sy>=tapHit.y-8&&sy<=tapHit.y+tapHit.h+8&&cursor){const c=cursor;tapFx={p:c.p,t:performance.now()};vib();T.click(c.p,c.raw||c.p);parkPlaced(c.p);render();return}
   if(!ptrs.size&&ev.button!==2){const sh=smartHit.find(r=>sx>=r.x-8&&sx<=r.x+r.w+8&&sy>=r.y-8&&sy<=r.y+r.h+8);if(sh){gest=null;vib();sh.fn();return}}
-  if(!ptrs.size&&ev.button!==2){const hb=dynHit.find(r=>sx>=r.x-6&&sx<=r.x+r.w+6&&sy>=r.y-6&&sy<=r.y+r.h+6);if(hb){const i=$('#'+hb.id);if(i){cursor=null;gest=null;i.focus();try{i.select()}catch(e){}render()}return}}
+  if(!ptrs.size&&ev.button!==2){const hb=dynHit.find(r=>sx>=r.x-6&&sx<=r.x+r.w+6&&sy>=r.y-6&&sy<=r.y+r.h+6);if(hb){if(hb.id==='inLen'&&touchUI&&nextLenPad())return;const i=$('#'+hb.id);if(i){cursor=null;gest=null;i.focus();try{i.select()}catch(e){}render()}return}}
   try{cv.setPointerCapture(ev.pointerId)}catch(e){}ptrs.set(ev.pointerId,{x:sx,y:sy});
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   if(ev.pointerType==='mouse'&&(ev.button===1||ev.button===2)){gest={type:'pan',lx:sx,ly:sy};cv.style.cursor='grabbing';return}
@@ -2115,7 +2122,7 @@ cv.addEventListener('pointermove',ev=>{
     case'grip':{gest.moved=true;const e=gest.g.e;Object.keys(e).forEach(k=>delete e[k]);Object.assign(e,clone(gest.orig));const gb=gest.g.i===1&&isLin(e)?e.a:gest.g.i===0&&isLin(e)?e.b:null;const r=snapPoint(s2w(sx,sy),gb,e.type==='block'&&gest.g.i>0?(gest.g.i===4?'none':'grid'):isLin(e)&&gest.g.i===3?'none':'full');setGrip(e,gest.g.i,r.p,gest.orig);cursor={p:r.p,kind:r.kind};invalidate();render();break}
     case'draw':updCursor(sx,sy,gest.ptype);render();break;
     case'dtap':if(Math.hypot(sx-gest.sx,sy-gest.sy)>10){clearTimeout(lpT);if(gest.nearP&&park){park.w=add(park.w,V((sx-gest.lx)/view.z,-(sy-gest.ly)/view.z));park.fresh=false;gest={type:'pmove',lx:sx,ly:sy};render()}else gest={type:'pan',lx:sx,ly:sy};break}gest.lx=sx;gest.ly=sy;break;
-    case'sdraw':{if(!gest.moved&&Math.hypot(sx-gest.sx,sy-gest.sy)<9)break;if(!gest.moved){gest.moved=true;if(!st.pts.length&&gest.start){T.click(gest.start,gest.start);gest.placed=true}}updCursor(sx,sy,'touch');render();break}
+    case'sdraw':{if(!gest.moved&&Math.hypot(sx-gest.sx,sy-gest.sy)<(st.pts.length?9:40))break;if(!gest.moved){gest.moved=true;if(!st.pts.length&&gest.start){T.click(gest.start,gest.start);gest.placed=true}}updCursor(sx,sy,'touch');render();break}
     case'smove':{if(!gest.moved){if(Math.hypot(sx-gest.sx,sy-gest.sy)<8)break;gest.moved=true;clearTimeout(lpT);gest.snap0=snapshot();gest.orig=new Map(selEnts().map(e=>[e.id,clone(e)]))}
       let d=sub(s2w(sx,sy),gest.w0);const g=isFt()?25.4:10;d=V(Math.round(d.x/g)*g,Math.round(d.y/g)*g);/* whole inches / 10 mm */
       if(S.ortho)d=Math.abs(d.x)>Math.abs(d.y)?V(d.x,0):V(0,d.y);
@@ -2159,6 +2166,11 @@ document.addEventListener('keydown',ev=>{if(ev.target.tagName==='INPUT'||ev.targ
   else if(ev.key==='Delete'||ev.key==='Backspace'){if(sel.size)delSel()}else if(ev.key==='Enter'){const d=$('#bar [data-act="done"],#bar [data-act="next"]');if(d)d.click()}
   else if(ev.key==='F8'){ev.preventDefault();S.ortho=!S.ortho;updChips()}});
 
+
+/* Direction buttons (→ ↑ ← ↓) next to the Length box: run on touch-down and keep the typing box focused,
+   so the phone keyboard does not close and move the buttons under the finger. */
+document.addEventListener('touchstart',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-act=dir]');if(!b)return;e.preventDefault();try{vib&&vib()}catch(_){}b.click()},{capture:true,passive:false});
+document.addEventListener('mousedown',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-act=dir]');if(b)e.preventDefault()},true);
 /* ================= sheets ================= */
 let sheetAt=0,ghost=false;
 function openSheet(title,html,mount){sheetAt=Date.now();ghost=Date.now()-barPD<150;$('#sheet').innerHTML=`<h3><span>${esc(title)}</span><button class="ib" data-close aria-label="Close">${icon('zout').replace('M5 12h14','M6 6l12 12M18 6L6 18')}</button></h3>`+html;$('#ov').classList.add('show');$('#sheet').scrollTop=0;if(mount)mount($('#sheet'))}
@@ -2258,15 +2270,15 @@ function aidFill(){const p=$('#aidPop');if(p)p.innerHTML=AIDS.map(([k,l,g])=>`<b
 function updChips(){if(tab==='Osnap')try{renderTabs()}catch(e){}$('#cSnap').classList.toggle('on',S.osnap);$('#cGrid').classList.toggle('on',S.grid);$('#cOrtho').classList.toggle('on',S.ortho);const m=$('#cMag');if(m)m.classList.toggle('on',S.magnet!==false);const n=$('#cAllN');if(n)n.textContent=AIDS.filter(a=>a[2]()).length+'/'+AIDS.length;saveSoon()}
 function openMenu(){
   openSheet('Menu',`<div class="menu">
-   ${btn('m:savenow',icon('save')+'Save now')}${btn('m:home',icon('home')+'Close drawing (Home)')}${btn('m:projects',icon('layers')+'Projects')}${btn('m:new',icon('zin')+'New plan')}${btn('m:open',icon('open')+'Open file (.wallcad / .dxf)')}
+   ${typeof PRO!=='undefined'?btn('m:acct',icon('props')+'Account & Pro'):''}${btn('m:savenow',icon('save')+'Save now')}${btn('m:home',icon('home')+'Close drawing (Home)')}${btn('m:projects',icon('layers')+'Projects')}${btn('m:new',icon('zin')+'New plan')}${btn('m:open',icon('open')+'Open file (.wallcad / .dxf)')}
    ${btn('m:three','<b style="font-size:12px;width:22px;display:inline-block">3D</b> 3D view')}${btn('m:obj',icon('export')+'Export 3D (OBJ)')}
    ${btn('m:pdf',icon('export')+'Export PDF')}${btn('m:dxf',icon('export')+'Export DXF (AutoCAD)')}${window.AppSwitch?btn('m:lineo',icon('export')+'Send to LineoCAD'):''}
    ${btn('m:backup',icon('copy')+'Backup file')}
    ${btn('m:rename',icon('text')+'Rename plan')}${btn('m:qtp',icon('props')+'My tools panel')}${btn('m:settings',icon('props')+'Settings')}
    ${btn('m:sample',icon('room')+'Sample 2BHK')}${btn('m:help',icon('measure')+'How to use')}${btn('m:about',icon('text')+'About / Tutorials')}${btn('m:safe',icon('copy')+'Save, backup and Google Drive')}${btn('m:hist',icon('undo')+'Earlier versions')}
    ${btn('m:update',icon('undo').replace('<svg','<svg style="transform:scaleX(-1)"')+'Check for updates')}${INSTALL_EVT?btn('m:install',icon('zin')+'Install app'):''}</div>
-   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:WM.open,safe:()=>SAFE.sheet(),hist:()=>SAFE.history(),lineo:sendToLineo})[a]()})})}
-function sendToLineo(){if(!window.AppSwitch)return;if(!doc.ents.length)return toast('Draw something first');saveDoc();let txt;try{txt=buildDXF()}catch(e){return toast('Couldn’t prepare the drawing')}AppSwitch.send(safeName(docTitle())+'.dxf',txt);track('send_to_lineo',{objects:doc.ents.length});toast('Opening in LineoCAD…',1800)}
+   <div class="hint">Your plans save automatically on this device. Use Backup file to keep a copy or move a plan to another phone.<br>WallCAD version ${APP_LABEL} · by Devendra Kumar</div>`,s=>{s.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const a=b.dataset.act.slice(2);closeSheet();({qtp:()=>QTP.edit(),home:()=>HOME.closeDrawing(),savenow:saveManual,open:pickDrawingFile,three:open3DChoose,obj:exportOBJ,projects:openProjects,new:newPlanDialog,pdf:openExport,dxf:exportDXF,backup:backup,restore:()=>$('#fileIn').click(),rename:()=>askText('Plan name',doc.name,n=>{if(n.trim()){doc.name=n.trim();changed()}}),settings:openSettings,update:()=>checkUpdate(true),install:installApp,sample:()=>{saveDoc();loadDoc(makeSample());saveSoon();toast('Sample plan opened as a new project')},help:openHelp,about:WM.open,safe:()=>SAFE.sheet(),hist:()=>SAFE.history(),lineo:sendToLineo,acct:()=>PRO.account()})[a]()})})}
+function sendToLineo(){if(!window.AppSwitch)return;if(!pg('lineo'))return;if(!doc.ents.length)return toast('Draw something first');saveDoc();let txt;try{txt=buildDXF()}catch(e){return toast('Couldn’t prepare the drawing')}AppSwitch.send(safeName(docTitle())+'.dxf',txt);track('send_to_lineo',{objects:doc.ents.length});toast('Opening in LineoCAD…',1800)}
 function openProjects(){saveDoc();SAFE.allPlans().then(extra=>openProjects2(extra))}
 function openProjects2(extra){const idx=loadIndex();for(const p of extra||[]){const i=idx.findIndex(x=>x.id===p.id);if(i<0)idx.push(p);else if(p.updated>idx[i].updated)idx[i]=p}idx.sort((a,b)=>b.updated-a.updated);
   openSheet('Projects',`<div class="list">${idx.map(p=>`<div class="item ${p.id===doc.id?'cur':''}"><div class="nm" data-open="${esc(p.id)}">${esc(p.name)}<small>${new Date(p.updated).toLocaleString()} · ${p.n||0} objects</small></div>${btn('dup','Copy','',`data-id="${esc(p.id)}"`)}${p.id!==doc.id?`<button class="b sq dng" data-rm="${esc(p.id)}">×</button>`:''}</div>`).join('')||'<p>No saved plans yet.</p>'}</div><div class="row">${btn('new','+ New plan','pri')}</div>`,s=>{
@@ -2502,7 +2514,7 @@ function importHelp(){openSheet('Import a drawing',`<p style="margin-top:0">The 
   window.addEventListener('dragover',e=>{if(!has(e))return;e.preventDefault();e.dataTransfer.dropEffect='copy'});
   window.addEventListener('dragleave',e=>{if(!has(e))return;if(--n<=0){n=0;ov.classList.remove('show')}});
   window.addEventListener('drop',e=>{if(!has(e))return;e.preventDefault();n=0;ov.classList.remove('show');const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f){closeSheet();openDrawingFile(f)}})})();
-function importDXFText(txt,fname,after){track('dxf_import',{size_kb:Math.round((txt&&txt.length||0)/1024)});let D;try{D=DXFIN.parse(txt)}catch(e){return toast(e.message||'That DXF file can’t be read',3500)}try{$('#toast').classList.remove('show')}catch(e){}
+function importDXFText(txt,fname,after){if(txt&&txt.length>5e6&&!pg('dxf_big'))return;track('dxf_import',{size_kb:Math.round((txt&&txt.length||0)/1024)});let D;try{D=DXFIN.parse(txt)}catch(e){return toast(e.message||'That DXF file can’t be read',3500)}try{$('#toast').classList.remove('show')}catch(e){}
   if(!D.ents.length&&!Object.keys(D.blocks).length)return toast('No drawing found in that DXF file',3000);
   const gu=DXFIN.guessUnits(D),U={4:'Millimetres',5:'Centimetres',6:'Metres',1:'Inches',2:'Feet'};const nm0=String(fname||'Drawing').replace(/\.[^.]+$/,'').slice(0,80)||'Drawing';
   openSheet('Open DXF drawing',`<p style="margin-top:0"><b>${esc(fname||'')}</b> · ${D.ents.length} objects, ${D.layers.length} layers, ${Object.keys(D.blocks).filter(k=>!k.startsWith('*')).length} blocks</p>
@@ -2568,7 +2580,8 @@ function buildPDF(o){
   if(!Lp.plain){out.push(`0 0 0 RG 0.8 w ${f(M*k)} ${f(M*k)} ${f((pw-2*M)*k)} ${f((ph-2*M)*k)} re S`);out.push(`0.6 w ${f(M*k)} ${f((M+TB)*k)} m ${f((pw-M)*k)} ${f((M+TB)*k)} l S`);
   const cols=[['PROJECT',o.title||doc.name,0.40],['DRAWN BY',o.by||'-',0.18],['DATE',new Date().toLocaleDateString(),0.14],['SCALE',scaleLabel(S),0.17],['UNITS',isFt()?'ft-in':'m',0.11]];let cx=M;const tw2=pw-2*M;
   cols.forEach(([lab,val,fr],i)=>{const w=tw2*fr;if(i)out.push(`0.4 w ${f(cx*k)} ${f(M*k)} m ${f(cx*k)} ${f((M+TB)*k)} l S`);out.push(T2(cx+2.5,M+TB-(TB<17?4.5:5.5),lab,5.5,false,true));let v=String(val);const mx=Math.floor((w-5)/(i===0?2.3:2.0));if(v.length>mx)v=v.slice(0,mx-3)+'...';out.push(T2(cx+2.5,M+(TB<17?3.5:4.5),v,TB<17?(i===0?10:8.5):(i===0?11:9),true));cx+=w});
-  out.push(T2(pw-M-38,M+TB+2.5,'Drawn with WallCAD',5,false,true));}
+  if(typeof PRO==='undefined')out.push(T2(pw-M-38,M+TB+2.5,'Drawn with WallCAD',5,false,true));}
+  if(typeof PRO!=='undefined'&&!PRO.has('pdf_clean')){const msg='Made with WallCAD \u00b7 ITI Civil Pro on YouTube';out.push(Lp.plain?T2(M+1,Math.max(1.2,M-3.4),msg,5.5,false,true):T2(pw-M-48,M+TB+2.5,msg,5,false,true))}
   const content=out.join('\n');
   const objs=[null,'<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(pw*k)} ${f(ph*k)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
   let pdf='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';const offs=[];for(let i=1;i<objs.length;i++){offs[i]=pdf.length;pdf+=`${i} 0 obj\n${objs[i]}\nendobj\n`}
@@ -6815,7 +6828,7 @@ function zipOne(name,u8){const nm=new TextEncoder().encode(name),crc=crc32(u8),l
   ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint32(16,crc,true);ch.setUint32(20,u8.length,true);ch.setUint32(24,u8.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,0,true);
   const cdOff=30+nm.length+u8.length,cdLen=46+nm.length;ed.setUint32(0,0x06054b50,true);ed.setUint16(8,1,true);ed.setUint16(10,1,true);ed.setUint32(12,cdLen,true);ed.setUint32(16,cdOff,true);
   return new Blob([lh.buffer,nm,u8,ch.buffer,nm,ed.buffer],{type:'application/zip'})}
-function exportDXF(){if(!doc.ents.length)return toast('Draw something first');track('dxf_export');const txt=buildDXF(),nm=safeName(docTitle())+'.dxf';if(DL)saveFile(safeName(docTitle())+'_dxf.zip',zipOne(nm,new TextEncoder().encode(txt)),'application/zip');else saveFile(nm,new Blob([txt],{type:'application/dxf'}),'application/dxf')}
+function exportDXF(){if(!doc.ents.length)return toast('Draw something first');if(!pg('dxf_export'))return;track('dxf_export');const txt=buildDXF(),nm=safeName(docTitle())+'.dxf';if(DL)saveFile(safeName(docTitle())+'_dxf.zip',zipOne(nm,new TextEncoder().encode(txt)),'application/zip');else saveFile(nm,new Blob([txt],{type:'application/dxf'}),'application/dxf')}
 
 /* ================= sample ================= */
 function makeSample(){
@@ -6858,7 +6871,7 @@ const APPFS=(()=>{const T={};const FS=()=>NAT('Filesystem');
 if(IS_APP){document.documentElement.classList.add('is-app');
   try{const AP=NAT('App');if(AP)AP.addListener('backButton',()=>{if($('#ov').classList.contains('show'))return closeSheet();if(typeof V3!=='undefined'&&$('#v3').classList.contains('show')){try{close3D()}catch(e){}return}if(T&&T.name!=='select'){try{$('#cEsc').click()}catch(e){}return}if(typeof HOME!=='undefined'&&!HOME.visible()){saveDoc();HOME.show();return}AP.minimizeApp?AP.minimizeApp():AP.exitApp()});
     if(AP)AP.addListener('pause',()=>{try{saveDoc()}catch(e){}})}catch(e){}}
-const APP_VERSION='102';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
+const APP_VERSION='107';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
 const SHELL_CACHE='plancad-shell-2';
 const SHELL_FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
@@ -6878,6 +6891,7 @@ async function fetchRemote(){const r=await fetch((IS_APP?APP_URL:'')+'version.js
   return{version:v,notes,date:String(j.date||'').slice(0,20)}}
 /* ===== What's new after an update (v62) ===== */
 const CHANGES=[
+ ['107',['Walls and lines: the first tap only sets the start point (a small finger slide no longer draws a wall). Tap the Length box for a number pad with ↑ ↓ ← → arrows; the arrow buttons also work with the phone keyboard open.']],
  ['102',['Magnet now works like AutoCAD tracking: a green dotted line lines your next point up exactly with the start point and other corners, also with GRID or ORTHO on.']],
  ['101',['Safer saving: a backup reminder, a clear warning on the home screen, and on PC automatic saving to a file you choose (a Google Drive folder works too).','Anonymous usage count to help improve the app (no names, drawings or file names are sent). You can turn it off in Settings.']],
  ['100',['WallCAD 1.0: a fresh start. The app is now built from separate files, so new features come faster and more safely.','New Android app (APK) with sharp high-resolution drawing, smooth touch drawing, and plans also saved as files in the app\'s own storage.','Everything from before stays: walls, blocks, DXF import/export, PDF, 3D, magnet snap, smart dimensions, drag to draw, canvas colours.','Big DXF drawings (up to about 20 MB) open and pan smoothly; trees and blocks draw much faster.','DXF text from AutoCAD now comes in upright, in the right place and in its own colour.','New performance meter: Settings › Performance meter (or type FPS) shows real FPS and drawing demand.']]
@@ -7272,7 +7286,7 @@ function open3D(scope){{const pp=$('#v3pp');if(pp)pp.style.display='none'}if(V3.
   if(!V3.G){try{V3.G=gl3init($('#cv3'))}catch(e){V3.G=null}}
   if(!V3.G){ov.classList.remove('show');V3.on=false;openSheet('3D not available',`<p>This browser can’t show 3D graphics (WebGL is turned off or not supported).</p><p>Try Chrome on your phone or PC. You can still export the 3D model (OBJ) from Menu.</p>`);return}
   V3.mode='orbit';V3.cut=0;V3.elev=null;if(V3.flTop!=null&&V3.flTop>=doc.floors.length)V3.flTop=null;v3rebuild();V3.yaw=-2.2;V3.pitch=0.55;v3fit(false);v3ui();v3req()}
-function open3DChoose(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first, then open 3D',2500);track('view_3d');const n=sel.size;
+function open3DChoose(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first, then open 3D',2500);if(!pg('3d'))return;track('view_3d');const n=sel.size;
   openSheet('3D view',`<p>What do you want to see in 3D?</p><div style="display:grid;gap:8px">${btn('all','Whole drawing','pri')}${btn('area','Pick an area on the plan')}${btn('sel',n?'Selected items ('+n+')':'Selected items')}</div><div class="hint"><b>Pick an area</b>: tap two corners of a box. Only walls, doors, windows, rooms and furniture inside the box are built in 3D, and walls are cut at the box edge.<br><b>Selected items</b>: select walls with the Select tool first. Doors and windows on those walls come along automatically.</div>`,s=>{
   s.querySelector('[data-act=all]').onclick=()=>{closeSheet();open3D(null)};
   s.querySelector('[data-act=area]').onclick=()=>{closeSheet();if(V3.on)close3D();setTool('box3d')};
@@ -7309,7 +7323,7 @@ function v3opts(){const o=set3(),r=set3r(),f=v=>esc(fmtLenU(v)),opt=(M,v)=>Objec
   [['img1',0],['img2',1920],['img4',3840]].forEach(([k,w])=>s.querySelector('[data-act='+k+']').onclick=()=>{apply();closeSheet();v3img(w)});s.querySelector('[data-act=obj]').onclick=()=>{apply();closeSheet();exportOBJ()}})}
 function v3img(W){const G=V3.G,cv3=$('#cv3');if(W&&G){const r=cv3.getBoundingClientRect(),asp=Math.max(0.2,(r.width||1)/(r.height||1)),mx=G.gl.getParameter(G.gl.MAX_RENDERBUFFER_SIZE)||4096,ww=Math.min(W,mx),hh=Math.min(Math.round(ww/asp),mx);V3.hd=[ww,hh]}
   try{v3draw()}finally{V3.hd=null}cv3.toBlob(b=>{if(b)saveFile(safeName(docTitle())+'_3d'+(W?'_'+W:'')+'.png',b,'image/png');else toast('Couldn’t make the picture');v3req()},'image/png')}
-function exportOBJ(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first');const M=build3D(0,false,V3.on?V3.scope:null),L=['# WallCAD 3D model: '+String(doc.name).replace(/[\r\n]/g,' '),'# units: metres, Y up','o '+safeName(doc.name)];
+function exportOBJ(){if(!doc.ents.some(e=>e.type==='wall'))return toast('Draw some walls first');if(!pg('obj'))return;const M=build3D(0,false,V3.on?V3.scope:null),L=['# WallCAD 3D model: '+String(doc.name).replace(/[\r\n]/g,' '),'# units: metres, Y up','o '+safeName(doc.name)];
   for(let i=0;i<M.p.length;i+=3)L.push(`v ${(M.p[i]/1000).toFixed(4)} ${(M.p[i+2]/1000).toFixed(4)} ${(-M.p[i+1]/1000).toFixed(4)} ${M.c[i].toFixed(3)} ${M.c[i+1].toFixed(3)} ${M.c[i+2].toFixed(3)}`);
   for(let i=1;i<=M.p.length/3;i+=3)L.push(`f ${i} ${i+1} ${i+2}`);saveFile(safeName(doc.name)+'_3d.obj',new Blob([L.join('\n')],{type:'text/plain'}),'text/plain')}
 (function v3events(){const cv3=$('#cv3'),P=new Map();let last=null,pinch=null,mb=0;

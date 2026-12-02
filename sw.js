@@ -30,15 +30,17 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/__/')) return;            // Firebase sign-in pages
   if (url.pathname.endsWith('/version.json')) return;   // always ask the website
   if (url.searchParams.has('fresh') || req.cache === 'reload' || req.cache === 'no-store') return;   // update downloads go to the website
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    if (url.pathname.endsWith('/lineo.html')) {   // second app: loaded only when chosen, then kept for offline use
-      try { const r = await fetch(req); if (r.ok) cache.put('lineo.html', r.clone()); return r; }
-      catch (e) { const hit = await cache.match('lineo.html'); if (hit) return hit; return new Response('<h3 style="font-family:sans-serif">LineoCAD needs internet the first time you open it.</h3>', { headers: { 'Content-Type': 'text/html' } }); }
+    if (/\/lineo[^/]*$/.test(url.pathname)) {   // second app and its pictures: loaded only when chosen, then kept for offline use
+      const key = url.pathname.split('/').pop();
+      try { const r = await fetch(req); if (r.ok) cache.put(key, r.clone()); return r; }
+      catch (e) { const hit = await cache.match(key); if (hit) return hit; return new Response('<h3 style="font-family:sans-serif">LineoCAD needs internet the first time you open it.</h3>', { headers: { 'Content-Type': 'text/html' } }); }
     }
-    if (req.mode === 'navigate') {
+    if (req.mode === 'navigate' && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'))) {
       const hit = await cache.match('./') || await cache.match('index.html');
       if (hit) return hit;
       try {
