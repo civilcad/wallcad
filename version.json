@@ -1,11 +1,12 @@
 {
-  "version": "110",
-  "label": "1.10",
-  "date": "2 Dec 2026",
+  "version": "114",
+  "label": "1.14",
+  "date": "12 Dec 2026",
   "notes": [
-    "Cleaner welcome box and home screen.",
-    "Calmer, more professional tool bar colours.",
-    "Privacy policy and terms of use (About, home screen and Settings).",
-    "Home screen: “2D house plans”, and the YouTube button no longer covers the WallCAD name on phones."
+    "PDF sheet templates: Indian title panel or International (ISO) title block. Choose in Export PDF › Sheet and title block.",
+    "Fixed: the same drawing no longer appears several times in Recent.",
+    "New Home screen with search, quick buttons and an app dock. Choose a dark, light or paper theme (Home › ⋮ › Home theme).",
+    "New WallCAD logo and app icon.",
+    "Cleaner welcome box and home screen."
   ]
 }
