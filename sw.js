@@ -2,7 +2,7 @@
    It keeps a copy of the app on the phone so it opens without internet.
    New versions are installed only when the user taps "Update" in the app. */
 const SHELL_CACHE = 'plancad-shell-2';
-const SHELL_FILES = ['./','index.html','privacy.html','terms.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const SHELL_FILES = ['./','index.html','apps/civilkit/index.html','apps/unit-converter/index.html','apps/units-chart/index.html','apps/archrule/index.html','privacy.html','terms.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -40,7 +40,7 @@ self.addEventListener('fetch', event => {
       try { const r = await fetch(req); if (r.ok) cache.put(key, r.clone()); return r; }
       catch (e) { const hit = await cache.match(key); if (hit) return hit; return new Response('<h3 style="font-family:sans-serif">LineoCAD needs internet the first time you open it.</h3>', { headers: { 'Content-Type': 'text/html' } }); }
     }
-    if (req.mode === 'navigate' && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'))) {
+    if (req.mode === 'navigate' && !url.pathname.includes('/apps/') && (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html'))) {   // the small dock apps have their own pages
       const hit = await cache.match('./') || await cache.match('index.html');
       if (hit) return hit;
       try {
