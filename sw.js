@@ -1,7 +1,7 @@
 /* WallCAD offline helper. You never need to edit this file.
    It keeps a copy of the app on the phone so it opens without internet.
    New versions are installed only when the user taps "Update" in the app. */
-const SHELL_CACHE = 'plancad-shell-2';
+const SHELL_CACHE = 'plancad-shell-3';
 const SHELL_FILES = ['./','index.html','app-civilkit.html','app-unit-converter.html','app-units-chart.html','app-archrule.html','privacy.html','terms.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 
 self.addEventListener('install', event => {

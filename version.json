@@ -1,8 +1,9 @@
 {
-  "version": "117",
-  "label": "1.17",
+  "version": "118",
+  "label": "1.18",
   "date": "13 Dec 2026",
   "notes": [
+    "Updating is more reliable: a missing extra file no longer stops the update.",
     "The Home dock apps now open correctly on every site. ArchRule shows door and window sizes in feet the Indian way (3'0\" × 7'0\").",
     "Help & support: search quick answers to common questions (Home › Help & FAQ, or Menu › Help & support).",
     "Message us on Telegram: @wallcadapp.",
@@ -10,7 +11,6 @@
     "More realistic 3D: see-through glass, a realistic car, an Indian-style iron gate, a mumty over the stair, oak L-stairs with glass railing, and low compound walls. In CUT view stairs are shown whole.",
     "New blocks: Glass wall, Ventilator, Jaali screen, Iron gate and L-stair + winders.",
     "4 apps in the Home dock: CivilKit, Unit Converter, ArchRule India and Unit Chart.",
-    "Export 3D model (.glb) for D5 Render, Blender and other 3D apps — in 3D › Options.",
-    "PDF sheet templates: Indian title panel or International (ISO) title block."
+    "Export 3D model (.glb) for D5 Render, Blender and other 3D apps — in 3D › Options."
   ]
 }

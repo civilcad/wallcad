@@ -7186,9 +7186,9 @@ const APPFS=(()=>{const T={};const FS=()=>NAT('Filesystem');
 if(IS_APP){document.documentElement.classList.add('is-app');
   try{const AP=NAT('App');if(AP)AP.addListener('backButton',()=>{if($('#ov').classList.contains('show'))return closeSheet();if(typeof V3!=='undefined'&&$('#v3').classList.contains('show')){try{close3D()}catch(e){}return}if(T&&T.name!=='select'){try{$('#cEsc').click()}catch(e){}return}if(typeof HOME!=='undefined'&&!HOME.visible()){saveDoc();HOME.show();return}AP.minimizeApp?AP.minimizeApp():AP.exitApp()});
     if(AP)AP.addListener('pause',()=>{try{saveDoc()}catch(e){}})}catch(e){}}
-const APP_VERSION='117';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
+const APP_VERSION='118';/* build number used for updates; shown to people as 1.0 (100), 1.1 (101) … */
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
-const SHELL_CACHE='plancad-shell-2';
+const SHELL_CACHE='plancad-shell-3';
 const SHELL_FILES=['./','index.html','app-civilkit.html','app-unit-converter.html','app-units-chart.html','app-archrule.html','privacy.html','terms.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const VRX=/^\d{1,4}(\.\d{1,4}){0,3}$/;
 function vcmp(a,b){const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
@@ -7206,6 +7206,7 @@ async function fetchRemote(){const r=await fetch((IS_APP?APP_URL:'')+'version.js
   return{version:v,notes,date:String(j.date||'').slice(0,20)}}
 /* ===== What's new after an update (v62) ===== */
 const CHANGES=[
+ ['118',['Updating is more reliable: a missing extra file no longer stops the update.']],
  ['117',['The four apps in the Home dock (CivilKit, Unit Converter, ArchRule, Unit Chart) now open correctly on every site.','ArchRule: door and window sizes in feet are shown the way Indian plans write them (3\'0" × 7\'0"), with a note on opening size and shutter size.']],
  ['116',['Help & support: search quick answers to common questions (Home › Help & FAQ, or Menu › Help & support). Tap 👎 No under an answer to ask us directly.','[pro] Chat with WallCAD support inside the app. Your app version and device go with your message, and a red dot on Help shows when we reply. Messages written offline are sent when you are back online.','Message us on Telegram: @wallcadapp.']],
  ['115',['New sample plans (Home › Sample plan): a 30×55 Indian-style 2BHK with car porch, car, iron gate, L-stair from the kitchen side, drawing room, puja, open kitchen, 2 bedrooms with baths around a jaali OTS, front lawn and guest toilet, or the simple 30×40 2BHK.','More realistic 3D: see-through glass, a realistic car, an Indian-style iron gate, a mumty with glass windows over the stair, and low compound walls. In CUT view stairs are shown whole. Straight stairs are RCC with a glass railing, and L-stairs have oak treads, white sides, a glass railing and an oak handrail.','New blocks: Glass wall, Ventilator (for toilets and baths), Jaali screen, Iron gate and L-stair + winders. A room named OTS or Courtyard stays open to the sky in 3D.','[pro] New Pro tools (free during the trial): PDF sheet templates with title block, ArchRule reinforcement details and Submission Studio, and CivilKit cost estimate, bar bending schedule and steel quantity.','[pro] Free trial is now 14 days. When it ends you can extend it once by 7 days. Home shows how many trial days are left.','4 apps in the Home dock: CivilKit, Unit Converter, ArchRule India and Unit Chart. Tap ‹ WallCAD or Back to return.','3D › Options › Export 3D model (.glb) for D5 Render, Blender and other 3D apps. Walls, floors, doors, windows and furniture come as separate named parts with their own materials. In CUT view it saves the cut house.']],
@@ -7240,7 +7241,9 @@ async function doUpdate(){if(IS_APP){saveDoc();window.open(APK_URL,'_blank');ret
   if(!navigator.onLine){updBusy=false;return toast('You’re offline · connect to the internet to update',3000)}
   $('#updGo').disabled=true;$('#updGo').textContent='Updating…';
   try{
-    if('caches' in window){const fresh=await Promise.all(SHELL_FILES.map(async f=>{const r=await fetch(f+(f.includes('?')?'&':'?')+'fresh='+Date.now(),{cache:'reload'});if(!r.ok)throw new Error(f+' '+r.status);return[f,r]}));
+    if('caches' in window){/* only the app itself must download; a missing extra file (an old dock app path, an icon) is skipped so it can't block the update */
+      const MUST=new Set(['./','index.html']);
+      const fresh=(await Promise.all(SHELL_FILES.map(async f=>{let r=null;try{r=await fetch(f+(f.includes('?')?'&':'?')+'fresh='+Date.now(),{cache:'reload'})}catch(e){if(MUST.has(f))throw e;return null}if(!r.ok){if(MUST.has(f))throw new Error(f+' '+r.status);return null}return[f,r]}))).filter(Boolean);
       const c=await caches.open(SHELL_CACHE);await Promise.all(fresh.map(([f,r])=>c.put(f,r)))}
     if(navigator.serviceWorker){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update().catch(()=>{})}
     store.set(KEY+'updTo',REMOTE?REMOTE.version:'');
