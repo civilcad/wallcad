@@ -1,0 +1,21 @@
+WallCAD
+Copyright (c) 2026 Devendra Kumar (ITI Civil Pro). All rights reserved.
+
+This software, its source code, design, icons, block library, sample plans,
+templates, help texts and pictures are proprietary.
+
+The code is published here only so the app can run in web browsers.
+No licence is granted to copy, modify, publish, host, distribute, sublicense
+or sell this software or any part of it without the written permission of
+the copyright owner.
+
+Drawings that users create with WallCAD belong to those users.
+
+DWG and DXF are file formats developed by Autodesk, Inc. WallCAD is not
+affiliated with or endorsed by Autodesk; these names describe file
+compatibility only.
+
+Terms of use: terms.html   Privacy policy: privacy.html
+
+PDF files are read with pdf.js, Copyright Mozilla Foundation, used under the Apache License 2.0
+(http://www.apache.org/licenses/LICENSE-2.0): pdf.min.js and pdf.worker.min.js.
