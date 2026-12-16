@@ -1,8 +1,13 @@
 {
-  "version": "120",
-  "label": "1.20",
+  "version": "121",
+  "label": "1.21",
   "date": "16 Dec 2026",
   "notes": [
+    "Draw in mm, cm, m, inches or feet & inches. Text, dimension arrows and grid follow the size of your drawing. Tap the unit at the top of the drawing to change it.",
+    "Small wall: draw low walls outside the house. They are orange on the plan.",
+    "Menu button on Home.",
+    "PDF: the drawing is never cut. If you choose a smaller paper, the scale follows so that everything fits. Wall lines are always clear, also on small prints.",
+    "Fixed: step lines of the U-shaped stair on the plan.",
     "WallCAD has a new home: wallcad.web.app. Tap Move on Home and your drawings come with you. This GitHub copy will be closed in the future.",
     "Layers: on / off, freeze, lock, print, colour, line type and line weight for each layer. Tap an object to hide, lock or show only its layer.",
     "Export PDF: page sizes up to A0, and WallCAD tells you a good size for your drawing.",
