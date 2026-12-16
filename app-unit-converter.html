@@ -42,7 +42,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--pri);padding:4px 0}
 
 .foot{text-align:center;color:var(--mu);font-size:12px;margin-top:18px}
 @media(max-width:380px){.grid{gap:8px}}
-</style></head>
+</style><style id="wc-scroll">
+@supports selector(::-webkit-scrollbar){*{scrollbar-width:auto!important;scrollbar-color:auto!important}
+*::-webkit-scrollbar{display:block!important;width:9px!important;height:7px!important;background:transparent}
+*::-webkit-scrollbar-track{background:rgba(127,145,170,.22)!important;border-radius:9px}
+*::-webkit-scrollbar-thumb{background:#6f87a6!important;border-radius:9px;min-height:36px;min-width:36px}
+*::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:active{background:#4f6a8c!important}
+*::-webkit-scrollbar-button,*::-webkit-scrollbar-corner{display:none!important}}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin!important;scrollbar-color:#6f87a6 rgba(127,145,170,.22)!important}}
+</style>
+</head>
 <body><header class="bar"><span class="logo">⇄</span><div class="ttl"><b>Unit Converter</b><small>Feet-inch-soot · bigha-biswa · stress & more</small></div><button class="ib" id="theme" aria-label="Dark mode">☾</button></header>
 <main id="app"></main>
 <script>

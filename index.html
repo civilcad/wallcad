@@ -599,13 +599,60 @@ body.phoneui.drawing:not(.dock-l):not(.dock-r) #tabs{display:none}
 body.light #blp,body.light #blp .bt{background:#fff}body.light #blp .bi{background:#fff;border-color:#cfd6df}
 /* PC: a thin scroll bar under the tool rows (the mouse wheel scrolls them too) */
 @media (pointer:fine){#tools,#bar .row{scrollbar-width:thin;scrollbar-color:#5b6675 transparent}#tools::-webkit-scrollbar,#bar .row::-webkit-scrollbar{display:block;height:7px;width:7px}#tools::-webkit-scrollbar-thumb,#bar .row::-webkit-scrollbar-thumb{background:#5b6675;border-radius:6px}}
+
+/* ===== scroll bars: always easy to see, everywhere something scrolls ===== */
+@supports selector(::-webkit-scrollbar){*{scrollbar-width:auto!important;scrollbar-color:auto!important}
+*::-webkit-scrollbar{display:block!important;width:9px!important;height:7px!important;background:transparent}
+*::-webkit-scrollbar-track{background:rgba(127,145,170,.22)!important;border-radius:9px}
+*::-webkit-scrollbar-thumb{background:#8fa8c8!important;border-radius:9px;min-height:36px;min-width:36px}
+*::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:active{background:#b9cde6!important}
+*::-webkit-scrollbar-button,*::-webkit-scrollbar-corner{display:none!important}}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin!important;scrollbar-color:#8fa8c8 rgba(127,145,170,.22)!important}}
+#qtp .qs::-webkit-scrollbar{width:6px!important;height:6px!important}
+/* close button of the drawing: red */
+#bHome{background:#d92d20;border-color:#d92d20;color:#fff;border-radius:8px}#bHome svg{stroke-width:2.6;color:#fff}#bHome:hover{background:#b42318}
+/* layers button shows the colour of the current layer */
+#bLayers{position:relative}#bLayers .lyd{position:absolute;right:3px;bottom:3px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-sizing:content-box}
+#cLay{display:none;max-width:120px;align-items:center;gap:5px;overflow:hidden}#cLay span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lys{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,.6)}
+@media(min-width:900px){#cLay{display:inline-flex}}
+/* My tools: "More tools" tab */
+#qtp .qe.qmore{width:auto;min-width:46px;height:46px;padding:3px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:8px;background:rgba(14,147,132,.28);border:1.5px solid #17b3a1;color:#fff;font:700 9.5px/1.05 system-ui,sans-serif;text-align:center}
+#qtp .qe.qmore svg{width:17px;height:17px}#qtp .qe.qmore span{white-space:nowrap}#qtp.vert .qe.qmore{width:46px;padding:3px 1px}#qtp.vert .qe.qmore span{white-space:normal}
+#qtp .qe.qmore.open,#qtp .qe.qmore.on{background:#0e9384;color:#fff}
+/* home: sample plans and help stand out */
+#home .hm-chips button.hi{background:#0e7c70;border-color:#17b3a1;color:#fff;font-weight:650}#home .hm-chips button.hi2{background:#1d4ed8;border-color:#5b8def;color:#fff;font-weight:650}#home .hm-chips button.hi svg,#home .hm-chips button.hi2 svg{color:#fff}
+/* sample plans with pictures */
+.smpg{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:min(66vh,620px);overflow-y:auto;overscroll-behavior:contain;padding:0 6px 4px 0}
+@media(max-width:340px){.smpg{grid-template-columns:1fr}}
+.smpg .smp{flex-direction:column;align-items:stretch;gap:7px;padding:7px;border:1px solid var(--line);border-radius:12px;background:rgba(127,145,170,.08)}.smpg .smp:last-child{border-bottom:1px solid var(--line)}
+.smp-pic{display:flex;align-items:center;justify-content:center;width:100%;height:190px;padding:4px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#64748b;cursor:pointer;overflow:hidden}.smp-pic img{width:100%;height:100%;object-fit:contain}.smp-pic:hover{border-color:var(--acc)}
+.smpg .smp-b{flex-direction:row;flex-wrap:wrap}.smpg .smp-b .b{flex:1 1 auto}.smpg .smp-tx b{font-size:13.5px}
+/* layers */
+.lyh,.lyr{display:flex;align-items:center;gap:3px}.lyh{font:600 10.5px/1 system-ui,sans-serif;color:var(--tx2);padding:4px 9px 5px 0}.lyh>span:first-child{width:30px}.lyh i{width:38px;text-align:center;font-style:normal}
+.ly-list{max-height:min(44vh,430px);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:10px}
+.lyr{min-height:48px;padding:3px 0;border-bottom:1px solid var(--line)}.lyr:last-child{border-bottom:0}.lyr button{border:0;background:transparent;color:var(--tx);cursor:pointer}
+.lyr.cur{background:rgba(14,147,132,.24);box-shadow:inset 3px 0 0 #17b3a1}.lyr.hid .lyn b{opacity:.55}
+.lyc{width:34px;height:42px;display:grid;place-items:center;flex:none;padding:0}.lyc .swi,.ly-q .swi{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(128,128,128,.8);flex:none}
+.lyn{flex:1 1 0;min-width:0;text-align:left;padding:2px}.lyr .lyn{min-height:42px}.lyn b{display:block;font:600 14px/1.2 system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lyn small{display:block;font-size:11px;color:var(--tx2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lyr .lyb{width:38px;height:42px;padding:0;display:grid;place-items:center;border-radius:8px;flex:none}.lyb svg{width:20px;height:20px}.lyb.on{color:#9fb3cc}.lyb[data-a=vis].on{color:#f5c542}.lyb.off{color:#ff8a7a;background:rgba(217,45,32,.16)}
+.lym{width:30px;flex:none;font:700 19px/1 system-ui;padding:0;height:42px}.lyh .lym{height:auto}
+.ly-g{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ly-g .b{flex:0 1 auto}.ly-sel{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:7px 9px;border-radius:10px;background:rgba(14,147,132,.22)}.ly-sel select{flex:1}
+.sheet label.ly-au{display:flex;align-items:center;gap:8px;color:var(--tx);font-size:13.5px;margin-top:14px}.ly-au input{width:20px;height:20px;flex:none}
+.ly-q .lyr{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);padding:3px 10px;gap:10px;text-align:left;cursor:pointer}.ly-q .lyr b{flex:1;font:600 14px system-ui}.ly-q .lyr small{color:var(--tx2)}.ly-q .lyr.cur{background:rgba(14,147,132,.24)}
+.pgood{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(127,145,170,.12)}.pgood:empty{display:none}.pgood .b{height:30px;padding:0 10px;margin-left:4px}
+.sheet .row>div{min-width:0}.sheet .row>div input,.sheet .row>div select{width:100%;min-width:0}
+.smpg .smp-tx small:not(.smp-own){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.smpg .smp.wide{grid-column:1/-1}.smpg .smp.wide .smp-pic{height:auto;aspect-ratio:1.414}.smp-pro{font:700 10px/1 system-ui;font-style:normal;background:#f5c542;color:#1b1b1b;border-radius:5px;padding:3px 5px;vertical-align:2px;margin-left:4px}
+/* home buttons: only as wide as their text */
+#home .hm-chips{gap:6px;justify-content:center}#home .hm-chips button{flex:0 0 auto;height:31px;padding:0 11px;gap:5px;font-size:11.5px}#home .hm-chips svg{width:14px;height:14px}
+@media(max-width:385px){#home .hm-chips{gap:4px;padding-left:2px;padding-right:2px}#home .hm-chips button{padding:0 8px;font-size:11px;gap:4px}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
     <button class="ib" id="bMenu" aria-label="Menu"></button>
-    <button class="ib" id="bHome" aria-label="Close drawing and go to Home" title="Home (close this drawing)"></button>
+    <button class="ib" id="bHome" aria-label="Close drawing" title="Close this drawing (goes to Home)"></button>
     <div id="title">WallCAD</div>
     <a id="bYT" href="https://www.youtube.com/@iticivilpro" target="_blank" rel="noopener noreferrer" title="ITI Civil Pro on YouTube" aria-label="ITI Civil Pro on YouTube (opens in a new tab)"><svg width="18" height="13" viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4" fill="#fff"/><path d="M9.5 4.5v8l6.5-4z" fill="#e62117"/></svg><span>ITI Civil Pro</span></a>
     <button class="ib" id="bSave" aria-label="Save now" title="Save now (autosave also runs when you pause)"></button>
@@ -620,6 +667,7 @@ body.light #blp,body.light #blp .bt{background:#fff}body.light #blp .bi{backgrou
     <button class="chip esc" id="cEsc" aria-label="Cancel command">ESC</button>
     <div id="prompt"></div>
     <button class="chip" id="cQd" title="Quick dimension: tap anything to see its size" aria-label="Quick dimension"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 16L16 3l5 5L8 21z"/><path d="M7 12l2 2M10 9l2 2M13 6l2 2"/></svg></button>
+    <button class="chip" id="cLay" title="Current layer: tap to change it" aria-label="Current layer"></button>
     <button class="chip" id="cCol" title="Colour: change the colour of selected objects" aria-label="Colour palette"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="#2a2f36" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="10" r="2" fill="#ff4d4d"/><circle cx="12" cy="7" r="2" fill="#ffd23f"/><circle cx="16" cy="10" r="2" fill="#3fb950"/><circle cx="15" cy="15" r="2" fill="#4aa8ff"/></svg></button>
     <button class="chip" id="cSnap">SNAP</button>
     <button class="chip" id="cGrid">GRID</button>
@@ -661,12 +709,12 @@ body.light #blp,body.light #blp .bt{background:#fff}body.light #blp .bi{backgrou
   <div class="hm-scroll"><div class="hm-wrap">
     <div class="hm-quick">
       <button type="button" class="hm-card pri" data-hm="new"><svg class="bp" viewBox="0 0 120 80" aria-hidden="true"><rect x="6" y="6" width="108" height="68"/><path d="M6 40h56M62 6v68M62 52h52M30 40v34M88 6v46"/><path d="M62 30a10 10 0 0 1 10 10" /></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M12 10v7M8.5 13.5h7"/></svg><span>New drawing<small>Blank plan · ft or m</small></span></button>
-      <button type="button" class="hm-card" id="hmImport"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-5M9.5 14.5L12 12l2.5 2.5"/></svg><span>Open file<small>DXF or WallCAD backup</small></span></button>
+      <button type="button" class="hm-card" id="hmImport"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/><path d="M12 17v-5M9.5 14.5L12 12l2.5 2.5"/></svg><span>Open file<small>DXF, PDF or WallCAD backup</small></span></button>
     </div>
     <div class="hm-chips">
-      <button type="button" data-hm="sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 12h9M13 4v16"/></svg>Sample plan</button>
+      <button type="button" class="hi" data-hm="sample"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 12h9M13 4v16"/></svg>Sample plans</button>
       <button type="button" data-hm="dwg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h4"/></svg>DWG file?</button>
-      <button type="button" data-hm="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7M12 17h.01"/></svg>Help &amp; FAQ</button>
+      <button type="button" class="hi2" data-hm="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7M12 17h.01"/></svg>Help &amp; Support</button>
     </div>
     <div class="hm-sec"><h2>Recent</h2><span id="hmCount"></span></div>
     <div id="hmList"></div>
@@ -702,6 +750,7 @@ body.light #blp,body.light #blp .bt{background:#fff}body.light #blp .bi{backgrou
 'use strict';
 const LITE_BUILD=1;   /* GitHub copy */
 const LITE_NOTES=[
+ ['120',['WallCAD has a new home: wallcad.web.app. Tap Move on Home and your drawings come with you. This GitHub copy will be closed in the future.','Layers: on / off, freeze, lock, print, colour, line type and line weight for each layer. Tap an object to hide, lock or show only its layer.','Export PDF: page sizes up to A0, and WallCAD tells you a good size for your drawing.','Sample plans now show a picture of each plan.','Scroll bars are easier to see, the drawing has a red close button, and My tools has a clear “More tools” button.']],
  ['119',['WallCAD has a new home: wallcad.web.app. All new tools and updates are released there. Tap Move on Home and your drawings come with you.','This GitHub copy now has only the basic 2D tools. It will not be updated any more and will be closed in the future.','New colour blocks and the Block Center: every block in one box, by group, with search.','Modify › Lines → Walls (LW) turns a plan drawn with lines, for example a DXF, into real walls.','Open a PDF plan as a drawing you can edit.','Change a drawing from metres to feet & inches in one tap, with the same real lengths.']]];
 /* Pro gate: true = allowed. Builds without the Pro module allow everything. */
 function pg(k){if(typeof LITE!=='undefined')return LITE.gate(k);try{return typeof PRO==='undefined'||!PRO.gate||PRO.gate(k)}catch(e){return true}}
@@ -746,7 +795,7 @@ move:'M12 3v18M3 12h18M12 3L9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 
 copy:'M9 9h11v11H9zM15 9V5a1 1 0 00-1-1H5a1 1 0 00-1 1v9a1 1 0 001 1h4',rotate:'M20 12a8 8 0 11-2.6-5.9M20 4v5h-5',mirror:'M12 3v18M9 7L3 17h6zM15 7l6 10h-6z',
 scale:'M3 11h10v10H3zM13 11l8-8M15 3h6v6',offset:'M4 16L16 4M8 20L20 8',trim:'M6 6a3 3 0 100 .1M6 18a3 3 0 100 .1M8.5 7.5L20 18M8.5 16.5L20 6',
 extend:'M3 12h11M14 12l-3-3M14 12l-3 3M19 4v16',corner:'M5 20V5h15M5 5l4 4',explode:'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',
-del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',join:'M3 17l6-6M15 11l6-6M9 11h6',blocks:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',pp:'M5 15h14v5H5zM12 13V3M8.5 6.5L12 3l3.5 3.5',box3:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',cyl3:'M5 6a7 3 0 0014 0 7 3 0 00-14 0v12a7 3 0 0014 0V6',ext3:'M4 18h10l6-6H10zM4 18V8l6-6M14 18V8l6-6M10 2h10',edit3:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',rm3:'M4 8l8-4 8 4v8l-8 4-8-4zM8 10l8 6M16 10l-8 6',view3m:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',fillet:'M5 20V12a7 7 0 017-7h8',chamfer:'M5 20v-9l6-6h9',colour:'M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.8 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4c0-4.4-4-8-9-8zM7.5 11.5h.01M10 7.5h.01M15 7.5h.01',group:'M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM14 3h7v7h-7z',ungroup:'M3 3h7v7H3zM14 14h7v7h-7zM10 14l4-4',mkblock:'M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8',dimang:'M4 20L20 20M4 20L16 6M13 20a9 9 0 00-3-7',dimal:'M4 18L18 4M3 15l3 3M15 3l3 3M7 19l12-12',osnap:'M5 5h6v6H5zM14 14l6 6M20 14l-6 6',home:'M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6',open:'M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 12l2.5 2.5',props:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M13 4v4M7 10v4M15 16v4',
+del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',join:'M3 17l6-6M15 11l6-6M9 11h6',bulb:'M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.6.5.6 1.2.6 2.2h6c0-1 0-1.7.6-2.2A6 6 0 0012 3z',snow:'M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',locko:'M5 11h14v9H5zM8 11V7a4 4 0 017.6-1.8',lockc:'M5 11h14v9H5zM8 11V7a4 4 0 018 0v4M12 14v3',print:'M7 8V3h10v5M7 17H3v-7a2 2 0 012-2h14a2 2 0 012 2v7h-4M7 14h10v7H7z',printno:'M7 8V3h10v5M7 17H3v-7a2 2 0 012-2h14a2 2 0 012 2v7h-4M7 14h10v7H7zM3 3l18 18',closex:'M6 6l12 12M18 6L6 18',blocks:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',pp:'M5 15h14v5H5zM12 13V3M8.5 6.5L12 3l3.5 3.5',box3:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',cyl3:'M5 6a7 3 0 0014 0 7 3 0 00-14 0v12a7 3 0 0014 0V6',ext3:'M4 18h10l6-6H10zM4 18V8l6-6M14 18V8l6-6M10 2h10',edit3:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',rm3:'M4 8l8-4 8 4v8l-8 4-8-4zM8 10l8 6M16 10l-8 6',view3m:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',fillet:'M5 20V12a7 7 0 017-7h8',chamfer:'M5 20v-9l6-6h9',colour:'M12 3a9 9 0 100 18c1.2 0 1.8-.8 1.8-1.8 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4c0-4.4-4-8-9-8zM7.5 11.5h.01M10 7.5h.01M15 7.5h.01',group:'M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM14 3h7v7h-7z',ungroup:'M3 3h7v7H3zM14 14h7v7h-7zM10 14l4-4',mkblock:'M4 8l8-4 8 4-8 4zM4 8v8l8 4 8-4V8M12 12v8',dimang:'M4 20L20 20M4 20L16 6M13 20a9 9 0 00-3-7',dimal:'M4 18L18 4M3 15l3 3M15 3l3 3M7 19l12-12',osnap:'M5 5h6v6H5zM14 14l6 6M20 14l-6 6',home:'M3 11l9-8 9 8M5 9v12h14V9M10 21v-6h4v6',open:'M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5L12 12l2.5 2.5',props:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M13 4v4M7 10v4M15 16v4',
 fit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',save:'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6',magnet:'M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4',zin:'M12 5v14M5 12h14',zout:'M5 12h14',back:'M15 6l-6 6 6 6',share:'M18 8a3 3 0 100-.1M6 12a3 3 0 100-.1M18 16a3 3 0 100 .1M8.6 10.6l6.8-3.2M8.6 13.4l6.8 3.2'};
 const icon=n=>`<svg class="i" viewBox="0 0 24 24"><path d="${IC[n]||''}"/></svg>`;
 
@@ -804,7 +853,7 @@ function cleanEnt(r,layers){
   else if(t==='ublk'){if(typeof r.b!=='string'||!UBN.test(r.b))return null;const p=fpt(r.p);if(!p)return null;e={type:t,b:r.b,p,rot:fnum(r.rot,0),s:fnum(r.s,1,1e-6,1e6)};if(r.fy===-1)e.fy=-1}
   else if(t==='adim'){const c=fpt(r.c),rr=fnum(r.r,0,0.01,1e8),a0=fnum(r.a0,null),a1=fnum(r.a1,null);if(!c||!rr||a0===null||a1===null)return null;e={type:t,c,r:rr,a0,a1};const ta=fnum(r.ta,-1,0,1e9),tb=fnum(r.tb,-1,0,1e9);if(ta>=0)e.ta=ta;if(tb>=0)e.tb=tb;const h=fnum(r.h,0,1,1e5);if(h)e.h=h;const tx=fstr(r.txt,60);if(tx)e.txt=tx;if(typeof r.arr==='string'&&own(ARROWS,r.arr))e.arr=r.arr}
   if(!e)return null;e.layer=ly;if(typeof r.g==='string'&&GRX.test(r.g))e.g=r.g;if(r.x3&&typeof r.x3==='object'&&(t==='line'||t==='pline'||t==='circle')){const h=fnum(r.x3.h,0,1,1e6);if(h){e.x3={h,z:fnum(r.x3.z,0,-1e5,1e6),m:typeof r.x3.m==='string'&&own(X3MAT,r.x3.m)?r.x3.m:'concrete'};const tt=fnum(r.x3.t,0,1,5000);if(tt)e.x3.t=tt}}
-  if(typeof r.color==='string'&&HEX.test(r.color))e.color=r.color;if([1,2,3,4].includes(r.lw))e.lw=r.lw;if(typeof r.lt==='string'&&own(LTS,r.lt)&&r.lt!=='cont')e.lt=r.lt;
+  if(typeof r.color==='string'&&HEX.test(r.color))e.color=r.color;if([1,2,3,4].includes(r.lw))e.lw=r.lw;if(typeof r.lt==='string'&&own(LTS,r.lt))e.lt=r.lt;
   if(r.fill&&typeof r.fill==='object'&&typeof r.fill.p==='string'&&own(PATS,r.fill.p)&&fillable(e)){e.fill={p:r.fill.p,c:typeof r.fill.c==='string'&&HEX.test(r.fill.c)?r.fill.c:'#999999',s:fnum(r.fill.s,100,1,1e5)};const fa=fnum(r.fill.a,0,-360,360);if(fa)e.fill.a=fa}
   return e}
 function sanitizeDoc(r){
@@ -813,12 +862,12 @@ function sanitizeDoc(r){
   if(Number.isInteger(r.sampleRev)&&r.sampleRev>0&&r.sampleRev<1e6)d.sampleRev=r.sampleRev;if(typeof r.sampleSig==='string'&&r.sampleSig.length<80)d.sampleSig=r.sampleSig;
   const s0=r.set&&typeof r.set==='object'?r.set:{};
   ['wallT','grid','textH','offset'].forEach(k=>{d.set[k]=fnum(s0[k],d.set[k],0.1,1e6)});['fillet','chamD1','chamD2'].forEach(k=>{const v=fnum(s0[k],-1,0,1e6);if(v>=0)d.set[k]=v});
-  if(typeof s0.fill==='string'&&HEX.test(s0.fill))d.set.fill=s0.fill;d.set.by=fstr(s0.by,80);if(['strip','in','iso'].includes(s0.pdfTpl))d.set.pdfTpl=s0.pdfTpl;if(s0.tb&&typeof s0.tb==='object'){const t={};['firm','client','site','dwg','no','chk','apr','rev','notes'].forEach(k=>{const v=fstr(s0.tb[k],k==='notes'?400:120);if(v)t[k]=v});d.set.tb=t}
+  if(typeof s0.fill==='string'&&HEX.test(s0.fill))d.set.fill=s0.fill;d.set.by=fstr(s0.by,80);if(['strip','in','iso'].includes(s0.pdfTpl))d.set.pdfTpl=s0.pdfTpl;if(s0.plainPdf===true)d.set.plainPdf=true;if(s0.orientChosen===true)d.set.orientChosen=true;if([3,5,10].includes(+s0.pdfMargin))d.set.pdfMargin=+s0.pdfMargin;if(s0.tb&&typeof s0.tb==='object'){const t={};['firm','client','site','dwg','no','chk','apr','rev','notes'].forEach(k=>{const v=fstr(s0.tb[k],k==='notes'?400:120);if(v)t[k]=v});d.set.tb=t}
   if(typeof s0.paper==='string'&&own(PAPERS,s0.paper))d.set.paper=s0.paper;if(s0.orient==='portrait')d.set.orient='portrait';
   d.set.scale=s0.scale==='fit'?'fit':String(fnum(+s0.scale,0,0.01,1e6)||'fit');d.set.mono=s0.mono!==false;d.set.monoRooms=!!s0.monoRooms;if(typeof s0.wallPat==='string'&&own(PATS,s0.wallPat))d.set.wallPat=s0.wallPat;const hs=fnum(s0.hatchS,0,1,1e5);if(hs)d.set.hatchS=hs;if(typeof s0.dimArr==='string'&&own(ARROWS,s0.dimArr))d.set.dimArr=s0.dimArr;{const dh=fnum(s0.dimH,0,1,1e5);if(dh)d.set.dimH=dh;const da=fnum(s0.dimAS,0,0.2,5);if(da)d.set.dimAS=da}if(s0.r3&&typeof s0.r3==='object'){const q=s0.r3,o={};if(typeof q.wall==='string'&&(own(WALLC,q.wall)||HEX.test(q.wall)))o.wall=q.wall;if(q.open==='auto'||q.open==='all')o.open=q.open;if(typeof q.band==='string'&&own(BANDC,q.band))o.band=q.band;['sun','chajja','parapet'].forEach(k=>{const v=fnum(q[k],-1,0,5000);if(v>=0)o[k]=v});if(q.q==='fast')o.q='fast';if(q.road===false)o.road=false;if(q.trees===false)o.trees=false;if(q.style==='sketch')o.style='sketch';if(q.inside==='day')o.inside='day';if(q.house==='modern')o.house='modern';if(typeof q.winF==='string'&&typeof WINF==='object'&&own(WINF,q.winF))o.winF=q.winF;if(q.grill===true)o.grill=true;d.set.r3=o}if(s0.h3&&typeof s0.h3==='object'){const h={};['wallH','doorH','sillH','headH','plinth'].forEach(k=>{const v=fnum(s0.h3[k],-1,0,1e5);if(v>=0)h[k]=v});d.set.h3=h}
-  const L=[],seen=new Set();(Array.isArray(r.layers)?r.layers.slice(0,1000):[]).forEach((l,i)=>{if(!l||typeof l!=='object')return;let id=typeof l.id==='string'&&IDRX.test(l.id)?l.id:'L'+i;while(seen.has(id))id+='x';seen.add(id);L.push({id,name:fstr(l.name,60)||'Layer',color:typeof l.color==='string'&&HEX.test(l.color)?l.color:'#888888',vis:l.vis!==false,lock:l.lock===true})});
+  const L=[],seen=new Set();(Array.isArray(r.layers)?r.layers.slice(0,1000):[]).forEach((l,i)=>{if(!l||typeof l!=='object')return;let id=typeof l.id==='string'&&IDRX.test(l.id)?l.id:'L'+i;while(seen.has(id))id+='x';seen.add(id);L.push({id,name:fstr(l.name,60)||'Layer',color:typeof l.color==='string'&&HEX.test(l.color)?l.color:'#888888',vis:l.vis!==false,lock:l.lock===true});const o=L[L.length-1];if(l.frz===true)o.frz=true;if(l.np===true)o.np=true;if(typeof l.lt==='string'&&own(LTS,l.lt)&&l.lt!=='cont')o.lt=l.lt;if([1,2,3,4].includes(l.lw))o.lw=l.lw});
   defaultLayers().forEach(l=>{if(!seen.has(l.id)){seen.add(l.id);L.push(l)}});d.layers=L;
-  d.cur=typeof r.cur==='string'&&seen.has(r.cur)?r.cur:'0';
+  d.cur=typeof r.cur==='string'&&seen.has(r.cur)?r.cur:'0';if(s0.layAuto===false)d.set.layAuto=false;{const c=d.layers.find(l=>l.id===d.cur);if(c&&c.frz)delete c.frz}
   d.ublk={};if(r.ublk&&typeof r.ublk==='object'){let n=0;for(const k of Object.keys(r.ublk)){if(!UBN.test(k)||n++>2000)continue;const B=r.ublk[k];if(!B||typeof B!=='object'||!Array.isArray(B.ents))continue;const ents=[];for(const x of B.ents.slice(0,100000)){if(!x||x.type==='wall'||x.type==='room')continue;const e=cleanEnt(x,seen);if(e)ents.push(e)}d.ublk[k]={ents}}}
   let id=1;d.ents=[];for(const x of r.ents.slice(0,200000)){const e=cleanEnt(x,seen);if(e){e.id=id++;d.ents.push(e)}}
   const dslab=d.units==='m'?125:127;d.floors=[{id:'f0',name:floorName(0),h:0,slab:dslab,ents:null}];d.fl=0;
@@ -831,8 +880,11 @@ function sanitizeDoc(r){
   d.updated=fnum(r.updated,Date.now(),0,1e14);return d}
 const normalize=sanitizeDoc;
 const layer=id=>doc.layers.find(l=>l.id===id)||doc.layers[0];
-const lvis=id=>layer(id).vis!==false, llock=id=>!!layer(id).lock;
-function addEnt(e){e.id=doc.nid++;if(!e.layer)e.layer=doc.cur;if(!doc.layers.find(l=>l.id===e.layer))e.layer='0';doc.ents.push(e);return e}
+const lvis=id=>{const l=layer(id);return l.vis!==false&&!l.frz}, llock=id=>!!layer(id).lock;
+const lplot=id=>lvis(id)&&!layer(id).np;   // layer comes out in the PDF
+/* line type and weight: the object's own, or its layer's ("By layer"); 'cont' = continuous whatever the layer says */
+const eLt=e=>{const v=e.lt||(e.layer?layer(e.layer).lt:'')||'';return v==='cont'?'':v}, eLw=e=>e.lw||(e.layer?layer(e.layer).lw:0)||0;
+function addEnt(e){e.id=doc.nid++;if(!e.layer)e.layer=doc.cur;if(!doc.layers.find(l=>l.id===e.layer))e.layer='0';doc.ents.push(e);if(!lvis(e.layer)&&typeof LY!=='undefined')LY.warn(e.layer);return e}
 function removeEnt(e){const i=doc.ents.indexOf(e);if(i>=0)doc.ents.splice(i,1);sel.delete(e.id)}
 const entById=id=>doc.ents.find(e=>e.id===id);
 let sel=new Set();
@@ -1276,6 +1328,8 @@ const TH0=JSON.parse(JSON.stringify(TH));
 function applyCanvas(){const id=CANVAS[S.canvas]?S.canvas:theme==='light'?'light':'dark',P=CANVAS[id];S.canvas=id;theme=P.base;for(const k of['dark','light'])Object.assign(TH[k],TH0[k]);for(const k of['bg','g1','g2','fill','cross'])if(P[k]!==undefined)TH[theme][k]=P[k];try{scolC.clear()}catch(e){}try{ghostCache=null}catch(e){}}
 function lum(h){const m=/^#?([\da-f]{6})$/i.exec(h||'');if(!m)return .5;const n=parseInt(m[1],16);return(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255}
 const scolC=new Map();
+/* objects on a locked layer are drawn pale, so it shows that they can't be changed */
+function lcol(id,c){const s=scol(c);if(!llock(id))return s;const m=/^#([\da-f]{3}|[\da-f]{6})$/i.exec(s);if(!m)return s;const h=m[1].length===3?m[1].replace(/./g,'$&$&'):m[1],n=parseInt(h,16),b=theme==='light'?245:30;return'#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(v*0.5+b*0.5).toString(16).padStart(2,'0')).join('')}
 function scol(c){const k=theme+c;let r=scolC.get(k);if(r)return r;r=c;
   if(theme==='dark'&&lum(c)<0.32){const n=parseInt(String(c).slice(1),16);const R=n>>16,G=(n>>8)&255,B=n&255,mx=Math.max(R,G,B),mn=Math.min(R,G,B);if(!/^#[0-9a-f]{6}$/i.test(c)||mx-mn<60)r='#e6e6e6';else{let t=0.2;const mix=t=>'#'+[R,G,B].map(v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0')).join('');while(t<0.8&&lum(mix(t))<0.32)t+=0.1;r=mix(t)}}
   else if(theme==='light'&&lum(c)>0.6)r=inkDark(c)||(lum(c)>0.86?'#222':c);scolC.set(k,r);return r}
@@ -1386,7 +1440,7 @@ function drawWorld(t,vb,only){
   // walls
   const wd=wallData();ctx.lineJoin='miter';
   const vq=only?[]:wd.quads.filter(q=>lvis(q.w.layer)&&bbHit(entBBox(q.w),vb));
-  const wg=new Map();for(const q of vq){const c=scol(eCol(q.w)),lw=q.w.lw?LWPX[q.w.lw]*1.7:2.4,k=c+'|'+lw;if(!wg.has(k))wg.set(k,{c,lw,qs:[]});wg.get(k).qs.push(q)}
+  const wg=new Map();for(const q of vq){const c=lcol(q.w.layer,eCol(q.w)),wl=eLw(q.w),lw=wl?LWPX[wl]*1.7:2.4,k=c+'|'+lw;if(!wg.has(k))wg.set(k,{c,lw,qs:[]});wg.get(k).qs.push(q)}
   for(const g of wg.values()){ctx.strokeStyle=g.c;ctx.lineWidth=g.lw;quadChunks(g.qs,()=>ctx.stroke())}
   const solid=new Map(),hatched=new Map();
   for(const q of vq){const F=wallFill(q.w);if(F.p==='solid'){const c=F.dflt&&theme==='dark'&&F.c===newDoc().set.fill?t.fill:F.c;if(!solid.has(c))solid.set(c,[]);solid.get(c).push(q)}else{const hk=JSON.stringify(F);if(!hatched.has(hk))hatched.set(hk,{F,qs:[]});hatched.get(hk).qs.push(q)}}
@@ -1395,7 +1449,7 @@ function drawWorld(t,vb,only){
   ctx.lineJoin='round';
   // others
   const groups=new Map(),texts=[],sprites=[],minS=1.2/view.z;
-  for(const e of EL){if(e.type==='wall'||!lvis(e.layer))continue;const bb=entBBox(e);if(!bbHit(bb,vb))continue;if(bb.x1-bb.x0<minS&&bb.y1-bb.y0<minS)continue;const lw=e.lw?LWPX[e.lw]:e.type==='dim'?1:e.type==='block'&&!BLOCKS[e.b]?.cut?1.1:1.4,col=scol(eCol(e)),lt=e.lt||'',key=col+'|'+lw+'|'+lt;let g=groups.get(key);if(!g){g={col,lw,lt,P:[],F:[]};groups.set(key,g)}const sz=Math.max(bb.x1-bb.x0,bb.y1-bb.y0)*view.z;if(sz<9&&(e.type==='block'||e.type==='ublk')){g.P.push(lodRect(e,bb));continue}if(spr&&SPR.ok(e,bb)){sprites.push([e,bb]);continue}if(sz<4&&e.type==='dim')continue;for(const pr of prims(e)){let gg=g,pc=col;if(pr.col){pc=scol(pr.col);if(pc!==col){const k2=pc+'|'+lw+'|'+lt;gg=groups.get(k2);if(!gg){gg={col:pc,lw,lt,P:[],F:[]};groups.set(k2,gg)}}}if(pr.k==='T'){if(pr.h*view.z>=2.2)texts.push([pr,pc])}else{gg.P.push(pr);if(pr.f)gg.F.push(pr)}}}
+  for(const e of EL){if(e.type==='wall'||!lvis(e.layer))continue;const bb=entBBox(e);if(!bbHit(bb,vb))continue;if(bb.x1-bb.x0<minS&&bb.y1-bb.y0<minS)continue;const ew=eLw(e),lw=ew?LWPX[ew]:e.type==='dim'?1:e.type==='block'&&!BLOCKS[e.b]?.cut?1.1:1.4,col=lcol(e.layer,eCol(e)),lt=eLt(e),key=col+'|'+lw+'|'+lt;let g=groups.get(key);if(!g){g={col,lw,lt,P:[],F:[]};groups.set(key,g)}const sz=Math.max(bb.x1-bb.x0,bb.y1-bb.y0)*view.z;if(sz<9&&(e.type==='block'||e.type==='ublk')){g.P.push(lodRect(e,bb));continue}if(spr&&SPR.ok(e,bb)){sprites.push([e,bb]);continue}if(sz<4&&e.type==='dim')continue;for(const pr of prims(e)){let gg=g,pc=col;if(pr.col){pc=lcol(e.layer,pr.col);if(pc!==col){const k2=pc+'|'+lw+'|'+lt;gg=groups.get(k2);if(!gg){gg={col:pc,lw,lt,P:[],F:[]};groups.set(k2,gg)}}}if(pr.k==='T'){if(pr.h*view.z>=2.2)texts.push([pr,pc])}else{gg.P.push(pr);if(pr.f)gg.F.push(pr)}}}
   for(const g of groups.values()){ctx.strokeStyle=g.col;ctx.lineWidth=g.lw;ctx.setLineDash(g.lt?DASHMM[g.lt].map(x=>x*3.4):[]);pathChunks(g.P,()=>ctx.stroke());if(g.F.length){ctx.fillStyle=g.col;pathChunks(g.F,()=>ctx.fill())}}ctx.setLineDash([]);
   if(sprites.length)SPR.draw(sprites,t);
   for(const[pr,col]of texts)drawText(pr,col);
@@ -1584,7 +1638,7 @@ function hitDist(e,p,tol){
   if(e.type==='block'){const q=toLocal(e,p),cut=BLOCKS[e.b]&&BLOCKS[e.b].cut;if(Math.abs(q.x)<=e.w/2&&Math.abs(q.y)<=e.d/2+(cut?tol*0.5:0))d=Math.min(d,cut?0:tol*0.6)}
   if(e.type==='room'&&inPoly(p,e.pts))d=Math.min(d,tol*0.85);
   return d}
-function pickEnt(p,filter){const tol=16/view.z;let best=null,bd=Infinity;for(let i=doc.ents.length-1;i>=0;i--){const e=doc.ents[i];if(!lvis(e.layer)||llock(e.layer))continue;if(filter&&!filter(e))continue;const b=entBBox(e);if(p.x<b.x0-tol||p.x>b.x1+tol||p.y<b.y0-tol||p.y>b.y1+tol)continue;const d=hitDist(e,p,tol);if(d<bd-1e-9){bd=d;best=e}}return bd<=tol?best:null}
+function pickEnt(p,filter,locked){const tol=16/view.z;let best=null,bd=Infinity;for(let i=doc.ents.length-1;i>=0;i--){const e=doc.ents[i];if(!lvis(e.layer)||llock(e.layer)&&!locked)continue;if(filter&&!filter(e))continue;const b=entBBox(e);if(p.x<b.x0-tol||p.x>b.x1+tol||p.y<b.y0-tol||p.y>b.y1+tol)continue;const d=hitDist(e,p,tol);if(d<bd-1e-9){bd=d;best=e}}return bd<=tol?best:null}
 
 /* grips */
 function grips(e){
@@ -1675,7 +1729,7 @@ function wallSide(P,closed){if(st.side!=null)return st.side;if(closed)return fac
 function wallSideKnown(P){return st.side!=null||(P.length>=2&&!!firstSide(P.slice(0,2),true))||turnSign(P)!==0}
 function wallOff(P,closed){return wallFace()?wallSide(P,closed)*doc.set.wallT/2:0}
 function wallRun(P,closed){const all=st.runAll||(st.runAll=new Set());if(all.size)doc.ents=doc.ents.filter(e=>!all.has(e.id));if(P.length<2)return;const t=doc.set.wallT,C=offPoly(P,closed,wallOff(P,closed)),m=closed?C.length:C.length-1;
-  for(let i=0;i<m;i++){const a=C[i],b=C[(i+1)%C.length];if(dist(a,b)<10)continue;const e=addEnt({type:'wall',a,b,t,layer:'walls'});all.add(e.id)}}
+  for(let i=0;i<m;i++){const a=C[i],b=C[(i+1)%C.length];if(dist(a,b)<10)continue;const e=addEnt({type:'wall',a,b,t,layer:nl('walls')});all.add(e.id)}}
 function wallEnd(){st.pts=[];st.made=0;st.runAll=null;st.side=null;st.sideBy=null}
 function wallSideKnownFresh(P){return(P.length>=2&&!!firstSide(P.slice(0,2),true))||turnSign(P)!==0}
 /* a run still waiting for its first turn is made on Done, ESC or another tool: one straight wall on the default side */
@@ -1686,7 +1740,7 @@ function chainTool(n,label,ic,type){defTool(n,{label,icon:ic,draw:true,
   click(p){if(type==='wall'&&wallFace()){if(st.pts.length){const a=base0();if(dist(a,p)<1)return;
       if(st.pts.length>=2){const d1=nrm(sub(a,st.pts[st.pts.length-2])),d2=nrm(sub(p,a));if(dot(d1,d2)<-0.985){toast('That goes straight back over the last wall. Tap Undo point to remove it instead',2400);return}}commit();if(st.pts.length>=3&&dist(p,st.first)<1){wallRun(st.pts,true);changed();wallEnd();lastPt=p;refreshUI();toast('Room closed · the walls sit inside the lines you drew',2400);return}st.pts.push(p);if(st.side==null&&wallSideKnown(st.pts))st.side=wallSide(st.pts,false);   /* fixed from now on */
       if(st.side!=null){wallRun(st.pts,false);st.made=st.pts.length-1;changed()}else if(st.pts.length===2&&!store.get(KEY+'wsHint')){store.set(KEY+'wsHint','1');toast('Draw the next wall: the walls go inside your turn, so your lines are the outside faces. Done makes just this one wall',3600)}}else{st.first=p;st.pts.push(p);st.runAll=null}lastPt=p;refreshUI();return}
-    if(st.pts.length){const a=base0();if(dist(a,p)<1)return;commit();const ne=addEnt(type==='wall'?{type:'wall',a,b:p,t:doc.set.wallT,layer:'walls'}:{type:'line',a,b:p});st.lastId=ne.id;st.made=(st.made||0)+1;changed()}else st.first=p;st.pts.push(p);lastPt=p;refreshUI()},
+    if(st.pts.length){const a=base0();if(dist(a,p)<1)return;commit();const ne=addEnt(type==='wall'?{type:'wall',a,b:p,t:doc.set.wallT,layer:nl('walls')}:{type:'line',a,b:p});st.lastId=ne.id;st.made=(st.made||0)+1;changed()}else st.first=p;st.pts.push(p);lastPt=p;refreshUI()},
   preview(g){const a=base0();if(!a)return;if(type==='wall'&&wallFace()){const P=cursor&&dist(a,cursor.p)>=1?st.pts.concat([cursor.p]):st.pts.slice();if(P.length<2)return;const C=offPoly(P,false,wallOff(P,false)),i0=st.side==null?0:C.length-2;for(let i=i0;i<C.length-1;i++)g.wall(C[i],C[i+1],doc.set.wallT);if(st.side==null)for(let i=0;i<st.pts.length-1;i++)g.line(st.pts[i],st.pts[i+1],true);if(cursor)g.line(a,cursor.p,true);return}if(!cursor)return;type==='wall'?g.wall(a,cursor.p,doc.set.wallT):g.line(a,cursor.p)},
   bar(){const th=type==='wall'?(isFt()?[[4.5,'4½"'],[9,'9"']]:[[115,'115'],[230,'230']]).map(([v,l])=>{const mm=isFt()?inchMM(v):v;return btn('thk',l,Math.abs(doc.set.wallT-mm)<1?'on':'',`data-v="${mm}"`)}).join(''):'';
     const jr=type==='wall'?row(btn('jo','Outside face',wallFace()?'on':''),btn('jc','Centre',wallFace()?'':'on'),wallFace()&&st.pts.length>=2?btn('flip','⇄ Flip'):'',btn('rbox','Room box…')):'';
@@ -1833,10 +1887,10 @@ defTool('arc',{label:'Arc',icon:'arc',draw:true,base:base0,
 defTool('dim',{label:'Dimension',icon:'dim',draw:true,base(){return st.pts.length===1?st.pts[0]:null},
   mode(){return S.dimMode==='aligned'?'aligned':'linear'},
   prompt(){const m=this.mode()==='aligned'?'ALIGNED':'LINEAR';return m+' · '+['Tap the first point to measure','Tap the second point',this.mode()==='aligned'?'Tap where to place the dimension line':'Drag up/down for a horizontal size, left/right for a vertical size, then tap'][st.pts.length]},
-  mk(a,b,c){if(this.mode()==='aligned'){const n=perp(nrm(sub(b,a)));return{type:'dim',a,b,off:dot(sub(c,a),n),layer:'dims'}}
+  mk(a,b,c){if(this.mode()==='aligned'){const n=perp(nrm(sub(b,a)));return{type:'dim',a,b,off:dot(sub(c,a),n),layer:nl('dims')}}
     const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=Math.abs(c.x-mx)-Math.abs(b.x-a.x)/2,dy=Math.abs(c.y-my)-Math.abs(b.y-a.y)/2;
     let vert=dx>dy;if(vert&&Math.abs(b.y-a.y)<1)vert=false;else if(!vert&&Math.abs(b.x-a.x)<1)vert=true;
-    const av=vert?Math.PI/2:0;return{type:'dim',a,b,ang:av,off:dot(sub(c,a),perp(V(Math.cos(av),Math.sin(av)))),layer:'dims'}},
+    const av=vert?Math.PI/2:0;return{type:'dim',a,b,ang:av,off:dot(sub(c,a),perp(V(Math.cos(av),Math.sin(av)))),layer:nl('dims')}},
   click(p){st.pts.push(p);if(st.pts.length===2&&dist(st.pts[0],st.pts[1])<1){st.pts.pop();return}
     if(st.pts.length===3){const[a,b,c]=st.pts;commit();addEnt(this.mk(a,b,c));changed();st.pts=[]}refreshUI()},
   preview(g){const p=st.pts;if(!cursor)return;if(p.length===1)g.line(p[0],cursor.p,true);if(p.length===2)g.prims(dimPrims(this.mk(p[0],p[1],cursor.p)))},
@@ -1849,7 +1903,7 @@ defTool('dim',{label:'Dimension',icon:'dim',draw:true,base(){return st.pts.lengt
     else if(a==='arr'){const v=el.dataset.v;if(own(ARROWS,v)){doc.set.dimArr=v;invalidate();changed();refreshUI();toast('Arrows: '+ARROWS[v]+' · used by every dimension that has no own style',2200)}}}});
 
 defTool('text',{label:'Text',icon:'text',draw:true,prompt:()=>'Tap where the text goes',
-  click(p){textDialog('',(+S.lastTextH>0&&S.lastTextU===doc.units)?+S.lastTextH:doc.set.textH,(s,h)=>{if(!s.trim())return;S.lastTextH=h;S.lastTextU=doc.units;commit();addEnt({type:'text',p,s,h,rot:0,layer:'text'});changed()})},bar(){return row(CANCEL())}});
+  click(p){textDialog('',(+S.lastTextH>0&&S.lastTextU===doc.units)?+S.lastTextH:doc.set.textH,(s,h)=>{if(!s.trim())return;S.lastTextH=h;S.lastTextU=doc.units;commit();addEnt({type:'text',p,s,h,rot:0,layer:nl('text')});changed()})},bar(){return row(CANCEL())}});
 function txtSizeUnit(){return isFt()?'inch':'mm'}
 function txtToU(h){return isFt()?Math.round(h/25.4*4)/4:Math.round(h)}
 function txtFromU(v){v=+v;if(!isFinite(v)||v<=0)return null;const h=isFt()?inchMM(v):v;return Math.max(isFt()?inchMM(1):20,Math.min(isFt()?inchMM(120):3000,h))}
@@ -1877,7 +1931,7 @@ defTool('room',{label:'Room',icon:'room',draw:true,base:base0,
   info(){const p=cursor?st.pts.concat([cursor.p]):st.pts;if(p.length===2){const[a,b]=p;return fmtShort(Math.abs(b.x-a.x))+' × '+fmtShort(Math.abs(b.y-a.y))}if(p.length>2)return fmtArea(polyArea(p))},
   bar(){return row(btn('back','Undo point'),btn('done','Done','pri'),CANCEL())},
   act(a){if(a==='back'){st.pts.pop();refreshUI();render()}else if(a==='done'){const pts=this.pts();if(pts.length<3)return toast('Tap at least 2 corners');st.pts=[];refreshUI();
-    roomDialog('Bedroom',name=>{commit();addEnt({type:'room',pts,name,layer:'text'});changed()})}}});
+    roomDialog('Bedroom',name=>{commit();addEnt({type:'room',pts,name,layer:nl('text')});changed()})}}});
 
 defTool('measure',{label:'Measure',icon:'measure',draw:true,base:base0,
   prompt(){return st.res||(st.pts.length?'Tap the second point':'Tap the first point')},
@@ -1896,8 +1950,8 @@ function autoDimEnts(W,sides,mode,G1,G2){
     else{X0=Math.min(X0,...xs);X1=Math.max(X1,...xs);Y0=Math.min(Y0,...ys);Y1=Math.max(Y1,...ys)}}
   if(!(X1>X0)||!(Y1>Y0))return null;
   const out=[];
-  const H=(xa,xb,y,yl)=>out.push({type:'dim',a:V(xa,y),b:V(xb,y),ang:0,off:yl-y,layer:'dims'});
-  const Vd=(ya,yb,x,xl)=>out.push({type:'dim',a:V(x,ya),b:V(x,yb),ang:Math.PI/2,off:x-xl,layer:'dims'});
+  const H=(xa,xb,y,yl)=>out.push({type:'dim',a:V(xa,y),b:V(xb,y),ang:0,off:yl-y,layer:nl('dims')});
+  const Vd=(ya,yb,x,xl)=>out.push({type:'dim',a:V(x,ya),b:V(x,yb),ang:Math.PI/2,off:x-xl,layer:nl('dims')});
   /* centre lines: every wall line across the plan */
   const uniqCL=(A,lo,hi)=>{let a=A.filter(q=>!(Math.abs(q.c-q.t/2-lo)<30||Math.abs(q.c+q.t/2-hi)<30)).map(q=>q.c);a=a.filter(v=>v>=lo-1&&v<=hi+1).concat([lo,hi]).sort((p,q)=>p-q);const o=[];for(const v of a)if(!o.length||v-o[o.length-1]>25)o.push(v);else o[o.length-1]=Math.max(o[o.length-1],v);o[0]=lo;o[o.length-1]=hi;return o};
   /* clear sizes along one side: the cross walls of the first row of rooms on that side
@@ -1970,10 +2024,10 @@ function doorPresets(b){const F=isFt(),I=v=>Math.round(v*25.4);
 defTool('place',{label:'Place',icon:'select',draw:true,snap:'grid',
   begin(){const B=BLOCKS[st.b];st.w=st.w||B.w;st.d=B.d||doc.set.wallT;st.rot=st.rot||0;st.fx=st.fx||1;st.fy=st.fy||1;this.snap=!B.cut&&S.blkSnap?'full':'grid'},
   prompt(){const B=BLOCKS[st.b];if(st.relocate)return`Moving the ${B.name.toLowerCase()}: drag onto a wall, then tap to drop it · ESC cancels`;return B.cut?`${B.name}: tap on a wall to place it`:`${B.name}: tap to place · Rotate / Flip below`},
-  ghost(p){const B=BLOCKS[st.b],e={type:'block',b:st.b,p,rot:st.rot,w:st.w,d:st.d,fx:st.fx,fy:st.fy,layer:B.layer};if(st.fw)e.fw=st.fw;
+  ghost(p){const B=BLOCKS[st.b],e={type:'block',b:st.b,p,rot:st.rot,w:st.w,d:st.d,fx:st.fx,fy:st.fy,layer:nl(B.layer)};if(st.fw)e.fw=st.fw;
     if(B.cut){const w=wallUnder(p);if(w){const u=nrm(sub(w.b,w.a)),t=Math.max(0,Math.min(dist(w.a,w.b),dot(sub(p,w.a),u)));e.p=add(w.a,mul(u,t));e.rot=Math.atan2(u.y,u.x)+st.rot;e.d=w.t;e.onWall=true}}return e},
   adjust(c){const e=this.ghost(c.p);if(e.onWall){c.p=e.p;c.kind='wall'}},
-  click(p){const e=this.ghost(p);if(BLOCKS[st.b].cut&&!e.onWall)return toast('Tap on a wall to place the '+BLOCKS[st.b].name.toLowerCase(),1800);delete e.onWall;if(BLOCKS[st.b].parts){commit();const PT=BLOCKS[st.b].parts,f=blockXf(e),W0=PT.reduce((a,p)=>a+p[1],0),k=e.w/W0;let x=-e.w/2;for(const[b,pw,fx]of PT){const c=x+pw*k/2;x+=pw*k;addEnt({type:'block',b,p:f(V(c,0)),rot:e.rot,w:pw*k,d:e.d,fx:(e.fx||1)*(fx||1),fy:e.fy||1,layer:'doors'})}changed();toast(BLOCKS[st.b].name+' placed as two blocks',1300);return}
+  click(p){const e=this.ghost(p);if(BLOCKS[st.b].cut&&!e.onWall)return toast('Tap on a wall to place the '+BLOCKS[st.b].name.toLowerCase(),1800);delete e.onWall;if(BLOCKS[st.b].parts){commit();const PT=BLOCKS[st.b].parts,f=blockXf(e),W0=PT.reduce((a,p)=>a+p[1],0),k=e.w/W0;let x=-e.w/2;for(const[b,pw,fx]of PT){const c=x+pw*k/2;x+=pw*k;addEnt({type:'block',b,p:f(V(c,0)),rot:e.rot,w:pw*k,d:e.d,fx:(e.fx||1)*(fx||1),fy:e.fy||1,layer:nl('doors')})}changed();toast(BLOCKS[st.b].name+' placed as two blocks',1300);return}
     commit();if(st.relocate){const old=doc.ents.find(x=>x.id===st.relocate);if(old){Object.assign(old,{p:e.p,rot:e.rot,d:e.d});const id=old.id;changed();toast(BLOCKS[st.b].name+' moved',1000);finish();sel=new Set([id]);refreshUI();render();return}}addEnt(e);changed();toast(BLOCKS[st.b].name+' placed',1000)},
   preview(g){if(cursor)g.prims(computePrims(this.ghost(cursor.p)))},
   bar(){if(st.b==='stairs'||st.b==='lstair'||st.b==='wstair'){const L2=st.b!=='stairs',g=L2?lstairGeo(st.w,st.d,st.fw):null;
@@ -2092,10 +2146,12 @@ function ublkXf(e){const c=Math.cos(e.rot||0),s=Math.sin(e.rot||0),k=e.s||1,fy=e
 let ublkDepth=0;
 /* a block keeps the colours of its parts (green tree stays green); parts on layer 0 with no colour take the block's colour */
 function ublkPartCol(c){if(c.color)return c.color;if(c.layer&&c.layer!=='0'&&doc.layers.some(l=>l.id===c.layer))return layer(c.layer).color;return null}
-function ublkPrims(e){const B=ublkDef(e);if(!B||ublkDepth>6)return[];ublkDepth++;try{const f=ublkXf(e),r=e.rot||0,k=e.s||1,mir=(e.fy||1)<0,out=[];for(const c of B.ents){const pc=ublkPartCol(c);for(const pr of computePrims(c)){const q=xfPrim(pr,f,r);if(q.k==='T'){if(k!==1)q.h=pr.h*k;if(mir){let a=r-(pr.rot||0);if(Math.cos(a)<-1e-6)a+=Math.PI;q.rot=a}}const col=pr.col||pc;if(col)q.col=col;else if(q.col)delete q.col;out.push(q)}}return out}finally{ublkDepth--}}
+/* parts of a block on a layer that is off or frozen are hidden too */
+const ubHid=c=>!!c.layer&&c.layer!=='0'&&!lvis(c.layer);
+function ublkPrims(e){const B=ublkDef(e);if(!B||ublkDepth>6)return[];ublkDepth++;try{const f=ublkXf(e),r=e.rot||0,k=e.s||1,mir=(e.fy||1)<0,out=[];for(const c of B.ents){if(ubHid(c))continue;const pc=ublkPartCol(c);for(const pr of computePrims(c)){const q=xfPrim(pr,f,r);if(q.k==='T'){if(k!==1)q.h=pr.h*k;if(mir){let a=r-(pr.rot||0);if(Math.cos(a)<-1e-6)a+=Math.PI;q.rot=a}}const col=pr.col||pc;if(col)q.col=col;else if(q.col)delete q.col;out.push(q)}}return out}finally{ublkDepth--}}
 /* filled areas (hatches) inside a block, moved to where the block sits */
 function ublkFills(e,depth){const B=ublkDef(e);depth=depth||0;if(!B||depth>6)return[];const f=ublkXf(e),k=e.s||1,out=[];
-  for(const c of B.ents){if(c.type==='ublk'){for(const x of ublkFills(c,depth+1))out.push({polys:x.polys.map(pl=>pl.map(f)),F:Object.assign({},x.F,{s:(x.F.s||100)*k})});continue}
+  for(const c of B.ents){if(ubHid(c))continue;if(c.type==='ublk'){for(const x of ublkFills(c,depth+1))out.push({polys:x.polys.map(pl=>pl.map(f)),F:Object.assign({},x.F,{s:(x.F.s||100)*k})});continue}
     if(!c.fill)continue;const pl=fillPolys(c);if(!pl.length)continue;const F=Object.assign({},c.fill);if(!F.c)F.c=ublkPartCol(c)||eCol(e);if(F.s)F.s*=k;out.push({polys:pl.map(q=>q.map(f)),F})}return out}
 function entFills(e){if(e.type==='ublk'){const c=pEntry(e);if(!c.fills)c.fills=ublkFills(e);return c.fills}return e.fill?[{polys:fillPolys(e),F:e.fill}]:[]}
 function ublkInfo(e){const r=e.rot||0;return{rot:r,scale:e.s||1,mirror:(e.fy||1)<0?r/2:null}}
@@ -2162,10 +2218,10 @@ function adimPrims(e){const sw=normA(e.a1-e.a0);if(sw<1e-6)return[];const h=e.h|
 function adimFromLines(L1,L2,p){const X=lineInt(L1.a,L1.b,L2.a,L2.b);if(!X)return null;const c=X.p,u1=nrm(sub(L1.b,L1.a)),u2=nrm(sub(L2.b,L2.a)),tp=ang(c,p);
   const far=(L,d)=>Math.max(0,dot(sub(L.a,c),d),dot(sub(L.b,c),d));
   for(const d1 of[u1,mul(u1,-1)])for(const d2 of[u2,mul(u2,-1)]){const t1=Math.atan2(d1.y,d1.x),t2=Math.atan2(d2.y,d2.x);
-    if(normA(t2-t1)<Math.PI&&angIn(tp,t1,t2))return{type:'adim',c,r:Math.max(1,dist(c,p)),a0:t1,a1:t2,ta:far(L1,d1),tb:far(L2,d2),layer:'dims'}}
+    if(normA(t2-t1)<Math.PI&&angIn(tp,t1,t2))return{type:'adim',c,r:Math.max(1,dist(c,p)),a0:t1,a1:t2,ta:far(L1,d1),tb:far(L2,d2),layer:nl('dims')}}
   return null}
 function adimFromPts(v,p1,p2,p){if(dist(v,p1)<1e-6||dist(v,p2)<1e-6)return null;const t1=ang(v,p1),t2=ang(v,p2),tp=ang(v,p),r=Math.max(1,dist(v,p));
-  return angIn(tp,t1,t2)?{type:'adim',c:v,r,a0:t1,a1:t2,ta:dist(v,p1),tb:dist(v,p2),layer:'dims'}:{type:'adim',c:v,r,a0:t2,a1:t1,ta:dist(v,p2),tb:dist(v,p1),layer:'dims'}}
+  return angIn(tp,t1,t2)?{type:'adim',c:v,r,a0:t1,a1:t2,ta:dist(v,p1),tb:dist(v,p2),layer:nl('dims')}:{type:'adim',c:v,r,a0:t2,a1:t1,ta:dist(v,p2),tb:dist(v,p1),layer:nl('dims')}}
 function segAtPick(e,raw){if(isLin(e))return{a:e.a,b:e.b};if(e.type==='pline'||e.type==='room'){const P=e.pts,cl=e.closed||e.type==='room';let bi=0,bd=Infinity;for(let i=0;i<P.length-(cl?0:1);i++){const d=distSeg(raw,P[i],P[(i+1)%P.length]);if(d<bd){bd=d;bi=i}}return{a:P[bi],b:P[(bi+1)%P.length]}}return null}
 defTool('dimang',{label:'Angular',icon:'dimang',draw:true,
   mode(){return S.angMode==='pts'?'pts':'lines'},
@@ -2181,7 +2237,7 @@ defTool('dimang',{label:'Angular',icon:'dimang',draw:true,
   act(a){if(a==='m2l'||a==='m3p'){S.angMode=a==='m3p'?'pts':'lines';st.pts=[];st.L=[];sel.clear();saveSoon();refreshUI();render()}else if(a==='back'){st.pts=[];st.L=[];sel.clear();refreshUI();render()}else if(a==='done'){sel.clear();finish()}}});
 /* quick dimension: tap anything to see its size at once */
 function qdimInfo(raw){const e=pickEnt(raw,e=>['line','wall','pline','room','circle','arc','block','ublk'].includes(e.type));if(!e)return null;
-  const segDim=(a,b)=>{const n=perp(nrm(sub(b,a))),sg=Math.sign(dot(sub(raw,a),n))||1,h=doc.set.textH*0.7;return{type:'dim',a,b,off:sg*h*2.2,layer:'dims'}};
+  const segDim=(a,b)=>{const n=perp(nrm(sub(b,a))),sg=Math.sign(dot(sub(raw,a),n))||1,h=doc.set.textH*0.7;return{type:'dim',a,b,off:sg*h*2.2,layer:nl('dims')}};
   if(e.type==='line'){const L=dist(e.a,e.b);return{e,seg:[e.a,e.b],dim:segDim(e.a,e.b),txt:'Line '+fmtLenU(L)+' · ∠'+Math.round(normA(ang(e.a,e.b))/D2R*10)/10+'°'}}
   if(e.type==='wall'){const u=nrm(sub(e.b,e.a)),n=perp(u),side=Math.sign(dot(sub(raw,e.a),n))||1;let lo=Infinity,hi=-Infinity,off=null;
     for(const q of wallQuadsFor(e))for(let i=0;i<4;i++){const a=q.pts[i],b=q.pts[(i+1)%4];if(Math.abs(dot(nrm(sub(b,a)),n))>0.02||dist(a,b)<1)continue;const o=dot(sub(a,e.a),n);if(Math.sign(o)!==side||Math.abs(o)<e.t*0.25)continue;off=o;for(const v of[a,b]){const t=dot(sub(v,e.a),u);lo=Math.min(lo,t);hi=Math.max(hi,t)}}
@@ -2315,7 +2371,7 @@ function ribbonClick(b,fromTab){if(!b)return;if(b.dataset.block){setTool('place'
 $('#tools').addEventListener('click',e=>ribbonClick(e.target.closest('button')));
 /* PC: the mouse wheel scrolls the rows of tools, options and tabs sideways */
 for(const id of['#tools','#bar','#tabs'])$(id).addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;let x=e.target;while(x&&x!==document.body){if(x.scrollWidth>x.clientWidth+2&&/auto|scroll/.test(getComputedStyle(x).overflowX)){const k=e.deltaMode===1?30:1;x.scrollLeft+=e.deltaY*k;e.preventDefault();return}if(x.matches(id))return;x=x.parentElement}},{passive:false});
-function refreshUI(){try{$('#fPan').classList.toggle('on',!!T&&T.name==='pan')}catch(e){}try{const act=!!T&&(T.name!=='select'||sel.size>0||boxMode);document.querySelectorAll('#cEsc,#cmdTab .esc').forEach(b=>b.classList.toggle('act',act))}catch(e){}renderTabs();refreshBar();updPrompt();updTop();try{QTP.render()}catch(e){}}
+function refreshUI(){try{LY.badge()}catch(e){}try{$('#fPan').classList.toggle('on',!!T&&T.name==='pan')}catch(e){}try{const act=!!T&&(T.name!=='select'||sel.size>0||boxMode);document.querySelectorAll('#cEsc,#cmdTab .esc').forEach(b=>b.classList.toggle('act',act))}catch(e){}renderTabs();refreshBar();updPrompt();updTop();try{QTP.render()}catch(e){}}
 function updPrompt(){let p;if(st.phase==='sel')p=T.selPrompt||`Select objects to ${T.label.toLowerCase()} (tap, or hold then drag for a box), then tap Next`;else p=T.prompt?T.prompt():'';$('#prompt').innerHTML=`<b>${esc(T.label.toUpperCase())}</b> ${esc(p)}`}
 function refreshBar(){const foc=document.activeElement&&document.activeElement.id;let h='';if(st.phase==='sel')h=row(`<span class="cnt">${sel.size} selected</span>`,T.name==='delete'?btn('next','🗑 Delete','pri'):T.name==='explode'?btn('next','Explode','pri'):T.name==='join'?btn('next','Join','pri'):T.name==='group'?btn('next','Group','pri'):T.name==='ungroup'?btn('next','Ungroup','pri'):btn('next','Next','pri'),btn('box',boxMode?'▭ Box ON':'▭ Box',boxMode?'on':''),btn('selall','Select all'),CANCEL());else if(T.bar)h=T.bar();const b=$('#bar');const keep=Date.now()-barPD<1500?[...b.querySelectorAll(':scope>.row')].map(r=>r.scrollLeft):[],keepB=Date.now()-barPD<1500?b.scrollLeft:0;
   /* phone: the options fold into one slim row that scrolls sideways, so the drawing gets the space; ▴ shows them all */
@@ -2683,8 +2739,8 @@ function openProps(){
     <div class="row"><div style="flex:1"><label>Arrow size</label><select id="pDS">${multi?KEEP:''}<option value="def" ${e&&!e.as?'selected':''}>Drawing default</option>${ARRSZ.map(([v,l])=>`<option value="${v}" ${e&&e.as===v?'selected':''}>${l}</option>`).join('')}</select></div>
     <div style="flex:1"><label>Text size</label><input id="pDH" value="${e&&e.h?esc(fmtLenU(e.h)):''}" placeholder="${multi?'(keep as is)':'Drawing default'}"></div></div>`;
   f+=`<h4>Appearance</h4><label>Colour</label>${(()=>{const lc=layer((e||es[0]).layer).color;return colourField({id:'aC',cur:multi?'keep':(e.color||''),keep:multi,none:(()=>{const i=aciOf(lc);return'By layer'+(i&&i<8?' ['+ACI_NM[i].toLowerCase()+']':'')})(),noneCol:lc})})()}
-  <label>Line weight</label><select id="aW">${multi?KEEP:''}${['0',1,3,4].map(v=>`<option value="${v}" ${e&&String(e.lw||0)===String(v)?'selected':''}>${v==='0'?'Normal (default)':LWN[v]}</option>`).join('')}</select>
-  <label>Line type</label><select id="aT">${multi?KEEP:''}${Object.entries(LTS).map(([k,l])=>`<option value="${k}" ${e&&(e.lt||'cont')===k?'selected':''}>${l}</option>`).join('')}</select>
+  <label>Line weight</label><select id="aW">${multi?KEEP:''}${['0',1,2,3,4].map(v=>{const L=!multi&&layer(e.layer).lw;return`<option value="${v}" ${e&&String(e.lw||0)===String(v)?'selected':''}>${v==='0'?'By layer'+(L?' ['+LWN[L].toLowerCase()+']':''):LWN[v]}</option>`}).join('')}</select>
+  <label>Line type</label><select id="aT">${multi?KEEP:''}<option value="by" ${e&&!e.lt?'selected':''}>By layer${!multi&&layer(e.layer).lt?' ['+LTS[layer(e.layer).lt].split(' ')[0].toLowerCase()+']':''}</option>${Object.entries(LTS).map(([k,l])=>`<option value="${k}" ${e&&e.lt===k?'selected':''}>${l}</option>`).join('')}</select>
   ${es.some(x=>x.type==='room')?roomPalHTML(e&&e.type==='room'&&e.fill&&e.fill.p==='solid'?e.fill.c:''):''}
   ${anyFill?`<label>${allWalls?'Wall fill / hatch':'Fill / hatch'}</label><select id="aP">${multi?KEEP:''}<option value="default" ${e&&!e.fill?'selected':''}>${allWalls?'Drawing default (Settings)':'No fill'}</option>${Object.entries(PATS).map(([k,l])=>`<option value="${k}" ${e&&e.fill&&e.fill.p===k?'selected':''}>${l}</option>`).join('')}</select>
   <div class="row" style="margin-top:6px"><span class="cnt">Colour</span>${colourField({id:'aF',cur:cf&&cf.c||'#c8a27a',none:null})}<input id="aS" class="num" placeholder="Hatch spacing (auto)" value="${e&&e.fill&&e.fill.p!=='solid'?esc(fmtLenU(e.fill.s)):''}"><input id="aA" class="ang" inputmode="decimal" placeholder="∠°" value="${e&&e.fill&&e.fill.a?e.fill.a:''}"></div><div class="hint">Spacing is the size of the hatch pattern, for example 4" or 100mm. ∠ turns the pattern (0–360°).</div>`:''}`;
@@ -2713,22 +2769,11 @@ function openProps(){
       const cv=v('aC'),c3v=v('pC3');es.forEach(x=>{if(cv==='')delete x.color;else if(cv&&cv!=='keep'){x.color=cv;colored=true}
         if(c3v!=null&&x.type==='wall'){if(c3v==='')delete x.c3;else if(c3v!=='keep')x.c3=c3v}
         if(aw&&aw!=='keep'){if(aw==='0')delete x.lw;else x.lw=+aw}
-        if(at&&at!=='keep'){if(at==='cont')delete x.lt;else x.lt=at}
+        if(at&&at!=='keep'){if(at==='by')delete x.lt;else x.lt=at}
         if(ap&&ap!=='keep'&&fillable(x)){if(ap==='default')delete x.fill;else{const sp=parseLen(v('aS')),an=+v('aA');x.fill={p:ap,c:v('aF'),s:sp>0?sp:defHatchS(ap,x.type==='wall')};if(an&&isFinite(an))x.fill.a=((an%360)+360)%360;colored=true}}});
       if(colored&&doc.set.mono){doc.set.mono=false;toast('PDF set to print in color',1800)}
       closeSheet();changed();refreshUI()}})}
 
-function openLayers(){
-  const html=()=>`<div class="list">${doc.layers.map(l=>{const n=doc.ents.filter(e=>e.layer===l.id).length;return`<div class="item ${l.id===doc.cur?'cur':''}" data-id="${esc(l.id)}"><button type="button" class="b sq" data-a="col" title="Layer colour" aria-label="Layer colour"><i class="swi" style="background:${esc(l.color)}"></i></button><div class="nm" data-a="cur">${esc(l.name)}<small>${n} objects${l.id===doc.cur?' · current':''}</small></div><button class="b sq" data-a="vis" title="Show/hide">${l.vis===false?'◌':'●'}</button><button class="b sq" data-a="lock" title="Lock">${l.lock?'🔒':'🔓'}</button><button class="b sq" data-a="ren" title="Rename">✎</button>${l.id!=='0'?'<button class="b sq dng" data-a="rm" title="Delete">×</button>':''}</div>`}).join('')}</div><div class="row">${btn('addl','+ New layer','pri')}</div><div class="hint">Tap a layer name to make it current: new lines, circles and text go on it. Walls, doors, furniture and dimensions go on their own layers automatically. ● = visible, ◌ = hidden.</div>`;
-  openSheet('Layers',html(),function mount(s){const re=()=>{s.querySelector('.list').outerHTML;openSheet('Layers',html(),mount)};
-    s.querySelector('[data-act=addl]').onclick=()=>askText('Layer name','Layer '+doc.layers.length,n=>{if(!n.trim())return;commit();const id='L'+Date.now().toString(36);doc.layers.push({id,name:n.trim(),color:'#2f80ed',vis:true,lock:false});doc.cur=id;changed();openLayers()});
-    s.querySelectorAll('.item').forEach(it=>{const l=layer(it.dataset.id);
-      it.querySelector('[data-a=col]').onclick=()=>pickColourSheet('Colour of layer “'+l.name+'”',l.color,v=>{if(HEX.test(v)){commit();l.color=v;invalidate();changed();render()}openLayers()});
-      it.querySelector('[data-a=cur]').onclick=()=>{doc.cur=l.id;saveSoon();re()};
-      it.querySelector('[data-a=vis]').onclick=()=>{l.vis=l.vis===false;if(!l.vis)doc.ents.forEach(e=>{if(e.layer===l.id)sel.delete(e.id)});changed();re()};
-      it.querySelector('[data-a=lock]').onclick=()=>{l.lock=!l.lock;changed();re()};
-      it.querySelector('[data-a=ren]').onclick=()=>askText('Rename layer',l.name,n=>{if(n.trim()){l.name=n.trim();changed()}openLayers()});
-      const rm=it.querySelector('[data-a=rm]');if(rm)rm.onclick=()=>{commit();doc.ents.forEach(e=>{if(e.layer===l.id)e.layer='0'});doc.layers=doc.layers.filter(x=>x!==l);if(doc.cur===l.id)doc.cur='0';changed();re();toast('Layer deleted · its objects moved to Default')}})})}
 
 /* ================= projects ================= */
 const KEY='plancad.';
@@ -2817,7 +2862,7 @@ ${``}
 <li><b>Modify:</b> Move, Copy, Rotate, Mirror, Scale, Offset, Trim (cuts at crossing lines, walls, circles and arcs; a line that nothing crosses is left alone, so use Delete for that), Extend, <b>Fillet</b> (F: rounds the corner between two lines with the radius you set; radius 0 makes a sharp corner and also joins walls), <b>Chamfer</b> (CHA: cuts the corner with a straight line at two distances), <b>Join</b> (lines that meet end to end become one polyline, lines in a row become one line, arcs on the same circle become one arc), Corner, Explode, Delete.</li>
 <li><b>Group and blocks:</b> select objects, then Modify › <b>Group</b>: tapping any one of them selects them all (Ungroup undoes it). Modify › <b>Make block</b> turns the selection into a named block with a base point. Insert more copies from Blocks › Block Center › My blocks, with scale, rotate and flip. ⋮ on a block renames or deletes a block (and its copies, after asking). Explode turns a block back into separate objects. Blocks go into the DXF as real blocks.</li>
 <li><b>Annotate:</b> <b>Linear</b> dimension (tap 2 points, then where the line goes) for a horizontal or vertical size, <b>Aligned</b> to measure along a slanted wall, and <b>Angular</b> for an angle: tap two lines (or a corner and two points), then tap inside the angle you want. Pick the arrows: Tick, Arrow, Open or Dot. Text, Room (tap 2 corners for a rectangle, then Done: shows name and size), Measure.</li>
-<li><b>Layers:</b> the stack button at the top. Hide, lock or recolour groups like furniture or dimensions (tap the colour circle for the palette).</li>
+<li><b>Layers:</b> the stack button at the top (or type LA). Tap a name to make it current. Each layer can be off, frozen, locked or not printed, and has its own colour, line type and weight. “Tap an object to…” turns off, freezes, locks or isolates the layer of what you tap.</li>
 <li><b>PDF:</b> the export button at the top. Pick paper size and scale, then save or share.</li>
 ${`<li><b>Opening CAD drawings:</b> Home › Open a file › choose a .dxf. Pick the units, and the lines, polylines, arcs, circles, ellipses, splines, text, dimensions, hatches, layers and blocks come in. A .dwg must first be saved as DXF (Save As in your CAD program, or the free ODA File Converter).</li>`}
 <li><b>Lines → Walls:</b> a DXF drawn with plain lines has no walls. Modify › <b>Lines → Walls</b> (command LW): <b>◻ Inside</b> = tap inside a wall or a room; <b>╱ Line</b> = tap one line of a wall; <b>⚡ Whole plan</b> = one tap makes every wall of the plan. Two parallel lines become a wall (a single line stays a line), door arcs and window lines become doors and windows. If the plan opened far too big or small, the tool offers to fix its size. Undo brings the lines back.</li>
@@ -2844,12 +2889,103 @@ const safeName=s=>(s||'plan').replace(/[^\p{L}\p{M}\p{N}_\- ]+/gu,'').trim().rep
 function backup(){track('backup');saveDoc();saveFile(safeName(doc.name)+'.wallcad',JSON.stringify(doc),'application/json');SAFE.backedUp()}
 $('#fileIn').addEventListener('change',ev=>{pickGot=true;const f=ev.target.files[0];ev.target.value='';if(f)openDrawingFile(f)});
 
+/* ===== Layers =====
+   Every layer has: on/off, freeze, lock, print, colour, line type and line weight. Objects follow their layer unless they have their own value ("By layer").
+   One layer is current: new objects go on it. Default, the built-in layers and the current layer can't be deleted, and the current layer can't be frozen.
+   off  = hidden and not printed, may still be current      freeze = hidden, can't be current
+   lock = seen (pale) and can be snapped to, not changed    no print = seen on the screen, left out of the PDF */
+const LAY_BUILT=['0','walls','doors','furn','dims','text'];
+const nl=id=>doc&&doc.set&&doc.set.layAuto===false?doc.cur:id;   // the layer a new wall, door, dimension… goes on
+const LY=(function(){
+  let prev=[],iso=null,find='',lastWarn=0;
+  const pick=l=>({id:l.id,vis:l.vis!==false,frz:!!l.frz,lock:!!l.lock,np:!!l.np,color:l.color,lt:l.lt||'',lw:l.lw||0});
+  const state=()=>({doc:doc.id,cur:doc.cur,L:doc.layers.map(pick)});
+  const put=(l,p)=>{l.vis=p.vis;l.lock=p.lock;l.color=p.color;for(const k of['frz','np','lt','lw'])if(p[k])l[k]=p[k];else delete l[k]};
+  const nm=id=>layer(id).name;
+  const cnt=()=>{const M=new Map();for(const e of allFloorEnts())M.set(e.layer,(M.get(e.layer)||0)+1);return M};
+  const inBlocks=id=>Object.values(doc.ublk||{}).some(B=>B.ents.some(c=>c.layer===id));
+  function after(){for(const e of selEnts())if(!lvis(e.layer)||llock(e.layer))sel.delete(e.id);invalidate();changed();refreshUI();badge();render()}
+  function act(fn,all){prev.push(state());if(prev.length>20)prev.shift();if(all)pushUndo(snapshotAll());else commit();fn();after()}
+  function badge(){const l=layer(doc.cur),b=$('#bLayers'),c=$('#cLay');if(b){let i=b.querySelector('.lyd');if(!i){i=document.createElement('i');i.className='lyd';b.appendChild(i)}i.style.background=l.color;b.title='Layers · current: '+l.name}
+    if(c)c.innerHTML=`<i class="lys" style="background:${esc(l.color)}"></i><span>${esc(l.name)}</span>`}
+  function warn(id){if(Date.now()-lastWarn<5000)return;lastWarn=Date.now();const l=layer(id);toast('Layer “'+l.name+'” is '+(l.frz?'frozen':'off')+': what you draw on it is hidden. Turn it on in Layers.',3200)}
+  function setCur(id,quiet){const l=layer(id);if(l.frz)return toast('“'+l.name+'” is frozen. Thaw it first, then make it current',2600),false;doc.cur=l.id;saveSoon();badge();if(!quiet)toast(l.vis===false?'Current layer: '+l.name+' (it is off, so new objects are hidden)':'Current layer: '+l.name,l.vis===false?3000:1300);return true}
+  const okName=(n,not)=>{n=String(n||'').trim().slice(0,60);if(!n)return'Type a name';if(/[<>\/\\":;?*|=`,]/.test(n))return'Do not use < > / \\ " : ; ? * | = ` , in a layer name';return doc.layers.some(l=>l!==not&&l.name.toUpperCase()===n.toUpperCase())?'A layer with this name is already there':''};
+  function add(name,after1){askText('New layer',name||(()=>{let i=1;while(okName('Layer '+i))i++;return'Layer '+i})(),n=>{const er=okName(n);if(er){toast(er,2400);return open()}
+    let id;act(()=>{id='L'+Date.now().toString(36);while(doc.layers.some(l=>l.id===id))id+='x';const c=layer(doc.cur),o={id,name:n.trim(),color:c.color,vis:true,lock:false};if(c.lt)o.lt=c.lt;if(c.lw)o.lw=c.lw;doc.layers.push(o);if(after1)after1(id);else doc.cur=id});detail(id)},'It starts with the colour, line type and weight of the current layer.')}
+  const setVis=(l,on)=>{if(on){l.vis=true;delete l.frz}else l.vis=false};
+  function togVis(l){const on=l.vis===false;act(()=>{l.vis=on});if(!on&&l.id===doc.cur)toast('The current layer is off: new objects on it are hidden',2600);else if(on&&l.frz)toast('“'+l.name+'” is on, but still frozen',2000)}
+  function togFrz(l){if(!l.frz&&l.id===doc.cur)return toast('The current layer can’t be frozen. Make another layer current first',2800);act(()=>{if(l.frz)delete l.frz;else l.frz=true})}
+  function isolate(ids){ids=new Set(ids);if(!ids.size)return;if(!iso||iso.doc!==doc.id)iso=state();act(()=>{for(const l of doc.layers)if(ids.has(l.id))setVis(l,true);else l.vis=false;if(!ids.has(doc.cur))doc.cur=[...ids][0]});toast('Only '+[...ids].map(nm).join(', ')+' shown · Layers › End isolate brings the others back',3200)}
+  function unisolate(){if(!iso||iso.doc!==doc.id)return toast('No layers are isolated');const s=iso;iso=null;act(()=>{for(const p of s.L){const l=doc.layers.find(x=>x.id===p.id);if(l){l.vis=p.vis;if(p.frz&&l.id!==doc.cur)l.frz=true}}});toast('Layers are back as before')}
+  function previous(){const s=prev.pop();if(!s||s.doc!==doc.id){prev=[];return toast('No earlier layer state')}commit();for(const p of s.L){const l=doc.layers.find(x=>x.id===p.id);if(l)put(l,p)}if(doc.layers.some(l=>l.id===s.cur&&!l.frz))doc.cur=s.cur;after();toast('Layers: previous state')}
+  function moveSel(id){const es=selEnts();if(!es.length)return;act(()=>es.forEach(e=>{e.layer=id}));toast(es.length+(es.length===1?' object':' objects')+' moved to “'+nm(id)+'”'+(lvis(id)?'':' (hidden)'),1800)}
+  function dropLayer(id,to){act(()=>{const fix=L=>{for(let i=L.length-1;i>=0;i--)if(L[i].layer===id){if(to)L[i].layer=to;else L.splice(i,1)}};fix(doc.ents);(doc.floors||[]).forEach((F,i)=>{if(i!==doc.fl&&F.ents)fix(F.ents)});Object.values(doc.ublk||{}).forEach(B=>B.ents.forEach(c=>{if(c.layer===id)c.layer=to||'0'}));doc.layers=doc.layers.filter(l=>l.id!==id);if(doc.cur===id)doc.cur=to||'0'},true)}
+  const why=l=>l.id==='0'?'The Default layer is always there.':LAY_BUILT.includes(l.id)?'This layer comes with WallCAD. You can rename it, hide it or change its colour.':l.id===doc.cur?'This is the current layer. Make another layer current first.':'';
+  function remove(id,merge){const l=layer(id),w=why(l);if(w)return toast(w,3000);const n=(cnt().get(id)||0)+(inBlocks(id)?1:0);
+    if(!n&&!merge){dropLayer(id,'0');toast('Layer “'+l.name+'” deleted');return open()}
+    openSheet((merge?'Merge':'Delete')+' layer “'+l.name+'”',`<p style="margin-top:0">${cnt().get(id)||0} objects are on this layer (all floors).</p><label>Move them to</label><select id="lyTo">${doc.layers.filter(x=>x.id!==id).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><div class="row" style="margin-top:12px;flex-wrap:wrap">${btn('mv','Move objects, delete layer','pri')}${merge?'':btn('rm','Delete the objects too','dng')}${btn('no','Cancel')}</div>`,s=>{
+      s.querySelector('[data-act=mv]').onclick=()=>{const to=s.querySelector('#lyTo').value;dropLayer(id,to);toast('“'+l.name+'” is now part of “'+nm(to)+'” · Undo brings it back',2600);open()};const r=s.querySelector('[data-act=rm]');if(r)r.onclick=()=>{dropLayer(id,null);toast('Layer and its objects deleted · Undo brings them back',2600);open()};s.querySelector('[data-act=no]').onclick=open})}
+  function purge(){const C=cnt(),L=doc.layers.filter(l=>!why(l)&&!C.get(l.id)&&!inBlocks(l.id));if(!L.length)return toast('No empty layers to remove');act(()=>{const D=new Set(L.map(l=>l.id));doc.layers=doc.layers.filter(l=>!D.has(l.id))});toast(L.length+(L.length===1?' empty layer':' empty layers')+' removed');return true}
+  const selLayer=id=>{const l=layer(id);if(!lvis(id)||l.lock)return toast('Turn the layer on and unlock it first',2200);sel.clear();doc.ents.forEach(e=>{if(e.layer===id)sel.add(e.id)});closeSheet();if(T&&T.name!=='select')setTool('select');refreshUI();render();toast(sel.size+' selected on “'+l.name+'”',1500)};
+  /* one layer: name, colour, line type, weight and what can be done with it */
+  function detail(id){const l=layer(id),w=why(l);openSheet('Layer “'+l.name+'”',`<label>Name</label><input id="lyN" value="${esc(l.name)}" autocomplete="off">
+      <label>Colour</label><div class="row"><button type="button" class="b" data-act="col"><i class="swi" style="background:${esc(l.color)};vertical-align:middle"></i>&nbsp; Change colour</button></div>
+      <div class="row" style="gap:8px"><div style="flex:1"><label>Line type</label><select id="lyT">${Object.entries(LTS).map(([k,n])=>`<option value="${k==='cont'?'':k}" ${(l.lt||'')===(k==='cont'?'':k)?'selected':''}>${n}</option>`).join('')}</select></div><div style="flex:1"><label>Line weight</label><select id="lyW"><option value="0">Default</option>${[1,2,3,4].map(v=>`<option value="${v}" ${l.lw===v?'selected':''}>${LWN[v]}</option>`).join('')}</select></div></div>
+      <div class="hint">Objects set to “By layer” follow these.</div>
+      <div class="ly-g">${btn('cur',l.id===doc.cur?'✓ Current layer':'Make current',l.id===doc.cur?'on':'')}${btn('sel','Select its objects')}${btn('iso','Show only this layer')}${LAY_BUILT.includes(l.id)?'':btn('mrg','Merge into…')+btn('rm','Delete layer','dng')}</div>${w&&l.id!==doc.cur?`<div class="hint">${w}</div>`:''}
+      <div class="row" style="margin-top:12px">${btn('ok','Done','pri')}</div>`,s=>{const q=a=>s.querySelector(a);
+      const save=()=>{const n=q('#lyN').value.trim(),lt=q('#lyT').value,lw=+q('#lyW').value,er=n===l.name?'':okName(n,l);if(er){toast(er,2400);return false}if(n!==l.name||lt!==(l.lt||'')||lw!==(l.lw||0))act(()=>{l.name=n;if(lt)l.lt=lt;else delete l.lt;if(lw)l.lw=lw;else delete l.lw});return true};
+      q('[data-act=ok]').onclick=()=>{if(save())open()};q('#lyN').onkeydown=e=>{if(e.key==='Enter'&&save())open()};
+      q('[data-act=col]').onclick=()=>{if(save())colour(l,()=>detail(id))};q('[data-act=cur]').onclick=()=>{if(save()&&setCur(id))open()};q('[data-act=sel]').onclick=()=>{if(save())selLayer(id)};q('[data-act=iso]').onclick=()=>{if(save()){closeSheet();isolate([id])}};
+      if(q('[data-act=mrg]'))q('[data-act=mrg]').onclick=()=>{if(save())remove(id,true)};if(q('[data-act=rm]'))q('[data-act=rm]').onclick=()=>{if(save())remove(id)}})}
+  const colour=(l,back)=>pickColourSheet('Colour of layer “'+l.name+'”',l.color,v=>{if(HEX.test(v)&&v!==l.color)act(()=>{l.color=v});back()});
+  function rows(){const C=cnt(),q=find.trim().toLowerCase(),L=doc.layers.filter(l=>!q||l.name.toLowerCase().includes(q));
+    const b=(a,on,ic,ti)=>`<button type="button" class="lyb ${on?'on':'off'}" data-a="${a}" title="${ti}" aria-label="${ti}" aria-pressed="${on}">${icon(ic)}</button>`;
+    return L.map(l=>{const n=C.get(l.id)||0,cur=l.id===doc.cur;return`<div class="lyr ${cur?'cur':''} ${lvis(l.id)?'':'hid'}" data-id="${esc(l.id)}"><button type="button" class="lyc" data-a="col" title="Colour" aria-label="Colour of ${esc(l.name)}"><i class="swi" style="background:${esc(l.color)}"></i></button>
+      <button type="button" class="lyn" data-a="cur" title="${cur?'Current layer':'Make current'}"><b>${cur?'✓ ':''}${esc(l.name)}</b><small>${cur?'current · ':''}${n} ${n===1?'object':'objects'}${l.lt?' · '+LTS[l.lt].split(' ')[0].toLowerCase():''}${l.lw?' · '+LWN[l.lw].toLowerCase():''}</small></button>
+      ${b('vis',l.vis!==false,'bulb',l.vis!==false?'On: tap to turn off':'Off: tap to turn on')}${b('frz',!l.frz,l.frz?'snow':'sun',l.frz?'Frozen: tap to thaw':'Thawed: tap to freeze')}${b('lock',!l.lock,l.lock?'lockc':'locko',l.lock?'Locked: tap to unlock':'Unlocked: tap to lock')}${b('np',!l.np,l.np?'printno':'print',l.np?'Not printed: tap to print':'Printed: tap to leave out of the PDF')}<button type="button" class="lym" data-a="more" title="Name, line type, weight, delete" aria-label="More for ${esc(l.name)}">⋮</button></div>`}).join('')||'<div class="hint">No layer with this name.</div>'}
+  const PICK=[['cur','Make its layer current'],['off','Turn its layer off'],['frz','Freeze its layer'],['lock','Lock its layer'],['unlock','Unlock its layer'],['iso','Show only its layer']];
+  function open(){const isoOn=iso&&iso.doc===doc.id,n=sel.size;
+    openSheet('Layers',`${n?`<div class="ly-sel"><span><b>${n}</b> selected</span><select id="lyMv"><option value="">Move to layer…</option>${layerOptions('')}</select></div>`:''}${doc.layers.length>10?`<input id="lyF" type="search" placeholder="Find a layer" value="${esc(find)}" autocomplete="off">`:''}
+      <div class="lyh" aria-hidden="true"><span></span><span class="lyn">Layer</span><i>On</i><i>Freeze</i><i>Lock</i><i>Print</i><span class="lym"></span></div><div class="ly-list">${rows()}</div>
+      <div class="ly-g">${btn('add','+ New layer','pri')}${isoOn?btn('uni','End isolate','on'):''}${btn('on','All on')}${btn('thaw','Thaw all')}${btn('unl','Unlock all')}${btn('prev','Previous state')}${btn('purge','Remove empty')}</div>
+      <label>Tap an object on the drawing to…</label><div class="ly-g">${PICK.map(([k,t])=>btn('p:'+k,t)).join('')}${btn('p:match','Move objects to another object’s layer')}</div>
+      <label class="ly-au"><input type="checkbox" id="lyAu" ${doc.set.layAuto!==false?'checked':''}> Put walls, doors, furniture, dimensions and text on their own layers</label>
+      <div class="hint">Tap a layer name to make it current: new objects go on it. <b>On</b> and <b>Freeze</b> hide a layer (a frozen layer can’t be current). <b>Lock</b> keeps it on the screen, pale, and protects it from changes. <b>Print</b> off leaves it out of the PDF. Without the tick above, everything you draw goes on the current layer.</div>`,s=>{
+      const re=()=>{s.querySelector('.ly-list').innerHTML=rows()};const f=s.querySelector('#lyF');if(f)f.oninput=()=>{find=f.value;re()};
+      const mv=s.querySelector('#lyMv');if(mv)mv.onchange=()=>{if(mv.value){moveSel(mv.value);open()}};
+      s.querySelector('#lyAu').onchange=e=>{if(e.target.checked)delete doc.set.layAuto;else doc.set.layAuto=false;saveSoon()};
+      s.querySelector('.ly-list').onclick=e=>{const b=e.target.closest('[data-a]'),r=e.target.closest('.lyr');if(!b||!r)return;const l=layer(r.dataset.id),a=b.dataset.a;
+        if(a==='col')return colour(l,open);if(a==='more')return detail(l.id);if(a==='cur')setCur(l.id,true);else if(a==='vis')togVis(l);else if(a==='frz')togFrz(l);else if(a==='lock')act(()=>{l.lock=!l.lock});else if(a==='np')act(()=>{if(l.np)delete l.np;else l.np=true});re()};
+      const on=(k,fn)=>{const b=s.querySelector('[data-act="'+k+'"]');if(b)b.onclick=fn};
+      on('add',()=>add());on('uni',()=>{unisolate();open()});on('on',()=>{cmd.layon();re()});on('thaw',()=>{cmd.laythw();re()});on('unl',()=>{cmd.layulkall();re()});on('prev',()=>{previous();open()});on('purge',()=>{if(purge())open()});
+      for(const[k]of PICK.concat([['match']]))on('p:'+k,()=>{closeSheet();startPick(k)})})}
+  /* quick list from the layer button above the drawing: pick the current layer, or the layer of what is selected */
+  function quick(){const n=sel.size;openSheet(n?'Move '+n+' selected to layer':'Current layer',`<div class="ly-list ly-q">${doc.layers.map(l=>`<button type="button" class="lyr ${(n?selEnts().every(e=>e.layer===l.id):l.id===doc.cur)?'cur':''} ${lvis(l.id)?'':'hid'}" data-id="${esc(l.id)}"><i class="swi" style="background:${esc(l.color)}"></i><b>${esc(l.name)}</b><small>${l.frz?'frozen':l.vis===false?'off':l.lock?'locked':''}</small></button>`).join('')}</div><div class="row" style="margin-top:10px">${btn('all','All layers…')}</div>`,s=>{s.querySelectorAll('.lyr').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(n){closeSheet();moveSel(id)}else if(setCur(id))closeSheet()});s.querySelector('[data-act=all]').onclick=open})}
+  const PT={cur:'Tap an object: its layer becomes current',off:'Tap an object to turn its layer off',frz:'Tap an object to freeze its layer',lock:'Tap an object to lock its layer',unlock:'Tap an object to unlock its layer',iso:'Tap an object: only its layer stays on'};
+  const PN={cur:'Make current',off:'Layer off',frz:'Layer freeze',lock:'Layer lock',unlock:'Layer unlock',iso:'Isolate layer',match:'Match layer'};
+  function startPick(k){if(k==='iso'&&sel.size){isolate(selEnts().map(e=>e.layer));return}if(k==='match'&&!sel.size)toast('First select the objects to move, then tap an object on the right layer',3000);setTool('laypick',{lk:k,need:k==='match'&&!sel.size})}
+  defTool('laypick',{label:'Layer tool',icon:'layers',snap:'none',prompt(){return st.lk==='match'?(sel.size?'Tap an object that is on the right layer':'Select the objects to move, then run Match layer again'):PT[st.lk]||''},
+    click(p){const k=st.lk,e=pickEnt(p,null,true);
+      if(k==='match'&&st.need){if(!e||llock(e.layer))return toast('Nothing to select here',900);selToggle(e);st.need=false;refreshUI();render();return toast('Now tap an object on the right layer',1600)}
+      if(!e)return toast('No object here',900);const l=layer(e.layer);
+      if(k==='cur'){setCur(l.id);return setTool('select')}if(k==='off'){if(l.vis!==false)togVis(l);toast('“'+l.name+'” is off · tap another object, or ESC',2000);return}
+      if(k==='frz'){if(l.id===doc.cur)return togFrz(l);togFrz(l);toast('“'+l.name+'” is frozen · tap another object, or ESC',2000);return}
+      if(k==='lock'||k==='unlock'){if(!!l.lock!==(k==='lock'))act(()=>{l.lock=k==='lock'});toast('“'+l.name+'” is '+(k==='lock'?'locked':'unlocked'),1500);return}
+      if(k==='iso'){isolate([l.id]);return setTool('select')}
+      if(k==='match'){moveSel(l.id);return setTool('select')}}});
+  const cmd={layers:open,laylist:quick,layiso:()=>startPick('iso'),layuniso:unisolate,layoff:()=>startPick('off'),layon:()=>{if(doc.layers.every(l=>l.vis!==false))return toast('All layers are on');act(()=>doc.layers.forEach(l=>{l.vis=true}));toast('All layers on')},
+    layfrz:()=>startPick('frz'),laythw:()=>{if(!doc.layers.some(l=>l.frz))return toast('No layer is frozen');act(()=>doc.layers.forEach(l=>{delete l.frz}));toast('All layers thawed')},laylck:()=>startPick('lock'),layulk:()=>startPick('unlock'),layulkall:()=>{if(!doc.layers.some(l=>l.lock))return toast('No layer is locked');act(()=>doc.layers.forEach(l=>{l.lock=false}));toast('All layers unlocked')},
+    laymcur:()=>startPick('cur'),laymch:()=>startPick('match'),laycur:()=>{if(!sel.size)return toast('Select the objects first');moveSel(doc.cur)},laymrg:()=>{const l=sel.size&&layer(selEnts()[0].layer);if(l)remove(l.id,true);else{open();toast('Tap ⋮ on a layer › Merge into…',2200)}},laydel:()=>{const l=sel.size&&layer(selEnts()[0].layer);if(l)remove(l.id);else{open();toast('Tap ⋮ on a layer › Delete layer',2200)}},layerp:previous,purge};
+  return{open,quick,detail,badge,warn,cmd,isolate,unisolate,setCur,state}})();
+function openLayers(){LY.open()}
 /* ================= open drawings: WallCAD backup, AutoCAD DXF (import), DWG (guidance) ================= */
 const DXFIN=(function(){
   const ACIHEX='000000ff0000ffff0000ff0000ffff0000ffff00ffffffff808080c0c0c0ff0000ff7f7fa50000a552527f00007f3f3f4c00004c2626260000261313ff3f00ff9f7fa52900a567527f1f007f4f3f4c13004c2f26260900261713ff7f00ffbf7fa55200a57c527f3f007f5f3f4c26004c3926261300261c13ffbf00ffdf7fa57c00a591527f5f007f6f3f4c39004c4226261c00262113ffff00ffff7fa5a500a5a5527f7f007f7f3f4c4c004c4c26262600262613bfff00dfff7f7ca50091a5525f7f006f7f3f394c00424c261c26002126137fff00bfff7f52a5007ca5523f7f005f7f3f264c00394c261326001c26133fff009fff7f29a50067a5521f7f004f7f3f134c002f4c2609260017261300ff007fff7f00a50052a552007f003f7f3f004c00264c2600260013261300ff3f7fff9f00a52952a567007f1f3f7f4f004c13264c2f00260913581700ff7f7fffbf00a55252a57c007f3f3f7f5f004c26264c3900261313581c00ffbf7fffdf00a57c52a591007f5f3f7f6f004c39264c4200261c13585800ffff7fffff00a5a552a5a5007f7f3f7f7f004c4c264c4c00262613585800bfff7fdfff007ca55291a5005f7f3f6f7f00394c26427e001c26135858007fff7fbfff0052a5527ca5003f7f3f5f7f00264c26397e001326131c58003fff7f9fff0029a55267a5001f7f3f4f7f00134c262f7e0009261317580000ff7f7fff0000a55252a500007f3f3f7f00004c26267e0000261313583f00ff9f7fff2900a56752a51f007f4f3f7f13004c2f267e0900261713587f00ffbf7fff5200a57c52a53f007f5f3f7f26004c39267e1300261c1358bf00ffdf7fff7c00a59152a55f007f6f3f7f39004c42264c1c0026581358ff00ffff7fffa500a5a552a57f007f7f3f7f4c004c4c264c260026581358ff00bfff7fdfa5007ca552917f005f7f3f6f4c00394c264226001c581358ff007fff7fbfa50052a5527c7f003f7f3f5f4c00264c263926001358131cff003fff7f9fa50029a552677f001f7f3f4f4c00134c262f260009581317000000656565666666999999ccccccffffff';
   const aciHex=i=>{i=Math.abs(i|0);if(i<1||i>255)return null;return'#'+ACIHEX.substr(i*6,6)};
   const UNITMM={1:25.4,2:304.8,3:1609344,4:1,5:10,6:1000,8:0.0000254,9:0.0254,10:914.4,14:100,15:10000};
-  const LTMAP=[[/^(DASHED|ACAD_ISO02|DASH)/i,'dash'],[/^(HIDDEN|ACAD_ISO0[3-4])/i,'hidden'],[/^(CENTER|CENTRE|ACAD_ISO0[8-9]|ACAD_ISO1[0-1])/i,'center'],[/^(DOT|ACAD_ISO07)/i,'dot'],[/^(PHANTOM|DIVIDE|DASHDOT|ACAD_ISO1[2-5])/i,'dashdot']];
+  const LTMAP=[[/^dashed2$/i,'hidden'],[/^(DASHED|ACAD_ISO02|DASH)/i,'dash'],[/^(HIDDEN|ACAD_ISO0[3-4])/i,'hidden'],[/^(CENTER|CENTRE|ACAD_ISO0[8-9]|ACAD_ISO1[0-1])/i,'center'],[/^(DOT|ACAD_ISO07)/i,'dot'],[/^(PHANTOM|DIVIDE|DASHDOT|ACAD_ISO1[2-5])/i,'dashdot']];
   function ltOf(name){if(!name)return null;for(const[re,k]of LTMAP)if(re.test(name)&&own(LTS,k))return k;return null}
   function decodeText(s){return String(s).replace(/\^I/g,'   ').replace(/\^J/g,'\n').replace(/\^M/g,'').replace(/\^ /g,'^').replace(/\t/g,'   ').replace(/\\U\+([0-9A-Fa-f]{4})/g,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(/%%[cC]/g,'Ø').replace(/%%[dD]/g,'°').replace(/%%[pP]/g,'±').replace(/%%[uUoOkK]/g,'').replace(/%%%/g,'%').replace(/%%(\d{3})/g,(m,n)=>String.fromCharCode(+n))}
   function mtextPlain(s){s=String(s);let o='';for(let i=0;i<s.length;i++){const ch=s[i];
@@ -2884,7 +3020,7 @@ const DXFIN=(function(){
     const P=readPairs(txt);const S2={};let i=0;
     while(i<P.length){if(P[i][0]===0&&P[i][1].trim()==='SECTION'&&P[i+1]&&P[i+1][0]===2){const nm=P[i+1][1].trim();let j=i+2;while(j<P.length&&!(P[j][0]===0&&P[j][1].trim()==='ENDSEC'))j++;S2[nm]=[i+2,j];i=j+1}else i++}
     const hdr={};if(S2.HEADER){const[a,b]=S2.HEADER;for(let k=a;k<b;k++)if(P[k][0]===9&&P[k+1])hdr[P[k][1].trim()]=P[k+1][1].trim()}
-    const layers=[],brName={},brRep={};if(S2.TABLES){const[a,b]=S2.TABLES;for(const r of records(P,a,b)){if(r.t==='BLOCK_RECORD'){const h=g(r,5,''),nm=g(r,2,'');if(h)brName[h.toUpperCase()]=nm;for(let q=0;q<r.d.length;q++)if(r.d[q][0]===1001&&r.d[q][1].trim()==='AcDbBlockRepBTag'){for(let z=q+1;z<r.d.length&&r.d[z][0]!==1001;z++)if(r.d[z][0]===1005){brRep[nm.toUpperCase()]=r.d[z][1].trim().toUpperCase();break}}}}for(const r of records(P,a,b))if(r.t==='LAYER'){const nm=g(r,2,'');if(nm)layers.push({name:nm,color:parseInt(g(r,62,'7'),10)||7,tc:g(r,420,null),flags:parseInt(g(r,70,'0'),10)||0,lt:g(r,6,'')})}}
+    const layers=[],brName={},brRep={};if(S2.TABLES){const[a,b]=S2.TABLES;for(const r of records(P,a,b)){if(r.t==='BLOCK_RECORD'){const h=g(r,5,''),nm=g(r,2,'');if(h)brName[h.toUpperCase()]=nm;for(let q=0;q<r.d.length;q++)if(r.d[q][0]===1001&&r.d[q][1].trim()==='AcDbBlockRepBTag'){for(let z=q+1;z<r.d.length&&r.d[z][0]!==1001;z++)if(r.d[z][0]===1005){brRep[nm.toUpperCase()]=r.d[z][1].trim().toUpperCase();break}}}}for(const r of records(P,a,b))if(r.t==='LAYER'){const nm=g(r,2,'');if(nm)layers.push({name:nm,color:parseInt(g(r,62,'7'),10)||7,tc:g(r,420,null),flags:parseInt(g(r,70,'0'),10)||0,lt:g(r,6,''),lw:parseInt(g(r,370,'-3'),10),plot:g(r,290,'1')})}}
     const blocks={};if(S2.BLOCKS){const[a,b]=S2.BLOCKS;let cur=null;for(const r of records(P,a,b)){if(r.t==='BLOCK'){cur={name:g(r,2,''),flags:parseInt(g(r,70,'0'),10)||0,base:V(gn(r,10,0),gn(r,20,0)),ents:[]};if(cur.name)blocks[cur.name.toUpperCase()]=cur}else if(r.t==='ENDBLK')cur=null;else if(cur)cur.ents.push(r)}}
     /* dynamic blocks are stored as anonymous *U blocks; remember the real block name */
     for(const[k,h]of Object.entries(brRep)){const B=blocks[k],on=brName[h];if(B&&on&&!/^\*/.test(on))B.dyn=on}
@@ -2896,13 +3032,13 @@ const DXFIN=(function(){
     const layerIds=new Map(),layers=[];let li=0;
     const lid=nm=>{nm=String(nm||'0');if(nm==='0')return'0';const key=nm.toUpperCase();if(!layerIds.has(key)){const id='X'+(li++);layerIds.set(key,id);layers.push({id,name:nm.slice(0,60),color:'#cccccc',vis:true,lock:false})}return layerIds.get(key)};
     const layerLt={};
-    for(const L of D.layers){const id=lid(L.name);const o=layers.find(x=>x.id===id);const tc=L.tc!=null?parseInt(L.tc,10):NaN;if(o){o.color=isFinite(tc)?'#'+(tc&0xffffff).toString(16).padStart(6,'0'):(aciHex(L.color)||'#cccccc');o.vis=L.color>=0&&!(L.flags&1);o.lock=!!(L.flags&4)}const lt=ltOf(L.lt);if(lt)layerLt[id]=lt}
+    for(const L of D.layers){const id=lid(L.name);const o=layers.find(x=>x.id===id);const tc=L.tc!=null?parseInt(L.tc,10):NaN;if(o){o.color=isFinite(tc)?'#'+(tc&0xffffff).toString(16).padStart(6,'0'):(aciHex(L.color)||'#cccccc');o.vis=L.color>=0;if(L.flags&1)o.frz=true;o.lock=!!(L.flags&4);if(String(L.plot).trim()==='0')o.np=true;if(L.lw>=25)o.lw=L.lw>=120?4:L.lw>=70?3:L.lw>=40?2:1}const lt=ltOf(L.lt);if(lt){layerLt[id]=lt;if(o)o.lt=lt}}
     const ublk={},bname=new Map();const used=new Set();
     const skip=t=>{stats.skip[t]=(stats.skip[t]||0)+1};
     function props(r,o,par){const lay=g(r,8,'0');let L=lid(lay);if(L==='0'&&par&&par.layer)L=par.layer;o.layer=L;
       const tc=g(r,420,null),c=parseInt(g(r,62,'256'),10);
       if(tc!=null&&isFinite(parseInt(tc,10)))o.color='#'+(parseInt(tc,10)&0xffffff).toString(16).padStart(6,'0');else if(c===0){if(par&&par.color)o.color=par.color}else if(c>0&&c<256){const h=aciHex(c);if(h)o.color=h}
-      const lt=g(r,6,null);let lk=lt&&!/^bylayer$/i.test(lt)?(/^byblock$/i.test(lt)?(par&&par.lt):ltOf(lt)):layerLt[L];if(lk)o.lt=lk;
+      const lt=g(r,6,null);let lk=lt&&!/^bylayer$/i.test(lt)?(/^byblock$/i.test(lt)?(par&&par.lt):ltOf(lt)||(layerLt[L]?'cont':null)):null;if(lk)o.lt=lk;   /* by layer: the layer has the line type */
       const lw=parseInt(g(r,370,'-1'),10);if(lw>=25)o.lw=lw>=120?4:lw>=70?3:lw>=40?2:1;return o}
     function arcOut(c,r,a0,a1,M,base,out,full){
       if(simil(M)){const C=ap(M,c),s=scaleOf(M);if(full){out.push(Object.assign({type:'circle',c:C,r:r*s},base));return}const p0=ap(M,polar(c,r,a0)),p1=ap(M,polar(c,r,a1)),pm=ap(M,polar(c,r,a0+normA(a1-a0)/2));let b0=ang(C,p0),b1=ang(C,p1);if(!angIn(ang(C,pm),b0,b1))[b0,b1]=[b1,b0];out.push(Object.assign({type:'arc',c:C,r:r*s,a0:b0,a1:b1},base));return}
@@ -3035,7 +3171,7 @@ function importDXFText(txt,fname,after){if(txt&&txt.length>5e6&&!pg('dxf_big'))r
     const dsel=s.querySelector('#dxD'),tl=s.querySelector('#dxTl'),sync=()=>{const c=tCount?tCount[dsel.value]:{n:0};tl.style.display=c.n?'flex':'none';if(c.n)tl.querySelector('span').textContent='Write the sizes in the text in '+(dsel.value==='ft'?'feet & inches':'metres')+' too ('+c.eg+')'};dsel.onchange=sync;sync();
     s.querySelector('[data-act=ok]').onclick=()=>{const cvT=tl.style.display!=='none'&&s.querySelector('#dxT').checked;const units=+s.querySelector('#dxU').value,du=s.querySelector('#dxD').value,name=s.querySelector('#dxN').value.trim()||nm0,keep=s.querySelector('#dxB').checked;closeSheet();toast('Opening '+name+'…'+(D.ents.length>20000?' big drawing, please wait':''),D.ents.length>20000?15000:1500);
       setTimeout(()=>{try{const R=DXFIN.build(D,{units,keepBlocks:keep});const nd=newDoc(name,du);nd.layers=defaultLayers().concat(R.layers.filter(l=>!defaultLayers().some(d=>d.name.toUpperCase()===l.name.toUpperCase())));
-          const remap={};for(const l of R.layers){const d=defaultLayers().find(x=>x.name.toUpperCase()===l.name.toUpperCase());if(d)remap[l.id]=d.id}const fix=e=>{if(remap[e.layer])e.layer=remap[e.layer]};R.ents.forEach(fix);Object.values(R.ublk).forEach(B=>B.ents.forEach(fix));
+          const remap={};for(const l of R.layers){const d=defaultLayers().find(x=>x.name.toUpperCase()===l.name.toUpperCase());if(d){remap[l.id]=d.id;const o=nd.layers.find(x=>x.id===d.id);o.vis=l.vis;o.lock=l.lock;for(const k of['frz','np','lt','lw'])if(l[k])o[k]=l[k]}}{const dp=nd.layers.find(l=>/^defpoints$/i.test(l.name));if(dp&&!R.ents.some(e=>e.layer===dp.id)&&!Object.values(R.ublk).some(B=>B.ents.some(e=>e.layer===dp.id)))nd.layers=nd.layers.filter(l=>l!==dp)}const fix=e=>{if(remap[e.layer])e.layer=remap[e.layer]};R.ents.forEach(fix);Object.values(R.ublk).forEach(B=>B.ents.forEach(fix));
           nd.ents=R.ents;nd.ublk=R.ublk;if(cvT)USIZE.texts(nd.ents,nd.ublk,du,true);const d=sanitizeDoc(JSON.parse(JSON.stringify(nd)));d.id=newDoc().id;HOME.hide();saveDoc();loadDoc(d);saveSoon();setTimeout(zoomFit,60);
           const sk=Object.entries(R.stats.skip).map(([k,v])=>v+' '+k).join(', ');toast('Opened “'+d.name+'” · '+d.ents.length+' objects'+(R.stats.blocks?' · '+R.stats.blocks+' blocks':'')+(sk?' · skipped: '+sk:'')+(R.shift?' · moved near 0,0':''),5000);if(after)after(d)}
         catch(e){console.warn(e);toast('That DXF file couldn’t be opened: '+(e.message||e),4000)}},30)}})}
@@ -3057,7 +3193,7 @@ function openDrawingFile(f){if(!f)return;if(f.size>(/\.wallcad$/i.test(f.name||'
         sh.querySelector('[data-act=copy]').onclick=()=>{closeSheet();put('copy')}})}).catch(()=>put(true))}).catch(()=>toast('That file can’t be read',2500))}
 
 /* PDF */
-const PAPERS={A4:[210,297],A3:[297,420],A2:[420,594],Letter:[215.9,279.4]};
+const PAPERS={A4:[210,297],A3:[297,420],A2:[420,594],A1:[594,841],A0:[841,1189],Letter:[215.9,279.4],Legal:[215.9,355.6],Tabloid:[279.4,431.8]};
 const SCALES_M=[1,2,5,10,20,25,50,75,100,125,150,200,250,300,400,500,750,1000,1250,1500,2000,2500,5000];
 const SCALES_FT=[[12,'1" = 1\'-0"'],[16,'3/4" = 1\'-0"'],[24,'1/2" = 1\'-0"'],[32,'3/8" = 1\'-0"'],[48,'1/4" = 1\'-0"'],[64,'3/16" = 1\'-0"'],[96,'1/8" = 1\'-0"'],[128,'3/32" = 1\'-0"'],[192,'1/16" = 1\'-0"'],[384,'1/32" = 1\'-0"'],[768,'1/64" = 1\'-0"']];
 const scaleList=()=>isFt()?SCALES_FT:SCALES_M.map(s=>[s,'1:'+s]);
@@ -3079,7 +3215,7 @@ function sheetTB(L,o,h){const{f,k}=h,{pw,ph,M}=L,mn=Math.min(pw,ph),F=L.tpl==='i
   const unitsNote=isFt()?'All dimensions are in feet and inches.':'All dimensions are in millimetres unless noted.';
   const notes=(t.notes||'')?t.notes.split(/\n|;/).map(x=>x.trim()).filter(Boolean):[unitsNote,'Do not scale the drawing; follow written dimensions.','Check all sizes on site before work starts.'];
   const fl=o.flName||(doc.floors&&doc.floors[doc.fl]?doc.floors[doc.fl].name:'');
-  const title=o.title||doc.name,dwg=t.dwg||(fl?fl+' plan':'Floor plan'),date=new Date().toLocaleDateString('en-GB'),scale=scaleLabel(h.S);
+  const title=o.title||doc.name,dwg=t.dwg||(o.tiles?'Plans of all floors':fl?fl+' plan':'Floor plan'),date=new Date().toLocaleDateString('en-GB'),scale=scaleLabel(h.S);
   out.push('0 0 0 RG');
   rect(M,M,pw-2*M,ph-2*M,0.9);
   if(L.tpl==='in'){const RW=L.RW,x0=pw-M-RW,top=ph-M;rect(x0,M,RW,ph-2*M,0.7);
@@ -3112,7 +3248,7 @@ function sheetTB(L,o,h){const{f,k}=h,{pw,ph,M}=L,mn=Math.min(pw,ph),F=L.tpl==='i
   return out}
 function buildPDF(o){
   const Lp=pdfLayout(o);if(!Lp)return null;const ONLY=o.areaMode==='sel'?new Set(sel):null;const{pw,ph,M,TB,area,bb,S,win}=Lp;const k=72/25.4;const ccx=(bb.x0+bb.x1)/2,ccy=(bb.y0+bb.y1)/2;
-  const X=x=>((area.x+area.w/2)+(x-ccx)/S)*k,Y=y=>((area.y+area.h/2)+(y-ccy)/S)*k;const f=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.?0+$/,'')||'0';
+  let ox=0,oy=0;const X=x=>((area.x+area.w/2)+(x+ox-ccx)/S)*k,Y=y=>((area.y+area.h/2)+(y+oy-ccy)/S)*k;const f=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.?0+$/,'')||'0';
   const out=[];const rgb=h=>{const n=parseInt((h||'#000').slice(1),16);return[(n>>16)/255,((n>>8)&255)/255,(n&255)/255].map(v=>f(v)).join(' ')};
   const sc=h=>o.mono?'0 0 0':rgb(inkDark(h)||(lum(h)>0.8?'#000000':h));
   const frgb=h=>{if(!o.mono)return rgb(h);const g=f(0.55+0.45*lum(h));return g+' '+g+' '+g};
@@ -3126,14 +3262,18 @@ function buildPDF(o){
   if(win){cx0=Math.max(cx0,X(bb.x0));cy0=Math.max(cy0,Y(bb.y0));cx1=Math.min(cx1,X(bb.x1));cy1=Math.min(cy1,Y(bb.y1))}
   out.push(`q ${f(cx0)} ${f(cy0)} ${f(cx1-cx0)} ${f(cy1-cy0)} re W n`);
   const inWin=b=>!win||bbHit(b,bb);
-  const wd=wallData(),vq=wd.quads.filter(q=>(!ONLY||ONLY.has(q.w.id))&&lvis(q.w.layer)&&inWin(entBBox(q.w)));
+  const paint=()=>{
+  const wd=wallData(),vq=wd.quads.filter(q=>(!ONLY||ONLY.has(q.w.id))&&lplot(q.w.layer)&&inWin(entBBox(q.w)));
   const polyPath=P=>P.map(p=>pathOf({k:'P',pts:p,closed:true})).join('');
   const fillOp=(polys,F,white,keepCol)=>{const path=polyPath(polys);if(!path)return'';if(F.p==='solid')return(keepCol?rgb(F.c):frgb(F.c))+' rg\n'+path+'f\n';let acc=white?'1 1 1 rg\n'+path+'f\n':'';if(F.p==='none')return acc;const segs=hatchSegs(polysBB(polys),F.p,F.s,F.a);if(!segs.length)return acc;return acc+'q\n'+path+'W n\n0.25 w [] 0 d '+(o.mono?'0 0 0':rgb(F.c))+' RG\n'+segs.map(([a,b])=>pp(a)+' m '+pp(b)+' l').join('\n')+'\nS\nQ\n'};
-  for(const e of doc.ents){if(ONLY&&!ONLY.has(e.id))continue;if(e.type==='wall'||!(e.fill||e.type==='ublk')||!lvis(e.layer)||!inWin(entBBox(e)))continue;for(const{polys,F}of entFills(e))out.push(fillOp(polys,F,false,o.monoRooms&&e.type==='room'))}   // 'Black lines, coloured rooms' keeps room colours
-  if(vq.length){out.push('0 j 0 J');const wg=new Map();vq.forEach(q=>{const k=sc(eCol(q.w))+'|'+(q.w.lw?LWPT[q.w.lw]*2:1.1);if(!wg.has(k))wg.set(k,[]);wg.get(k).push(q)});
+  for(const e of doc.ents){if(ONLY&&!ONLY.has(e.id))continue;if(e.type==='wall'||!(e.fill||e.type==='ublk')||!lplot(e.layer)||!inWin(entBBox(e)))continue;for(const{polys,F}of entFills(e))out.push(fillOp(polys,F,false,o.monoRooms&&e.type==='room'))}   // 'Black lines, coloured rooms' keeps room colours
+  if(vq.length){out.push('0 j 0 J');const wg=new Map();vq.forEach(q=>{const wl=eLw(q.w),k=sc(eCol(q.w))+'|'+(wl?LWPT[wl]*2:1.1);if(!wg.has(k))wg.set(k,[]);wg.get(k).push(q)});
     for(const[k,qs]of wg){const[c,w]=k.split('|');out.push(`${w} w ${c} RG\n`+polyPath(qs.map(q=>q.pts))+'S')}
     const byW=new Map();vq.forEach(q=>{if(!byW.has(q.w))byW.set(q.w,[]);byW.get(q.w).push(q.pts)});for(const[w,P]of byW)out.push(fillOp(P,wallFill(w),true));out.push('1 J 1 j')}
-  for(const e of doc.ents){if(ONLY&&!ONLY.has(e.id))continue;if(e.type==='wall'||!lvis(e.layer)||!inWin(entBBox(e)))continue;const P=prims(e),col=eCol(e);const lw=e.lw?LWPT[e.lw]:e.type==='dim'?0.3:e.type==='block'&&BLOCKS[e.b]&&!BLOCKS[e.b].cut?0.4:0.6;const dsh=e.lt?'['+DASHMM[e.lt].map(x=>f(x*k)).join(' ')+'] 0 d':'[] 0 d';const byC=new Map();for(const pr of P)if(pr.k!=='T'){const c2=pr.col||col;let o=byC.get(c2);if(!o)byC.set(c2,o={pth:'',fp:''});o.pth+=pathOf(pr);if(pr.f)o.fp+=pathOf(pr)+(pr.k==='P'&&!pr.closed?'h\n':'')}for(const[c2,o]of byC){if(o.pth)out.push(`${lw} w ${dsh} ${sc(c2)} RG\n${o.pth}S`);if(o.fp)out.push(`${sc(c2)} rg\n${o.fp}f`)}for(const pr of P)if(pr.k==='T')out.push(textOp(pr,pr.col||col))}
+  for(const e of doc.ents){if(ONLY&&!ONLY.has(e.id))continue;if(e.type==='wall'||!lplot(e.layer)||!inWin(entBBox(e)))continue;const P=prims(e),col=eCol(e);const ew=eLw(e),et=eLt(e),lw=ew?LWPT[ew]:e.type==='dim'?0.3:e.type==='block'&&BLOCKS[e.b]&&!BLOCKS[e.b].cut?0.4:0.6;const dsh=et?'['+DASHMM[et].map(x=>f(x*k)).join(' ')+'] 0 d':'[] 0 d';const byC=new Map();for(const pr of P)if(pr.k!=='T'){const c2=pr.col||col;let o=byC.get(c2);if(!o)byC.set(c2,o={pth:'',fp:''});o.pth+=pathOf(pr);if(pr.f)o.fp+=pathOf(pr)+(pr.k==='P'&&!pr.closed?'h\n':'')}for(const[c2,o]of byC){if(o.pth)out.push(`${lw} w ${dsh} ${sc(c2)} RG\n${o.pth}S`);if(o.fp)out.push(`${sc(c2)} rg\n${o.fp}f`)}for(const pr of P)if(pr.k==='T')out.push(textOp(pr,pr.col||col))}
+  };
+  /* several floors on this page: each one in its own place, with its name under it */
+  if(o.tiles&&!win&&!ONLY){for(const t of o.tiles){ox=t.dx;oy=t.dy;withFloor(t.i,paint);ox=oy=0;out.push('[] 0 d');if(t.own)continue;out.push(textOp({s:t.name.toUpperCase(),p:V(t.cx,t.cy),h:t.h,al:'c',b:true},'#000000'));const w=textW(t.name.toUpperCase(),t.h,true)/2;out.push(`0.8 w 0 0 0 RG ${pp(V(t.cx-w,t.cy-t.h*0.45))} m ${pp(V(t.cx+w,t.cy-t.h*0.45))} l S`)}}else paint();
   out.push('[] 0 d');
   out.push('Q');
   // frame + title block
@@ -3155,10 +3295,17 @@ function pdfPack(pages){const n=pages.length,fo=3+2*n,objs=[null,'<< /Type /Cata
   const xr=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
   const u8=new Uint8Array(pdf.length);for(let i=0;i<pdf.length;i++)u8[i]=pdf.charCodeAt(i)&255;return u8}
 /* all floors in one PDF: one page per floor, same paper, same scale and the same place on the page, so the floors line up when the sheets are laid on top of each other */
-function pdfFloors(){return(doc.floors||[]).map((F,i)=>({i,name:F.name||floorName(i),n:withFloor(i,()=>doc.ents.filter(e=>lvis(e.layer)).length)})).filter(x=>x.n>0)}
+function pdfFloors(){return(doc.floors||[]).map((F,i)=>({i,name:F.name||floorName(i),n:withFloor(i,()=>doc.ents.filter(e=>lplot(e.layer)).length)})).filter(x=>x.n>0)}
 function pdfUnion(FL){let bb=null;for(const F of FL){const b=withFloor(F.i,extents);if(b)bb=bb?{x0:Math.min(bb.x0,b.x0),y0:Math.min(bb.y0,b.y0),x1:Math.max(bb.x1,b.x1),y1:Math.max(bb.y1,b.y1)}:b}return bb}
 /* in the export sheet: with 'All floors', the scale line and the preview use the box of all floors */
-function pdfFlExtra(s){const fe=s.querySelector('#eFl');return fe&&fe.value==='all'&&s.querySelector('#eA').value==='all'?{bbFix:pdfUnion(pdfFloors())}:{}}
+function pdfFlExtra(s,o){const fe=s.querySelector('#eFl');return!fe||s.querySelector('#eA').value!=='all'?{}:fe.value==='all'?{bbFix:pdfUnion(pdfFloors())}:fe.value==='sheet'?pdfTiles(o):{}}
+/* all floors side by side on one page: tries every grid (1 column, 2 columns…) and keeps the one that prints biggest; all floors have the same scale and line up */
+function pdfTiles(o,FL){FL=FL||pdfFloors();const U=pdfUnion(FL);if(FL.length<2||!U)return{};const uw=U.x1-U.x0,uh=U.y1-U.y0,m=Math.max(uw,uh),gap=m*0.07,h=m*0.026,own=FL.map(F=>withFloor(F.i,()=>doc.ents.some(e=>e.type==='text'&&lplot(e.layer)&&/\bplan\s*$/i.test(String(e.s||'').trim())))),cap=own.every(Boolean)?0:h*3;let best=null;   /* a floor that already has its own “… plan” title gets no second one */
+  
+  for(let c=1;c<=FL.length;c++){const r=Math.ceil(FL.length/c),W=c*uw+(c-1)*gap,H=r*(uh+cap)+(r-1)*gap,bb={x0:0,y0:0,x1:W,y1:H},L=pdfLayout(Object.assign({},o,{areaMode:'all',bbFix:bb}));if(!L)continue;const need=Math.max(W/L.area.w,H/L.area.h);if(!best||need<best.need-1e-9)best={need,c,r,bb,W,H}}
+  if(!best)return{};const{c,r,bb,H}=best,tiles=FL.map((F,k)=>{const col=k%c,row=Math.floor(k/c),last=row===r-1?FL.length-row*c:c,x=col*(uw+gap)+(c-last)*(uw+gap)/2,top=H-row*(uh+cap+gap);return{i:F.i,name:F.name+(/plan$/i.test(F.name)?'':' plan'),own:own[k],dx:x-U.x0,dy:top-uh-U.y0,cx:x+uw/2,cy:top-uh-cap*0.62,h}});return{bbFix:bb,tiles,flName:'All floors'}}
+/* the smallest paper on which the drawing is still easy to read (1:100, or 1/8" = 1'-0") */
+function pdfGoodPaper(o,mk){const lim=isFt()?96:100,order=/^(Letter|Legal|Tabloid)$/.test(o.paper)?['Letter','Legal','Tabloid','A2','A1','A0']:['A4','A3','A2','A1','A0'];let last=null;for(const p of order){const q=Object.assign({},o,{paper:p,orient:'auto',scale:'fit'});Object.assign(q,mk?mk(q):{});const L=pdfLayout(q);if(!L)return null;last={p,S:L.S};if(L.S<=lim)break}return last}
 /* the default title ends with the open floor's name ('House - Ground floor'): drop it when printing all floors */
 function pdfTitleAll(t){t=String(t||doc.name);const cur=(doc.floors&&doc.floors[doc.fl]||{}).name;if(cur&&t.endsWith(' - '+cur))t=t.slice(0,-(cur.length+3));return t}
 function buildPDFAll(o){const FL=pdfFloors();if(FL.length<2)return buildPDF(o);const bb=o.areaMode==='all'?pdfUnion(FL):null;
@@ -3168,7 +3315,7 @@ function buildPDFAll(o){const FL=pdfFloors();if(FL.length<2)return buildPDF(o);c
   finally{if(keepDwg===undefined)delete tb.dwg;else tb.dwg=keepDwg;if(keepNo===undefined)delete tb.no;else tb.no=keepNo}
   return pages.length?{bytes:pdfPack(pages),S,fits,pages:pages.length}:null}
 /* page preview: draws our own PDF page onto a canvas */
-function pdfDraw(bytes,cv,maxW,maxH){let raw='';for(let i=0;i<bytes.length;i++)raw+=String.fromCharCode(bytes[i]);
+function pdfDraw(bytes,cv,maxW,maxH,minW){let raw='';for(let i=0;i<bytes.length;i++)raw+=String.fromCharCode(bytes[i]);
   const mb=raw.match(/\/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]/);if(!mb)return;const PW=+mb[1],PH=+mb[2];const a=raw.indexOf('stream\n'),b=raw.indexOf('\nendstream');if(a<0||b<0)return;const src=raw.slice(a+7,b);
   const dpr=Math.min(3,window.devicePixelRatio||1),sc=Math.min(maxW/PW,(maxH||1e9)/PH);cv.width=Math.round(PW*sc*dpr);cv.height=Math.round(PH*sc*dpr);cv.style.width=Math.round(PW*sc)+'px';cv.style.height=Math.round(PH*sc)+'px';
   const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.setTransform(sc*dpr,0,0,-sc*dpr,0,cv.height);
@@ -3181,7 +3328,7 @@ function pdfDraw(bytes,cv,maxW,maxH){let raw='';for(let i=0;i<bytes.length;i++)r
       case're':g.rect(n(4),n(3),n(2),n(1));break;case'W':g.clip();break;case'n':g.beginPath();break;
       case'S':g.strokeStyle=stroke;g.stroke();g.beginPath();break;case'f':case'F':g.fillStyle=fill;g.fill();g.beginPath();break;case'f*':g.fillStyle=fill;g.fill('evenodd');g.beginPath();break;
       case'B':g.fillStyle=fill;g.fill();g.strokeStyle=stroke;g.stroke();g.beginPath();break;case'B*':g.fillStyle=fill;g.fill('evenodd');g.strokeStyle=stroke;g.stroke();g.beginPath();break;
-      case'w':g.lineWidth=Math.max(n(1),0.15);break;case'J':g.lineCap=['butt','round','square'][n(1)]||'butt';break;case'j':g.lineJoin=['miter','round','bevel'][n(1)]||'miter';break;
+      case'w':g.lineWidth=Math.max(n(1),minW||0.15);break;case'J':g.lineCap=['butt','round','square'][n(1)]||'butt';break;case'j':g.lineJoin=['miter','round','bevel'][n(1)]||'miter';break;
       case'd':{const arr=(ops[ops.length-2]||'[]').replace(/[\[\]]/g,'').trim();g.setLineDash(arr?arr.split(/\s+/).map(Number):[]);break}
       case'RG':stroke=col(n(3),n(2),n(1));break;case'rg':fill=col(n(3),n(2),n(1));break;case'G':stroke=col(n(1),n(1),n(1));break;case'g':fill=col(n(1),n(1),n(1));break;
       case'BT':break;case'ET':break;case'Tf':fs=n(1);fb=ops[ops.length-2]==='/F2';break;
@@ -3196,7 +3343,9 @@ function pdfPreviewBig(o){const r=buildPDF(o);if(!r)return;const d=document.crea
 let printArea=null,expMode='all',expTitle='';const docTitle=()=>doc.name+(doc.floors&&doc.floors.length>1?' - '+doc.floors[doc.fl].name:'');
 function openExport(){
   if(!doc.ents.length)return toast('Draw something first');if(!sel.size&&expMode==='sel')expMode='all';const s0=doc.set,LT=typeof LITE!=='undefined',tplOK=pHas('pdf_tpl');
-  openSheet('Export PDF',`<div class="row"><select id="eP">${Object.keys(PAPERS).map(p=>`<option ${p===s0.paper?'selected':''}>${p}</option>`).join('')}</select><select id="eO"><option value="auto" ${!s0.orientChosen?'selected':''}>Auto (best fit)</option><option value="landscape" ${s0.orientChosen&&s0.orient==='landscape'?'selected':''}>Landscape</option><option value="portrait" ${s0.orientChosen&&s0.orient==='portrait'?'selected':''}>Portrait</option></select></div>
+  openSheet('Export PDF',`<div class="row"><select id="eP">${Object.keys(PAPERS).map(p=>`<option value="${p}" ${p===s0.paper?'selected':''}>${p} · ${/^[LT]/.test(p)?PAPERS[p].map(v=>+(v/25.4).toFixed(1)).join(' × ')+' in':PAPERS[p].join(' × ')+' mm'}</option>`).join('')}</select><select id="eO"><option value="auto" ${!s0.orientChosen?'selected':''}>Auto (best fit)</option><option value="landscape" ${s0.orientChosen&&s0.orient==='landscape'?'selected':''}>Landscape</option><option value="portrait" ${s0.orientChosen&&s0.orient==='portrait'?'selected':''}>Portrait</option></select></div>
+   <div class="hint pgood" id="eGood"></div>
+   ${pdfFloors().length>1?`<label>Floors</label><select id="eFl"><option value="one">This floor only (${esc((doc.floors[doc.fl]||{}).name||'')})</option><option value="sheet" ${doc.set.pdfAllFl==='sheet'?'selected':''}>All floors on one page (${pdfFloors().length} plans side by side)</option><option value="all" ${doc.set.pdfAllFl===true?'selected':''}>All floors · one page each (${pdfFloors().length} pages, same scale)</option></select>`:''}
    <label>Print colors</label><select id="eM"><option value="0" ${!s0.mono?'selected':''}>Colorful (as drawn)</option><option value="2" ${s0.mono&&s0.monoRooms?'selected':''}>Black lines, coloured rooms</option><option value="1" ${s0.mono&&!s0.monoRooms?'selected':''}>Black &amp; white (lines black, fills grey)</option></select>
    <label>What to print</label><select id="eA"><option value="all" ${expMode==='all'?'selected':''}>Whole drawing</option><option value="screen" ${expMode==='screen'?'selected':''}>What's on screen now</option>${sel.size?`<option value="sel" ${expMode==='sel'?'selected':''}>Only the selected objects (${sel.size})</option>`:''}<option value="pick" ${expMode==='pick'?'selected':''}>${printArea?'Picked area ('+esc(fmtShort(printArea.x1-printArea.x0))+' × '+esc(fmtShort(printArea.y1-printArea.y0))+')':'Pick an area on the drawing…'}</option></select>
    ${printArea?`<div class="row" style="margin-top:6px">${btn('repick','Pick a different area')}</div>`:''}
@@ -3209,23 +3358,24 @@ function openExport(){
    <label>Notes (one per line, blank = standard notes)</label><textarea id="tNotes" rows="2" style="width:100%">${esc((s0.tb&&s0.tb.notes)||'')}</textarea></div>
    <label>Scale</label><select id="eS"><option value="fill" ${s0.scale==='fill'||!s0.scale||s0.scale==='fit'&&!s0.fitChosen?'selected':''}>Fill the whole page</option><option value="fit" ${s0.scale==='fit'&&s0.fitChosen?'selected':''}>Fit to page (best standard scale)</option>${scaleList().map(([v,l])=>`<option value="${v}" ${String(v)===String(s0.scale)?'selected':''}>${esc(l)}</option>`).join('')}</select>
    <div class="hint" id="eInfo"></div><div id="ePrevW" style="margin:8px 0;text-align:center;background:#3a3f47;border-radius:8px;padding:10px"><canvas id="ePrev" style="background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.5);max-width:100%;cursor:zoom-in" aria-label="Page preview"></canvas><div class="hint" style="color:#cfd6df">Preview of the page · tap to see it big</div></div>
-   ${pdfFloors().length>1?`<label>Floors</label><select id="eFl"><option value="one">This floor only (${esc((doc.floors[doc.fl]||{}).name||'')})</option><option value="all" ${doc.set.pdfAllFl?'selected':''}>All floors · one page each (${pdfFloors().length} pages, same scale)</option></select>`:''}
    <label>Title</label><input id="eT" value="${esc(expTitle||docTitle())}"><label>Drawn by</label><input id="eB" value="${esc(s0.by||'')}">
    <div class="row" style="margin-top:14px">${btn('go',icon('share')+' Save / share PDF','pri')}</div><div class="hint">The PDF is vector, so it stays sharp when zoomed or printed. Hidden layers are left out.</div>`,s=>{
     const tbv=()=>{const g=id=>s.querySelector(id).value.trim();const t={firm:g('#tFirm'),client:g('#tClient'),dwg:g('#tDwg'),no:g('#tNo'),site:g('#tSite'),chk:g('#tChk'),apr:g('#tApr'),rev:g('#tRev'),notes:s.querySelector('#tNotes').value.trim()};Object.keys(t).forEach(k=>{if(!t[k])delete t[k]});return t};
     const tbShow=()=>{const v=s.querySelector('#eF').value;s.querySelector('#eTB').style.display=v==='in'||v==='iso'?'':'none';s.querySelectorAll('.tb-in').forEach(x=>x.style.display=v==='in'?'':'none');s.querySelectorAll('.tb-iso').forEach(x=>x.style.display=v==='iso'?'':'none')};
-    const val=()=>{doc.set.tb=tbv();return Object.assign({tpl:s.querySelector('#eF').value,margin:+s.querySelector('#eG').value,plain:s.querySelector('#eF').value==='hide',areaMode:s.querySelector('#eA').value,paper:s.querySelector('#eP').value,orient:s.querySelector('#eO').value,scale:s.querySelector('#eS').value,title:s.querySelector('#eT').value,by:s.querySelector('#eB').value,mono:s.querySelector('#eM').value!=='0',monoRooms:s.querySelector('#eM').value==='2'},pdfFlExtra(s))};
-    let pvT=0;const info=()=>{const o=val(),L2=pdfLayout(o);s.querySelector('#eInfo').textContent=L2?(L2.fits?`Prints at ${scaleLabel(L2.S)} · ${L2.orient==='landscape'?'Landscape':'Portrait'}${L2.fill?' · fills the page':''}.`:`Too big for this paper at this scale. Pick a smaller scale or bigger paper.`):'';clearTimeout(pvT);pvT=setTimeout(()=>{try{pdfPreview(o,s.querySelector('#ePrev'),Math.min(300,s.clientWidth-60))}catch(e){}},60)};
+    const val=()=>{doc.set.tb=tbv();const o={tpl:s.querySelector('#eF').value,margin:+s.querySelector('#eG').value,plain:s.querySelector('#eF').value==='hide',areaMode:s.querySelector('#eA').value,paper:s.querySelector('#eP').value,orient:s.querySelector('#eO').value,scale:s.querySelector('#eS').value,title:s.querySelector('#eT').value,by:s.querySelector('#eB').value,mono:s.querySelector('#eM').value!=='0',monoRooms:s.querySelector('#eM').value==='2'};return Object.assign(o,pdfFlExtra(s,o))};
+    /* which paper is right for this drawing; every size can still be used */
+    const good=o=>{const b=s.querySelector('#eGood'),fv=(s.querySelector('#eFl')||{}).value,g=o.areaMode==='sel'?null:pdfGoodPaper(o,fv==='sheet'&&o.areaMode==='all'?q=>pdfTiles(q):null);if(!g){b.textContent='';return}const same=g.p===o.paper;b.innerHTML=`Good size for this: <b>${g.p}</b> (about ${esc(scaleLabel(g.S))})${same?' ✓':` <button type="button" class="b" id="eUse">Use ${g.p}</button>`}<br>Every size works; on a smaller page the plans are printed smaller.`;const u=b.querySelector('#eUse');if(u)u.onclick=()=>{s.querySelector('#eP').value=g.p;s.querySelector('#eO').value='auto';info()}};
+    let pvT=0;const info=()=>{const o=val(),L2=pdfLayout(o);s.querySelector('#eInfo').textContent=L2?(L2.fits?`Prints at ${scaleLabel(L2.S)} · ${L2.orient==='landscape'?'Landscape':'Portrait'}${L2.fill?' · fills the page':''}.`:`Too big for this paper at this scale. Pick a smaller scale or bigger paper.`):'';good(o);clearTimeout(pvT);pvT=setTimeout(()=>{try{pdfPreview(o,s.querySelector('#ePrev'),Math.min(300,s.clientWidth-60))}catch(e){}},60)};
     s.querySelector('#ePrev').onclick=()=>pdfPreviewBig(val());s.querySelectorAll('input').forEach(x=>x.addEventListener('change',info));
     const keep=()=>{const o=val();if(o.tpl!=='hide')doc.set.pdfTpl=o.tpl;if(doc.set.tb&&doc.set.tb.firm)store.set(KEY+'tbFirm',doc.set.tb.firm);Object.assign(doc.set,{pdfMargin:o.margin,plainPdf:o.plain,paper:o.paper,orient:o.orient,scale:o.scale,fitChosen:o.scale==='fit',orientChosen:o.orient!=='auto',by:o.by,mono:o.mono,monoRooms:!!o.monoRooms});expTitle=o.title;saveSoon()};
     const pick=()=>{keep();closeSheet();setTool('printarea')};
     s.querySelectorAll('select').forEach(x=>x.onchange=info);s.querySelector('#eF').addEventListener('change',tbShow);s.querySelectorAll('textarea').forEach(x=>x.addEventListener('change',info));tbShow();
-    if(s.querySelector('#eFl'))s.querySelector('#eFl').onchange=()=>info();
-    s.querySelector('#eA').onchange=()=>{expMode=s.querySelector('#eA').value;if(expMode==='pick'&&!printArea)return pick();if(expMode==='sel')s.querySelector('#eF').value='hide';info()};
+    if(s.querySelector('#eFl'))s.querySelector('#eFl').onchange=()=>{if(s.querySelector('#eFl').value==='sheet'&&expMode!=='all'){expMode='all';s.querySelector('#eA').value='all'}info()};
+    s.querySelector('#eA').onchange=()=>{expMode=s.querySelector('#eA').value;if(s.querySelector('#eFl')&&expMode!=='all'&&s.querySelector('#eFl').value==='sheet')s.querySelector('#eFl').value='one';if(expMode==='pick'&&!printArea)return pick();if(expMode==='sel')s.querySelector('#eF').value='hide';info()};
     const rp=s.querySelector('[data-act=repick]');if(rp)rp.onclick=pick;info();
-    s.querySelector('[data-act=go]').onclick=()=>{const o=val();if((o.tpl==='in'||o.tpl==='iso')&&!pg('pdf_tpl'))return;track('pdf_export',{paper:o.paper,tpl:o.tpl});if(o.tpl!=='hide')doc.set.pdfTpl=o.tpl;if(doc.set.tb&&doc.set.tb.firm)store.set(KEY+'tbFirm',doc.set.tb.firm);Object.assign(doc.set,{pdfMargin:o.margin,plainPdf:o.plain,paper:o.paper,orient:o.orient,scale:o.scale,fitChosen:o.scale==='fit',orientChosen:o.orient!=='auto',by:o.by,mono:o.mono,monoRooms:!!o.monoRooms});saveSoon();if(o.areaMode==='sel'&&!sel.size)return toast('Select the objects to print first');const allF=!!(s.querySelector('#eFl')&&s.querySelector('#eFl').value==='all'&&o.areaMode!=='sel');doc.set.pdfAllFl=allF;const r=allF?buildPDFAll(o):buildPDF(o);if(!r)return toast(o.areaMode==='pick'?'Pick an area first':'Nothing to export');closeSheet();if(r.pages)toast(r.pages+' floors in one PDF · '+r.pages+' pages',2200);saveFile(safeName(allF?pdfTitleAll(o.title):o.title)+(allF?'_all_floors':'')+'.pdf',new Blob([r.bytes],{type:'application/pdf'}),'application/pdf')}})}
+    s.querySelector('[data-act=go]').onclick=()=>{const o=val();if((o.tpl==='in'||o.tpl==='iso')&&!pg('pdf_tpl'))return;track('pdf_export',{paper:o.paper,tpl:o.tpl});if(o.tpl!=='hide')doc.set.pdfTpl=o.tpl;if(doc.set.tb&&doc.set.tb.firm)store.set(KEY+'tbFirm',doc.set.tb.firm);Object.assign(doc.set,{pdfMargin:o.margin,plainPdf:o.plain,paper:o.paper,orient:o.orient,scale:o.scale,fitChosen:o.scale==='fit',orientChosen:o.orient!=='auto',by:o.by,mono:o.mono,monoRooms:!!o.monoRooms});saveSoon();if(o.areaMode==='sel'&&!sel.size)return toast('Select the objects to print first');const fv=o.areaMode!=='sel'&&s.querySelector('#eFl')?s.querySelector('#eFl').value:'one',allF=fv==='all',one1=!!o.tiles;doc.set.pdfAllFl=fv==='sheet'?'sheet':allF;if(one1)o.title=pdfTitleAll(o.title);const r=allF?buildPDFAll(o):buildPDF(o);if(!r)return toast(o.areaMode==='pick'?'Pick an area first':'Nothing to export');closeSheet();if(r.pages)toast(r.pages+' floors in one PDF · '+r.pages+' pages',2200);else if(one1)toast(o.tiles.length+' floors on one '+o.paper+' page',2200);saveFile(safeName(allF?pdfTitleAll(o.title):o.title)+(allF||one1?'_all_floors':'')+'.pdf',new Blob([r.bytes],{type:'application/pdf'}),'application/pdf')}})}
 
-const R2_=Math.SQRT1_2,DXFLT={dash:'DASHED',center:'CENTER',dot:'DOT',hidden:'DASHED2'},DXFARR={tick:'41',dot:'45',open:'4A'};
+const R2_=Math.SQRT1_2,DXFLT={dash:'DASHED',center:'CENTER',dot:'DOT',hidden:'DASHED2'},DXFLW={1:25,2:50,3:100,4:140},DXFARR={tick:'41',dot:'45',open:'4A'};
 const DXFPAT={diag:['ANSI31',3.175,[[45,0,0,-R2_,R2_]]],diag2:['ANSI31',3.175,[[135,0,0,-R2_,-R2_]]],cross:['ANSI37',3.175,[[45,0,0,-R2_,R2_],[135,0,0,-R2_,-R2_]]],
  horiz:['LINE',3.175,[[0,0,0,0,1]]],vert:['LINE',3.175,[[90,0,0,-1,0]]],grid:['NET',3.175,[[0,0,0,0,1],[90,0,0,-1,0]]],brick:['BRICK',6.35,[[0,0,0,0,1],[90,0,0,-1,1,1,-1]]],dots:['DOTS',1.5875,[[0,0,0,.5,1,0,-1]]],
  zigzag:['WC_ZIGZAG',1,[[45,0,0,1,0,R2_,-R2_],[135,1,0,1,0,R2_,-R2_]]],
@@ -3405,6 +3555,7 @@ const SAMPLES=[
   ...(typeof LITE_BUILD!=='undefined'?[{id:SAMPLE_ID,n:'House with shop (ground floor)',d:'25′ × 40′ plot · car porch, shop, living, kitchen, bedroom, toilet and stair',make:()=>makeSample()}]:[]),
   {id:'sample3055',n:'2BHK with car porch',d:'30′ × 55′ plot · Indian style · car porch with car, gate and L-stair, drawing room, puja, open kitchen, 2 bedrooms with attached baths, front lawn',make:()=>makeSample3055()},
   {id:'sample2bhk',n:'Simple 2BHK',d:'30′ × 40′ plot · living, kitchen, 2 bedrooms and a bath',make:()=>makeSampleSimple()}];
+
 /* ================= updates & offline ================= */
 /* ===== Android app (Capacitor APK): native saving, file storage for plans, back button ===== */
 const IS_APP=!!(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform());
@@ -3428,8 +3579,8 @@ if(IS_APP){document.documentElement.classList.add('is-app');
 /* build numbers used for updates; shown to people as 1.0 (100), 1.1 (101) …
    The GitHub site and the Pro site (wallcad.web.app) count separately: the Pro build gets APP_VERSION_PRO (tools/build_single.py --pro swaps it in).
    CHANGES below uses the GitHub numbers; PRO_VMAP says which GitHub versions each Pro version contains, so the Pro 'What's new' shows Pro numbers. */
-const APP_VERSION_GH='119',APP_VERSION_PRO='119';   // both sites 1.19 (live before: GitHub 1.18, Pro 1.11)
-const PRO_VMAP=[['119','112','119']];   // the Pro site went from 1.11 straight to 1.19   // [Pro version, first GitHub version, last GitHub version]
+const APP_VERSION_GH='120',APP_VERSION_PRO='120';   // both sites 1.20
+const PRO_VMAP=[['119','112','119'],['120','120','120']];   // the Pro site went from 1.11 straight to 1.19   // [Pro version, first GitHub version, last GitHub version]
 const APP_VERSION=APP_VERSION_GH;
 const vlabel=v=>{const n=+v;return n>=100?Math.floor(n/100)+'.'+(n%100):String(v)};const APP_LABEL=vlabel(APP_VERSION);
 const SHELL_CACHE='plancad-shell-6';
@@ -3618,15 +3769,19 @@ window.HOME=(function(){const el=$('#home'),list=$('#hmList'),TH=KEY+'th.';let l
   function render(){SAFE.allPlans().catch(()=>[]).then(extra=>{const idx=loadIndex();for(const p of extra||[]){const i=idx.findIndex(x=>x.id===p.id);if(i<0)idx.push(p);else if(p.updated>idx[i].updated)idx[i]=p}idx.sort((a,b)=>b.updated-a.updated);items=idx;draw()})}
   function draw(){const q=findQ.trim().toLowerCase(),L=items.filter(p=>!q||String(p.name).toLowerCase().includes(q));const hc=$('#hmCount');if(hc)hc.textContent=items.length?items.length+(items.length===1?' drawing':' drawings'):'';dock();
     list.innerHTML=L.length?L.map(p=>{const t=store.get(TH+p.id);return`<div class="hm-item ${doc&&p.id===doc.id&&!doc.__gone?'cur':''}" data-open="${esc(p.id)}" tabindex="0" role="button"><div class="hm-th">${t&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(t)?`<img src="${t}" alt="" style="width:100%;height:100%;object-fit:contain">`:FILEIC}</div><div class="hm-nm"><b>${esc(p.name)}</b><small>${esc(when(p.updated))}</small><small><i>${p.n||0} objects · ${p.units==='m'?'metres':'feet & inches'}</i></small></div><button class="hm-ib" data-more="${esc(p.id)}" aria-label="More options for ${esc(p.name)}">⋮</button></div>`}).join(''):`<div class="hm-empty">${items.length?'No drawing matches “'+esc(findQ)+'”.':'No drawings yet. Tap <b>New drawing</b> to start, or open a file.'}</div>`}
+  /* picture of a sample plan (ground floor), drawn with the PDF engine in its real colours; made once */
+  const PICS={};function samplePic(S){if(PICS[S.id])return PICS[S.id];const d0=doc,s0=sel;try{doc=S.make();if(!S.paid){for(const l of doc.layers)if(l.id==='dims')l.vis=false;doc.ents=doc.ents.filter(e=>!(e.type==='block'&&e.b==='north')&&!(e.type==='text'))}sel=new Set();invalidate();const r=buildPDF({areaMode:'all',plain:true,tpl:'hide',paper:'A4',orient:'auto',scale:'fill',margin:3,mono:false});if(!r)return null;const c=document.createElement('canvas');pdfDraw(r.bytes,c,S.paid?520:320,S.paid?520:320,S.paid?1.1:1.5);return PICS[S.id]=c.toDataURL('image/png')}catch(e){return null}finally{doc=d0;sel=s0;invalidate()}}
   function samples(){SAFE.allPlans().catch(()=>[]).then(extra=>{const all=loadIndex().concat(extra||[]),has=id=>all.some(p=>p.id===id);
-    openSheet('Sample plans',SAMPLES.map(S=>`<div class="smp"><div class="smp-tx"><b>${esc(S.n)}</b><small>${esc(S.d)}</small>${has(S.id)?'<small class="smp-own">Open shows your saved copy · Start fresh gives the original</small>':''}</div><div class="smp-b"><button type="button" class="b pri" data-so="${S.id}">Open</button>${has(S.id)?`<button type="button" class="b" data-sf="${S.id}">Start fresh</button>`:''}</div></div>`).join(''),sh=>{
-      const go=(id,fresh)=>{const S=SAMPLES.find(x=>x.id===id);if(!S)return;closeSheet();if(!fresh&&has(id)){openId(id);toast('Opened '+S.n,1600);return}if(doc&&!doc.__gone)saveDoc();loadDoc(S.make());saveSoon();hide();toast((fresh?'Original ':'')+S.n+' opened',1600)};
+    openSheet('Sample plans',`<div class="hint" style="margin:0 0 8px">Tap a plan to open it and change it as you like.</div><div class="smpg">`+SAMPLES.map(S=>`<div class="smp${S.paid?' wide':''}"><button type="button" class="smp-pic" data-so="${S.id}" aria-label="Open ${esc(S.n)}"><span>…</span></button><div class="smp-tx"><b>${esc(S.n)}${S.paid?' <i class="smp-pro">PRO</i>':''}</b></div><div class="smp-b"><button type="button" class="b pri" data-so="${S.id}">Open</button>${has(S.id)?`<button type="button" class="b" data-sf="${S.id}" title="Open the original plan again">Start fresh</button>`:''}</div></div>`).join('')+'</div>',sh=>{
+      /* pictures one after the other, so the box opens at once */
+      const L=SAMPLES.slice();(function next(){const S=L.shift();if(!S||!sh.contains(document.activeElement)&&!sh.querySelector('.smpg'))return;setTimeout(()=>{const b=sh.querySelector('.smp-pic[data-so="'+S.id+'"]');if(!b)return;const u=samplePic(S);if(u)b.innerHTML='<img alt="" src="'+u+'">';next()},30)})();
+      const go=(id,fresh)=>{const S=SAMPLES.find(x=>x.id===id);if(!S)return;if(S.paid&&typeof PRO!=='undefined'&&PRO.paidOnly&&!PRO.paidOnly(S.n))return;closeSheet();if(!fresh&&has(id)){openId(id);toast('Opened '+S.n,1600);return}if(doc&&!doc.__gone)saveDoc();loadDoc(S.make());saveSoon();hide();toast((fresh?'Original ':'')+S.n+' opened',1600)};
       sh.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>go(b.dataset.so,false));sh.querySelectorAll('[data-sf]').forEach(b=>b.onclick=()=>go(b.dataset.sf,true))})})}
   function show(){if(doc&&!doc.__gone){saveDoc();if(doc.ents.length)thumb()}closeSheet();try{close3D()}catch(e){}el.classList.add('show');document.body.classList.add('home-on');el.setAttribute('aria-hidden','false');el.classList.remove('fab-open');render()}
   function hide(enter){el.classList.remove('show','fab-open');document.body.classList.remove('home-on');el.setAttribute('aria-hidden','true');if(enter!==false){try{if(!(history.state&&history.state.wc))history.pushState({wc:1},'')}catch(e){}}requestAnimationFrame(()=>{resize();render0()})}
   function render0(){try{refreshUI();render()}catch(e){}}
   function closeDrawing(){show();try{if(history.state&&history.state.wc){ignorePop=true;history.back()}}catch(e){}}
-  window.addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}if(window.SUPPORT&&SUPPORT.ownsPop())return;if(visible())return;if($('#ov').classList.contains('show')){closeSheet();try{history.pushState({wc:1},'')}catch(e){}return}if($('#v3').classList.contains('show')){close3D();try{history.pushState({wc:1},'')}catch(e){}return}if(T&&(T.name!=='select'||sel.size)){sel.clear();finish();toast('Command cancelled',1000);try{history.pushState({wc:1},'')}catch(e){}return}show()});
+  window.addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}if(window.AppSwitch&&AppSwitch.pop())return;if(window.SUPPORT&&SUPPORT.ownsPop())return;if(visible())return;if($('#ov').classList.contains('show')){closeSheet();try{history.pushState({wc:1},'')}catch(e){}return}if($('#v3').classList.contains('show')){close3D();try{history.pushState({wc:1},'')}catch(e){}return}if(T&&(T.name!=='select'||sel.size)){sel.clear();finish();toast('Command cancelled',1000);try{history.pushState({wc:1},'')}catch(e){}return}show()});
   function findPlan(id){return SAFE.allPlans().catch(()=>[]).then(extra=>{const all=loadIndex().concat(extra||[]);let best=null;for(const p of all)if(p.id===id&&(!best||(p.updated||0)>(best.updated||0)))best=p;return best})}
   function openId(id){el.classList.remove('fab-open');if(doc&&id===doc.id&&!doc.__gone){hide();return}SAFE.get(id).then(r=>{let s=store.get(KEY+'p.'+id),d=null;try{d=s?JSON.parse(s):null}catch(e){d=null}if(r&&(!d||(r.updated||0)>(d.updated||0))){try{d=JSON.parse(r.json)}catch(e){}}if(!d)return toast('Couldn’t open that drawing');try{if(doc&&!doc.__gone)saveDoc();loadDoc(d);saveSoon();hide()}catch(e){toast('That drawing is damaged')}}).catch(()=>toast('Couldn’t open that drawing'))}
   function readPlan(id){let s=store.get(KEY+'p.'+id);return(s?Promise.resolve(s):SAFE.get(id).then(r=>r&&r.json)).then(j=>{if(!j)throw 0;return JSON.parse(j)})}
@@ -3719,7 +3874,7 @@ const QTP=(function(){
     const cl=c.dock==='r'?'›':c.dock==='b'?'▾':c.dock==='t'?'▴':c.vert?'‹':'▴';
     const rest=moreList(),moreOn=rest.some(isOn)&&!(c.last&&isOn(c.last));
     el.innerHTML=`<button type="button" class="qe qc" data-q="min" title="Hide the panel to a small tab" aria-label="Collapse tools panel">${cl}</button>`+`<button type="button" class="qg" data-q="grip" title="Drag to move · tap to turn it" aria-label="Move panel">⠿</button><div class="qs">`+c.fav.map(k=>qb(k)).join('')+(c.last&&c.lastOn?`<span class="qsep"></span>`+qb(c.last,'qlast').replace('<span class="ql">','<i class="qrec" aria-hidden="true">⟲</i><span class="ql">'):'')+`</div>`+
-      (rest.length?`<button type="button" class="qe qmore ${moreOn?'on':''}" data-q="more" title="More tools" aria-label="More tools">⋯</button>`:'')+`<button type="button" class="qe" data-q="edit" title="Choose your favourite tools" aria-label="Choose your favourite tools">✎</button>`+
+      (rest.length?`<button type="button" class="qe qmore ${moreOn?'on':''}" data-q="more" title="More tools" aria-label="More tools"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 14v6M14 17h6"/></svg><span>More tools</span></button>`:'')+`<button type="button" class="qe" data-q="edit" title="Choose your favourite tools" aria-label="Choose your favourite tools">✎</button>`+
       (sug&&!c.fav.includes(sug)?`<div class="qsug"><span>You use <b>${esc(lab(sug))}</b> often</span><button type="button" class="b" data-q="pin" data-s="${sug}">★ Pin it</button><button type="button" class="qe" data-q="nosug" aria-label="No">✕</button></div>`:'');
     place();if(more)openMore(true);side()}
   /* phone: the + − and hand buttons on the right become 3 tool shortcuts (zoom is pinch, pan is two fingers) */
@@ -3846,7 +4001,7 @@ const CMD=(function(){
     ['P','pan','Pan (hand)'],['PAN','pan','Pan (hand)'],['LA','@layers','Layers'],['PR','@props','Properties'],['PROPS','@props','Properties'],['Z','@zoom','Zoom to fit'],['ZE','@zoom','Zoom to fit'],['U','@undo','Undo'],['UNDO','@undo','Undo'],['REDO','@redo','Redo'],
     ['OS','@osnap','Osnap settings'],['OSNAP','@osnap','Osnap settings'],['ORTHO','@ortho','Ortho on/off'],['SNAP','@snap','Snap on/off'],['GRID','@grid','Grid on/off'],['FPS','@fps','Performance meter (FPS) on/off'],['SA','@selall','Select all'],
     ['PDF','@pdf','Export PDF'],['PLOT','@pdf','Export PDF'],['OPEN','@open','Open / import DXF'],['IMPORT','@open','Open / import DXF'],['DXFIN','@open','Open / import DXF'],
-    ['NEW','@new','New drawing'],['QSAVE','@save','Save'],['SAVE','@save','Save'],['CLOSE','@home','Close drawing (Home)'],['HOME','@home','Close drawing (Home)'],['LAYER','@layers','Layers'],['MENU','@menu','Menu'],['TP','@qtp','My tools panel (show/hide)'],['TOOLS','@qtpedit','Edit My tools panel'],['HELP','@help','How to use']];
+    ['NEW','@new','New drawing'],['QSAVE','@save','Save'],['SAVE','@save','Save'],['CLOSE','@home','Close drawing (Home)'],['HOME','@home','Close drawing (Home)'],['LAYER','@layers','Layers'],['LAYLIST','@laylist','Change the current layer'],['LAYISO','@layiso','Show only one layer (isolate)'],['LAYUNISO','@layuniso','End layer isolate'],['LAYOFF','@layoff','Turn off a layer by tapping'],['LAYON','@layon','Turn all layers on'],['LAYFRZ','@layfrz','Freeze a layer by tapping'],['LAYTHW','@laythw','Thaw all layers'],['LAYLCK','@laylck','Lock a layer by tapping'],['LAYULK','@layulk','Unlock a layer by tapping'],['LAYMCUR','@laymcur','Make an object’s layer current'],['LAYMCH','@laymch','Match layer (move objects to another layer)'],['LAYCUR','@laycur','Move selected objects to the current layer'],['LAYMRG','@laymrg','Merge a layer into another'],['LAYDEL','@laydel','Delete a layer'],['LAYERP','@layerp','Layers: previous state'],['PURGE','@purge','Remove empty layers'],['MENU','@menu','Menu'],['TP','@qtp','My tools panel (show/hide)'],['TOOLS','@qtpedit','Edit My tools panel'],['HELP','@help','How to use']];
   let last=null,box=null,inp=null,inp1=null,inp2=null,sug=null,idx=0,matches=[];
   function find(q){q=q.trim().toUpperCase();if(!q)return[];const seen=new Set(),out=[];const push=x=>{const k=x[1];if(seen.has(k))return;seen.add(k);out.push(x)};
     A.filter(x=>x[0]===q).forEach(push);A.filter(x=>x[0].startsWith(q)).sort((a,b)=>a[0].length-b[0].length).forEach(push);if(q.length>1)A.filter(x=>x[2].toUpperCase().includes(q)).forEach(push);return out.slice(0,8)}
@@ -3859,7 +4014,7 @@ const CMD=(function(){
     else if(b&&/^[\d.]+(?:\s+[\d.]+)?$/.test(v)){const L=num(v);if(!isFinite(L)||!L)return false;const ad=angLockDeg();const a=ad!=null?ad*D2R:cursor&&dist(cursor.p,b)>1e-6?ang(b,cursor.p):(st.lastDir!=null?st.lastDir:0);p=polar(b,L,a)}
     if(!p)return false;T.click(p,p);try{parkPlaced(p);keepVisible(p)}catch(e){}render();return true}
   function run(x,silent){const t=x[1];last=x;closeBox();if($('#ov').classList.contains('show'))closeSheet();
-    if(t.startsWith('@')){({blocks:()=>BLP.open(),units:openUnits,layers:openLayers,props:()=>{if(!sel.size)return toast('Select something first');openProps()},zoom:zoomFit,undo,redo,osnap:()=>{tab='Osnap';if(S.rbMin){S.rbMin=false;saveSoon();applyDock()}else renderTabs()},ortho:()=>{S.ortho=!S.ortho;updChips();toast('Ortho '+(S.ortho?'ON':'OFF'),900)},snap:()=>{S.osnap=!S.osnap;updChips();toast('Snap '+(S.osnap?'ON':'OFF'),900)},fps:()=>{S.fps=!S.fps;FPSM.set(S.fps);saveSoon();toast('Performance meter '+(S.fps?'ON · pan or zoom to measure':'OFF'),1400)},grid:()=>{S.grid=false;S.gridShow=!S.gridShow;updChips();render();toast('Grid lines '+(S.gridShow?'shown':'hidden'),900)},
+    if(t.startsWith('@')){if(t!=='@layers'&&own(LY.cmd,t.slice(1)))return LY.cmd[t.slice(1)]();({blocks:()=>BLP.open(),units:openUnits,layers:openLayers,props:()=>{if(!sel.size)return toast('Select something first');openProps()},zoom:zoomFit,undo,redo,osnap:()=>{tab='Osnap';if(S.rbMin){S.rbMin=false;saveSoon();applyDock()}else renderTabs()},ortho:()=>{S.ortho=!S.ortho;updChips();toast('Ortho '+(S.ortho?'ON':'OFF'),900)},snap:()=>{S.osnap=!S.osnap;updChips();toast('Snap '+(S.osnap?'ON':'OFF'),900)},fps:()=>{S.fps=!S.fps;FPSM.set(S.fps);saveSoon();toast('Performance meter '+(S.fps?'ON · pan or zoom to measure':'OFF'),1400)},grid:()=>{S.grid=false;S.gridShow=!S.gridShow;updChips();render();toast('Grid lines '+(S.gridShow?'shown':'hidden'),900)},
       roomcol:()=>roomColourAll(),selall:()=>{doc.ents.forEach(e=>{if(lvis(e.layer)&&!llock(e.layer))sel.add(e.id)});refreshUI();render()},pdf:openExport,open:pickDrawingFile,new:newPlanDialog,save:()=>{saveDoc();toast('Saved on this device',1200)},home:()=>HOME.closeDrawing(),menu:openMenu,help:openHelp,qtp:()=>QTP.toggle(),qtpedit:()=>QTP.edit()})[t.slice(1)]();return}
     if(t.startsWith('b:'))return setTool('place',{b:t.slice(2)});
     if(t==='myblocks')return BLP.open('mine');if(t==='colour')return openColour();
@@ -3922,7 +4077,7 @@ const L2W=(()=>{
   const ringArea=P=>{let A=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];A+=p.x*q.y-q.x*p.y}return A/2};
   /* faces from the chosen objects */
   function faces(es){const S=[],used=new Set();
-    for(const e of es){if(!e||e.lt||e.x3)continue;   // dashed centre lines and 3D shapes are not wall faces; a hatch's edge is (wall poché traces the faces)
+    for(const e of es){if(!e||(e.lt&&e.lt!=='cont')||e.x3)continue;   // dashed centre lines and 3D shapes are not wall faces; a hatch's edge is (wall poché traces the faces)
       if(e.type==='line'){const s=segOf(e.a,e.b,e.id);if(s)S.push(s)}
       else if(e.type==='pline'&&e.pts&&!e.rail&&!e.cw&&!e.beam){for(const P of [e.pts].concat(e.holes||[])){const n=P.length,cl=(e.closed||P!==e.pts)&&n>2,A=cl?ringArea(P):0,room=cl&&!e.fill&&isRoomRing(P,A);
         for(let i=0;i<n-(cl?0:1);i++){const a=P[i],b=P[(i+1)%n];const out=cl&&A?(A>0?V(b.y-a.y,a.x-b.x):V(a.y-b.y,b.x-a.x)):null;const s=segOf(a,b,e.id,out,room?Math.abs(A):0);if(s)S.push(s)}}}}
@@ -4528,7 +4683,7 @@ const BLP=(()=>{
 /* ================= boot ================= */
 $('#bMenu').innerHTML=icon('menu');$('#bSave').innerHTML=icon('save');$('#bSave').onclick=saveManual;$('#bUndo').innerHTML=icon('undo');$('#bRedo').innerHTML=icon('redo');$('#bLayers').innerHTML=icon('layers');$('#bExport').innerHTML=icon('export');
 $('#fFit').innerHTML=icon('fit');$('#fIn').innerHTML=icon('zin');$('#fOut').innerHTML=icon('zout');
-$('#bHome').innerHTML=icon('home');$('#bHome').onclick=()=>HOME.closeDrawing();$('#hmVer').textContent=APP_LABEL;
+$('#bHome').innerHTML=icon('closex');$('#cLay').onclick=()=>LY.quick();$('#bHome').onclick=()=>HOME.closeDrawing();$('#hmVer').textContent=APP_LABEL;
 $('#bMenu').onclick=openMenu;$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bLayers').onclick=openLayers;$('#bExport').onclick=openExport;$('#bFloor').onclick=openFloors;
 $('#fFit').onclick=zoomFit;$('#fPan').innerHTML=icon('hand');$('#fPan').onclick=()=>{if(T.name==='pan')finish();else{const keep=new Set(sel);setTool('pan');keep.forEach(i=>sel.add(i))}render()};$('#fIn').onclick=()=>zoomBy(1.5);$('#fOut').onclick=()=>zoomBy(1/1.5);
 $('#cEsc').onclick=()=>{if($('#ov').classList.contains('show'))return closeSheet();boxMode=false;const was=T.name;gest=null;cursor=null;sel.clear();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();finish();toast(was==='select'?'Selection cleared':'Command cancelled',1200)};
@@ -4599,6 +4754,8 @@ const HELP=(function(){
    {id:'d14',c:'draw',q:'How do I draw with a finger?',a:'Pick a tool and a small <b>crosshair</b> waits on the screen. Drag one finger anywhere to move it (it snaps to corners and lines), then <b>tap anywhere</b> to place the point where the crosshair is. Two fingers move and zoom. Other ways are in Settings › <b>Touch cursor</b>.'},
    {id:'d17',c:'draw',q:'How do I change a drawing from metres to feet and inches?',a:'Menu › <b>Change to feet & inches</b> (or type <b>UNITS</b>). The real length of every line stays the same, only the way it is written changes: 3.81 m becomes 12\'-6". Tick the box to change sizes written as text too, for example 3.56X4.28 becomes 11\'-8" X 14\'-0½". The same menu changes it back to metres, and Undo works. If the whole plan is the wrong size, use Modify › <b>Set real size</b>: tap the two ends of a length you know and type the real length (12 6, or 3.81 m).'},
    {id:'d18',nl:1,c:'export',q:'Can I edit a PDF plan and save it as DXF?',a:'Yes. Open file › choose the <b>PDF</b>. Pick the page, check the scale (it is found from the room sizes when they are written on the plan) and tap Open. Lines, curves, text and CAD layers become normal objects. Edit them, use Lines → Walls if you want 3D, then export as DXF or PDF. It must be a PDF made by a CAD program: a scan or a photo has no lines to edit. The first time, WallCAD needs internet to load its PDF reader; after that it works offline. Your PDF is not uploaded.'},
+   {id:'d21',nl:1,c:'draw',q:'How do layers work?',a:'Open <b>Layers</b> (the stack button at the top, or type <b>LA</b>). Tap a layer name to make it <b>current</b>: new objects go on it. 💡 turns a layer off, ❄ freezes it (a frozen layer is hidden and can’t be current), 🔒 locks it (you see it pale but can’t change it), and the printer leaves it out of the PDF. Tap ⋮ for its name, line type and weight, or to merge or delete it. Objects set to <b>By layer</b> follow the layer. With “Tap an object to…” you turn off, freeze, lock or show only the layer of the object you tap.'},
+   {id:'d22',nl:1,c:'export',q:'Can I print all floors on one page?',a:'Yes. Export PDF › Floors › <b>All floors on one page</b>. The plans are placed side by side at the same scale, with the floor name under each. WallCAD also tells you a good page size for your drawing (A4 to A0, Letter, Legal, Tabloid); tap <b>Use</b> to choose it, or pick any other size.'},
    {id:'d20',c:'draw',q:'Can I change the colour of a block?',a:'Yes. Select the block, open <b>Properties</b> and pick a colour: the whole block takes it. Choose By layer to get its own colours back. PDF prints white lines black and makes yellow and cyan darker, so they can be read on paper.'},
    {id:'d19',c:'draw',q:'How do I see all blocks, or delete a block I made?',a:'Tap <b>Blocks</b> (in the tool bar or in My tools): the <b>Block Center</b> opens. Choose a group at the left, or search by name. Your own blocks are in the group <b>My blocks</b>: ⋮ on a block renames or deletes it, and <b>🗑 Delete…</b> lets you pick many at once (Not used picks the ones that are not in the drawing). When a block is placed in the drawing you can delete it with its copies, or keep the lines. Undo brings it back.'},
    {id:'d15',nl:1,c:'draw',q:'Can I turn a DXF drawn with lines into walls and see it in 3D?',a:'Yes. Open the DXF, then Modify › <b>Lines → Walls</b> (or type <b>LW</b>). Then choose how to pick: <b>◻ Inside</b>: tap inside a wall to make that wall, or inside a room to make all the walls round it. <b>╱ Line</b>: tap one line of a wall; its second line is found for you (if it isn’t, tap that line too). <b>⚡ Whole plan</b>: one tap anywhere in the plan makes all its walls, doors and windows; another plan on the same sheet is left alone. <b>▭ Box</b>: select the lines yourself, then Next. If the plan opened far too big or too small (a wrong unit in the DXF), WallCAD tells you and fixes the size with one tap. Two parallel lines 75–460 mm apart become one wall (⚙ changes this); wall corners and T-joins are joined. A gap with a door arc becomes a door, a gap with window lines becomes a window, and a plain gap becomes an opening. A single line never becomes a wall: the plan must have both faces of each wall drawn. A plan kept inside one big block works too. Blocks named bed, sofa, WC, door, window and so on become WallCAD blocks. The lines that were used go to a hidden layer, "Lines made into walls". Then open 3D. Check the result: odd drawings may need a wall or a door fixed by hand. Undo brings the lines back.'},
@@ -4621,7 +4778,7 @@ const HELP=(function(){
    {id:'v2',c:'save',q:'How do I keep a backup or move a plan to another phone or PC?',a:'Menu › <b>Save, backup and Google Drive</b>. Download a <b>.wallcad</b> backup file or save it to Google Drive. On the other device open WallCAD and use Home › <b>Open a file</b>.'},
    {id:'v4',c:'save',pro:1,q:'I used WallCAD on the GitHub site. How do I bring my drawings here?',a:'Open the old site (civilcad.github.io/wallcad) in the <b>same browser</b> and tap <b>Move</b>: this site opens and asks to bring your drawings. Or tap <b>Save all drawings in one file</b> there, then here use Home › <b>Open file</b>.'},
    {id:'v3',c:'save',q:'My drawing changed or I lost part of it. Can I get it back?',a:'Open the drawing and use Menu › <b>Earlier versions</b>: WallCAD keeps older copies of each plan. Also check the <b>Recent</b> list on Home and any backup files you saved.'},
-   {id:'p1',c:'pro',pro:1,q:'What is the free Pro trial?',a:'Sign in with Google or email and you get <b>all Pro tools free for the trial days</b>. With email sign-in, open the link we email you first. The trial is <b>2 days</b>. When it ends, 2D drawing with all basic tools and PDF export <b>stay free</b>; only the Pro tools lock again.'},
+   {id:'p1',c:'pro',pro:1,q:'What is the free Pro trial?',a:'Sign in with Google or email and you get <b>all Pro tools free for the trial days</b>. With email sign-in, open the link we email you first. The trial is <b>3 days</b>. When it ends, 2D drawing with all basic tools and PDF export <b>stay free</b>; only the Pro tools lock again.'},
    {id:'p2',c:'pro',pro:1,q:'How do I get Pro?',a:'<b>Students:</b> ask your teacher for the class code, then tap your profile picture › <b>Enter a Pro code</b>. To buy Pro, send us a message (chat or Telegram below) and we will send you a code.'},
    {id:'p3',c:'pro',pro:1,q:'My Pro code doesn’t work. What should I check?',a:'Sign in first, then type the code exactly as you got it, including the dash (spaces and small letters don’t matter). The message under the box tells you if the code is full, expired, switched off or already used by you. If it still fails, chat with us and send the code.'},
    {id:'p4',c:'pro',pro:1,q:'Pro tools are locked again. Why?',a:'For safety WallCAD checks your account online <b>once every 15 days</b>. Connect to the internet and tap your profile › <b>Refresh my status</b>. If your trial has ended, enter a Pro code (students get one free from their teacher).'},
