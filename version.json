@@ -1,19 +1,14 @@
 {
-  "version": "121",
-  "label": "1.21",
-  "date": "16 Dec 2026",
+  "version": "122",
+  "label": "1.22",
+  "date": "19 Dec 2026",
   "notes": [
-    "Draw in mm, cm, m, inches or feet & inches. Text, dimension arrows and grid follow the size of your drawing. Tap the unit at the top of the drawing to change it.",
-    "Small wall: draw low walls outside the house. They are orange on the plan.",
-    "Menu button on Home.",
-    "PDF: the drawing is never cut. If you choose a smaller paper, the scale follows so that everything fits. Wall lines are always clear, also on small prints.",
-    "Fixed: step lines of the U-shaped stair on the plan.",
-    "WallCAD has a new home: wallcad.web.app. Tap Move on Home and your drawings come with you. This GitHub copy will be closed in the future.",
-    "Layers: on / off, freeze, lock, print, colour, line type and line weight for each layer. Tap an object to hide, lock or show only its layer.",
-    "Export PDF: page sizes up to A0, and WallCAD tells you a good size for your drawing.",
-    "Sample plans now show a picture of each plan.",
-    "Scroll bars are easier to see, the drawing has a red close button, and My tools has a clear “More tools” button.",
-    "3D view, walkthrough video, extra floors, DXF export, LineoCAD, ArchRule and CivilKit are on wallcad.web.app. Sign in there to try the Pro tools free.",
-    "Your drawings stay safe. Nothing is deleted here."
+    "Copy and paste: copy here and paste on the same sheet, another floor or another drawing (Ctrl+C and Ctrl+V on a PC, a Paste button on the phone).",
+    "Aligned dimensions follow isometric lines with a gap at the object, so they no longer overlap.",
+    "Doors and windows go on plans drawn with lines too.",
+    "How to use: a guide to every tool, with a search box. The unit box on New drawing floats in the centre.",
+    "Drawings folder: choose a folder once and every drawing is also saved there as a .wallcad file.",
+    "Snap and magnet catch a point only when you are very close, and snapping is faster on big plans.",
+    "WallCAD has a new home: wallcad.web.app, with 3D, elevation and all new tools. Tap Move on Home and your drawings come with you."
   ]
 }
